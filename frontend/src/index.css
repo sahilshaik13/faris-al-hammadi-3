@@ -167,18 +167,14 @@
 }
 
 /* ------------------------------------------------------------------
-   Scroll-snap reel engine
+   Reel engine — Lenis-driven smooth scroll + GSAP pinning.
+   We intentionally avoid CSS scroll-snap (it fights Lenis transforms
+   and ScrollTrigger pinning). The "snap" feel comes from:
+     1. Each .scene being exactly 100vh
+     2. Lenis inertial easing
+     3. GSAP ScrollTrigger pinning for tall scenes
 ------------------------------------------------------------------ */
-.reel {
-    scroll-snap-type: y mandatory;
-    overflow-y: scroll;
-    height: 100vh;
-    scroll-behavior: smooth;
-}
-
 .scene {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
     height: 100vh;
     width: 100vw;
     overflow: hidden;
@@ -186,12 +182,25 @@
 }
 
 .scene-tall {
-    /* Used for pinned scenes — Words & Programs film strip */
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    /* Used for pinned scenes — Words, Programs, etc. Height set per-scene. */
     width: 100vw;
     overflow: hidden;
     position: relative;
+}
+
+/* When Lenis is mounted it adds these classes to <html> */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
 }
 
 @layer utilities {

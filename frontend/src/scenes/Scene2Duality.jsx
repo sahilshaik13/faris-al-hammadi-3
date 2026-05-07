@@ -1,21 +1,33 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import Placeholder from '@/components/Placeholder';
 
 /**
  * Scene 2 — The Duality
  * Two panels slide in from edges; center seam line; "SAME MAN." overlap.
+ *
+ * NOTE: We use useInView on a NON-TRANSFORMED parent ref. If we relied on
+ * `whileInView` directly on each panel, the initial `x: -100%` / `x: 100%`
+ * transform would push them off-screen — and IntersectionObserver would
+ * report intersectionRatio = 0, so the animation would never fire.
  */
 export const Scene2Duality = () => {
+    const sectionRef = useRef(null);
+    const inView = useInView(sectionRef, { amount: 0.35, once: false });
+
     return (
-        <section className="scene bg-background" aria-label="The Duality">
+        <section
+            ref={sectionRef}
+            className="scene bg-background"
+            aria-label="The Duality"
+            data-testid="scene-duality"
+        >
             <div className="grid grid-cols-2 h-full w-full">
                 {/* Left panel — Athlete */}
                 <motion.div
                     initial={{ x: '-100%' }}
-                    whileInView={{ x: 0 }}
-                    viewport={{ once: false, amount: 0.4 }}
-                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                    animate={inView ? { x: 0 } : { x: '-100%' }}
+                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                     className="relative overflow-hidden"
                 >
                     <Placeholder
@@ -23,7 +35,6 @@ export const Scene2Duality = () => {
                         label="Image 9 — Deadlift starting position"
                         overlay={0.35}
                     />
-                    {/* Vertical edge text */}
                     <span className="hidden md:block absolute left-3 bottom-10 writing-vertical-flip font-display font-bold text-[0.7rem] tracking-[0.3em] text-foreground/25">
                         THE ARENA
                     </span>
@@ -43,9 +54,12 @@ export const Scene2Duality = () => {
                 {/* Right panel — Scholar */}
                 <motion.div
                     initial={{ x: '100%' }}
-                    whileInView={{ x: 0 }}
-                    viewport={{ once: false, amount: 0.4 }}
-                    transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    animate={inView ? { x: 0 } : { x: '100%' }}
+                    transition={{
+                        duration: 0.85,
+                        delay: 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                    }}
                     className="relative overflow-hidden"
                 >
                     <Placeholder
@@ -56,7 +70,10 @@ export const Scene2Duality = () => {
                     <span className="hidden md:block absolute right-3 bottom-10 writing-vertical font-arabic font-bold text-3xl text-gold/25">
                         القدوة
                     </span>
-                    <div className="absolute bottom-8 right-8 left-8 md:left-1/3 z-[5] text-right" dir="rtl">
+                    <div
+                        className="absolute bottom-8 right-8 left-8 md:left-1/3 z-[5] text-right"
+                        dir="rtl"
+                    >
                         <div className="text-gold uppercase font-arabic font-bold tracking-[0.2em] text-sm mb-2">
                             القيم
                         </div>
@@ -71,9 +88,8 @@ export const Scene2Duality = () => {
             </div>
 
             {/* Center seam */}
-            <div
-                className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px z-[10] bg-gradient-seam"
-            />
+            <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px z-[10] bg-gradient-seam" />
+
             {/* Seam shimmer dot */}
             <motion.div
                 className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-foreground/80"
@@ -85,9 +101,8 @@ export const Scene2Duality = () => {
             {/* Center overlap text */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.5 }}
-                transition={{ duration: 1, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[20] text-center pointer-events-none"
                 style={{ textShadow: '0 0 40px hsl(0 0% 0% / 0.85)' }}
             >
