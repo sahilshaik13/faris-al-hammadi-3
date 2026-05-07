@@ -1,8 +1,12 @@
 import React from 'react';
+import { getImageForLabel } from '@/lib/images';
 
 /**
- * Placeholder image component.
- * Visually elegant gradient block with scene-tagged label.
+ * Placeholder / Image component.
+ * If `label` matches an entry in /lib/images.js, renders the real photograph
+ * (cover-fitted, with the requested overlay & optional grain).
+ * Otherwise falls back to the elegant gradient placeholder with scene-tagged label.
+ *
  * tone: 'tone-athlete' | 'tone-scholar' | 'tone-outdoor' | undefined
  */
 export const Placeholder = ({
@@ -11,8 +15,32 @@ export const Placeholder = ({
     className = '',
     showGrain = true,
     overlay = 0.3,
+    objectPosition = 'center',
     children,
 }) => {
+    const realImage = getImageForLabel(label);
+
+    if (realImage) {
+        return (
+            <div className={`placeholder-image is-real ${className}`}>
+                <img
+                    src={realImage}
+                    alt={label}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    style={{ objectPosition }}
+                />
+                {showGrain && <div className="grain-only z-[3]" />}
+                <div
+                    className="absolute inset-0 z-[2] pointer-events-none"
+                    style={{ background: `hsl(0 0% 0% / ${overlay})` }}
+                />
+                {children}
+            </div>
+        );
+    }
+
     return (
         <div
             className={`placeholder-image ${tone} ${
@@ -39,7 +67,6 @@ export const Placeholder = ({
                 </svg>
                 <span className="font-display">{label}</span>
             </div>
-            {/* user-controlled dark overlay */}
             <div
                 className="absolute inset-0 z-[2] pointer-events-none"
                 style={{ background: `hsl(0 0% 0% / ${overlay})` }}

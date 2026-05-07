@@ -7,23 +7,26 @@ import { Button } from '@/components/ui/button';
 /**
  * Scene 5 — The Man
  * Full-screen portrait with floating data cards and connecting lines.
+ * Responsive: cards stack on small/medium viewports, float over portrait on lg+.
  */
 export const Scene5Man = ({ onCTA }) => {
     return (
-        <section className="scene bg-background" aria-label="The Man">
+        <section className="scene bg-background" aria-label="The Man" data-testid="scene-man">
             <Placeholder
                 tone="tone-scholar"
                 label="Image 14 — Faris Hammadi (thobe portrait)"
-                overlay={0.5}
+                overlay={0.55}
+                objectPosition="center top"
                 className="!absolute inset-0"
             />
-            <div className="absolute inset-0 bg-gradient-to-tr from-black/65 via-black/25 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-black/75 via-black/35 to-transparent pointer-events-none" />
 
-            {/* Connecting lines SVG */}
+            {/* Connecting lines SVG — only on lg+ */}
             <svg
-                className="absolute inset-0 w-full h-full pointer-events-none z-[5]"
+                className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-[5]"
                 viewBox="0 0 1000 1000"
                 preserveAspectRatio="none"
+                aria-hidden
             >
                 <motion.path
                     d="M 460 780 Q 350 500 100 200"
@@ -58,38 +61,39 @@ export const Scene5Man = ({ onCTA }) => {
             </svg>
 
             {/* Scene tag */}
-            <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40">
+            <div className="absolute top-20 md:top-24 left-1/2 -translate-x-1/2 z-20 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
                 05 · The Man
             </div>
 
-            {/* 4 floating data cards */}
-            <FloatingCard
-                num="500+"
-                label="Youth Mentored"
-                position="top-[18%] left-[5%]"
-                from={{ x: -60 }}
-                delay={0.3}
-            />
-            <FloatingCard
-                num="7+"
-                label="Years on the Path"
-                position="top-[14%] right-[5%]"
-                from={{ x: 60 }}
-                delay={0.45}
-            />
-            <FloatingCard
-                num="4"
-                label="Core Programs"
-                position="top-[48%] right-[3%]"
-                from={{ x: 60 }}
-                delay={0.6}
-            />
+            {/* Stats row — pinned top on mobile, floats on lg+ */}
+            <div className="absolute top-32 md:top-36 inset-x-5 lg:inset-auto lg:top-auto z-[10] flex flex-row lg:block gap-3 lg:gap-0 justify-between flex-wrap pointer-events-none">
+                <FloatingCard
+                    num="500+"
+                    label="Youth Mentored"
+                    lgPosition="lg:absolute lg:top-[18%] lg:left-[5%]"
+                    delay={0.3}
+                />
+                <FloatingCard
+                    num="7+"
+                    label="Years on the Path"
+                    lgPosition="lg:absolute lg:top-[14%] lg:right-[5%]"
+                    delay={0.45}
+                />
+                <FloatingCard
+                    num="4"
+                    label="Core Programs"
+                    lgPosition="lg:absolute lg:top-[48%] lg:right-[3%]"
+                    delay={0.6}
+                />
+            </div>
+
+            {/* Arabic ethos card — hidden on small for space */}
             <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.7, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute bottom-[28%] left-6 md:left-12 z-[10] glass-card rounded-2xl px-5 py-4 max-w-[260px]"
+                className="hidden md:block absolute bottom-[28%] left-5 md:left-12 z-[10] glass-card rounded-2xl px-5 py-4 max-w-[260px]"
                 dir="rtl"
             >
                 <div className="flex items-center gap-2">
@@ -100,24 +104,24 @@ export const Scene5Man = ({ onCTA }) => {
                 </div>
             </motion.div>
 
-            {/* Center name block */}
+            {/* Center name block (bottom-left) */}
             <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute bottom-10 left-6 md:left-12 z-[10] max-w-[480px]"
+                className="absolute bottom-20 sm:bottom-10 left-5 md:left-12 z-[10] max-w-[480px]"
             >
-                <div className="font-display text-[0.65rem] tracking-[0.4em] uppercase text-sage mb-3">
+                <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] uppercase text-sage mb-2 sm:mb-3">
                     Mentor · Athlete · Role Model
                 </div>
-                <h2 className="font-display font-bold text-foreground text-4xl md:text-5xl lg:text-6xl tracking-tight">
+                <h2 className="font-display font-bold text-foreground text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight">
                     Faris Hammadi
                 </h2>
-                <div className="font-arabic text-gold text-xl md:text-2xl mt-3">
+                <div className="font-arabic text-gold text-lg sm:text-xl md:text-2xl mt-2 sm:mt-3">
                     فارس حمادي
                 </div>
-                <p className="text-foreground/65 mt-5 max-w-[420px] leading-relaxed text-sm md:text-base">
+                <p className="text-foreground/65 mt-3 sm:mt-5 max-w-[420px] leading-relaxed text-xs sm:text-sm md:text-base">
                     Eight years building the path. From the gym floor to the lecture
                     hall — walking the values he asks others to carry.
                 </p>
@@ -129,29 +133,34 @@ export const Scene5Man = ({ onCTA }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.7, delay: 1.0 }}
-                className="absolute bottom-10 right-6 md:right-12 z-[10]"
+                className="absolute bottom-6 sm:bottom-10 right-5 md:right-12 z-[10]"
             >
-                <Button onClick={onCTA} variant="ghost" className="btn-power inline-flex items-center gap-2">
+                <Button
+                    onClick={onCTA}
+                    data-testid="man-cta"
+                    variant="ghost"
+                    className="btn-power inline-flex items-center gap-2 text-xs sm:text-sm h-auto"
+                >
                     Walk with Faris
-                    <ArrowRight size={16} />
+                    <ArrowRight size={14} />
                 </Button>
             </motion.div>
         </section>
     );
 };
 
-const FloatingCard = ({ num, label, position, from, delay }) => (
+const FloatingCard = ({ num, label, lgPosition, delay }) => (
     <motion.div
-        initial={{ opacity: 0, ...from }}
-        whileInView={{ opacity: 1, x: 0, y: 0 }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.3 }}
         transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-        className={`absolute ${position} z-[10] glass-strong rounded-2xl px-5 py-4 min-w-[180px]`}
+        className={`relative ${lgPosition} z-[10] glass-strong rounded-xl md:rounded-2xl px-3 py-2.5 md:px-5 md:py-4 min-w-[100px] md:min-w-[180px] pointer-events-auto`}
     >
-        <div className="font-display font-bold text-primary text-3xl md:text-4xl leading-none">
+        <div className="font-display font-bold text-primary text-xl md:text-3xl lg:text-4xl leading-none">
             {num}
         </div>
-        <div className="font-display text-foreground/65 text-xs mt-2 tracking-wide">
+        <div className="font-display text-foreground/65 text-[0.6rem] md:text-xs mt-1 md:mt-2 tracking-wide">
             {label}
         </div>
     </motion.div>

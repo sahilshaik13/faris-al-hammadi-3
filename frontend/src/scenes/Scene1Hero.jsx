@@ -7,26 +7,26 @@ import { Button } from '@/components/ui/button';
 
 /**
  * Scene 1 — The Arena (Hero)
- * Voyage-style 3D coverflow carousel with morphing background.
+ * Voyage-style 3D coverflow with morphing background.
+ * Layout is split into a left text column and a right carousel column on
+ * lg+ viewports, and stacks vertically on mobile/tablet so nothing gets
+ * clipped on a 1366×768 laptop.
  */
 export const Scene1Hero = ({ onCTA }) => {
-    const [active, setActive] = useState(2); // start at center card
+    const [active, setActive] = useState(2);
     const total = programs.length;
+    const current = programs[active];
 
     useEffect(() => {
-        const id = setInterval(() => {
-            setActive((p) => (p + 1) % total);
-        }, 5500);
+        const id = setInterval(() => setActive((p) => (p + 1) % total), 5500);
         return () => clearInterval(id);
     }, [total]);
 
     const next = () => setActive((p) => (p + 1) % total);
     const prev = () => setActive((p) => (p - 1 + total) % total);
 
-    const current = programs[active];
-
     return (
-        <section className="scene bg-background" aria-label="Hero">
+        <section className="scene bg-background" aria-label="Hero" data-testid="scene-hero">
             {/* Morphing background */}
             <AnimatePresence mode="sync">
                 <motion.div
@@ -39,185 +39,165 @@ export const Scene1Hero = ({ onCTA }) => {
                 >
                     <Placeholder
                         tone={current.tone}
-                        label={`HERO BG · ${current.title} ${current.subtitle}`}
-                        overlay={0.55}
+                        label={current.imageLabel}
+                        overlay={0.65}
                     />
                     <div
                         className="absolute inset-0 pointer-events-none"
                         style={{
                             backdropFilter: 'blur(28px)',
+                            WebkitBackdropFilter: 'blur(28px)',
                             background:
-                                'linear-gradient(180deg, hsl(0 0% 0% / 0.30), hsl(0 0% 0% / 0.7))',
+                                'linear-gradient(180deg, hsl(0 0% 0% / 0.45), hsl(0 0% 0% / 0.78))',
                         }}
                     />
                 </motion.div>
             </AnimatePresence>
 
-            {/* Decorative pattern */}
-            <div className="absolute inset-0 pattern-islamic opacity-40 pointer-events-none" />
+            <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
 
-            {/* 3D Coverflow carousel */}
-            <div className="relative z-10 h-full w-full flex items-center justify-center">
+            {/* Layout grid: text left, carousel right (lg+); stacks on smaller */}
+            <div className="relative z-10 h-full w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-2 lg:gap-6 px-5 sm:px-8 lg:pl-14 lg:pr-24 pt-24 pb-20 lg:pt-28 lg:pb-24">
+                {/* Left — brand block */}
+                <div className="flex flex-col justify-end lg:justify-center max-w-[520px] order-2 lg:order-1">
+                    <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] text-sage uppercase font-medium">
+                        Faris Hammadi · The Arena
+                    </div>
+                    <h1 className="font-display font-bold text-foreground text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-[0.95] mt-3">
+                        Build the man
+                        <span className="block text-foreground/70 font-light">
+                            the world needs.
+                        </span>
+                    </h1>
+                    <p className="font-arabic text-gold text-base sm:text-lg md:text-xl mt-3 lg:mt-4">
+                        القدوة في العمل لا في الكلام
+                    </p>
+                    <div className="flex flex-wrap gap-3 mt-5 lg:mt-7">
+                        <Button
+                            onClick={onCTA}
+                            variant="ghost"
+                            data-testid="hero-cta-walk"
+                            className="btn-power text-xs sm:text-sm h-auto"
+                        >
+                            Walk the Path
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            data-testid="hero-cta-watch"
+                            className="btn-glass text-xs sm:text-sm h-auto"
+                        >
+                            Watch Reel
+                        </Button>
+                    </div>
+                </div>
+
+                {/* Right — 3D coverflow */}
                 <div
-                    className="relative h-[58vh] max-h-[520px] w-full max-w-[1100px] flex items-center justify-center"
+                    className="relative w-full h-full min-h-0 order-1 lg:order-2"
                     style={{ perspective: '1800px' }}
                 >
-                    {programs.map((p, i) => {
-                        const offset = i - active;
-                        const abs = Math.abs(offset);
-                        const isCenter = offset === 0;
-                        const tx = offset * 240;
-                        const rot = offset * -28;
-                        const scale = isCenter ? 1 : 1 - abs * 0.12;
-                        const z = isCenter ? 60 : 30 - abs * 10;
-                        const opacity = abs > 2 ? 0 : 1 - abs * 0.25;
+                    <div className="absolute inset-0 flex items-center justify-center">
+                        {programs.map((p, i) => {
+                            const offset = i - active;
+                            const abs = Math.abs(offset);
+                            const isCenter = offset === 0;
+                            // Responsive translation: tighter on mobile, wider on lg
+                            const tx = `calc(${offset} * clamp(110px, 16vw, 220px))`;
+                            const rot = offset * -25;
+                            const scale = isCenter ? 1 : 1 - abs * 0.12;
+                            const z = isCenter ? 60 : 30 - abs * 10;
+                            const opacity = abs > 2 ? 0 : 1 - abs * 0.28;
 
-                        return (
-                            <motion.button
-                                key={p.id}
-                                onClick={() => setActive(i)}
-                                aria-label={`${p.title} ${p.subtitle}`}
-                                animate={{
-                                    x: tx,
-                                    rotateY: rot,
-                                    scale,
-                                    opacity,
-                                    zIndex: z,
-                                }}
-                                transition={{
-                                    duration: 0.9,
-                                    ease: [0.22, 1, 0.36, 1],
-                                }}
-                                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] sm:w-[300px] md:w-[340px] aspect-[3/4] rounded-2xl overflow-hidden glass-card group"
-                                style={{
-                                    transformStyle: 'preserve-3d',
-                                    boxShadow: isCenter
-                                        ? '0 30px 80px -20px hsl(146 50% 36% / 0.4)'
-                                        : '0 20px 40px -20px hsl(0 0% 0% / 0.6)',
-                                }}
-                            >
-                                <Placeholder
-                                    tone={p.tone}
-                                    label={p.imageLabel}
-                                    overlay={isCenter ? 0.25 : 0.45}
-                                />
-                                <div className="absolute inset-x-0 bottom-0 p-5 z-[5] text-left bg-gradient-to-t from-black/85 via-black/40 to-transparent">
-                                    <div className="text-[0.6rem] tracking-[0.3em] text-sage uppercase font-display font-medium">
-                                        {p.number}
+                            return (
+                                <motion.button
+                                    key={p.id}
+                                    onClick={() => setActive(i)}
+                                    aria-label={`${p.title} ${p.subtitle}`}
+                                    data-testid={`hero-card-${p.id}`}
+                                    animate={{
+                                        x: tx,
+                                        rotateY: rot,
+                                        scale,
+                                        opacity,
+                                        zIndex: z,
+                                    }}
+                                    transition={{
+                                        duration: 0.9,
+                                        ease: [0.22, 1, 0.36, 1],
+                                    }}
+                                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[170px] sm:w-[210px] md:w-[230px] lg:w-[260px] xl:w-[290px] aspect-[3/4] rounded-2xl overflow-hidden glass-card group"
+                                    style={{
+                                        transformStyle: 'preserve-3d',
+                                        boxShadow: isCenter
+                                            ? '0 30px 80px -20px hsl(146 50% 36% / 0.4)'
+                                            : '0 20px 40px -20px hsl(0 0% 0% / 0.6)',
+                                    }}
+                                >
+                                    <Placeholder
+                                        tone={p.tone}
+                                        label={p.imageLabel}
+                                        overlay={isCenter ? 0.2 : 0.45}
+                                    />
+                                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-[5] text-left bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+                                        <div className="text-[0.55rem] sm:text-[0.6rem] tracking-[0.3em] text-sage uppercase font-display font-medium">
+                                            {p.number}
+                                        </div>
+                                        <div className="font-arabic text-gold text-xs sm:text-sm mt-1">
+                                            {p.arabic}
+                                        </div>
+                                        <div className="font-display font-bold text-foreground text-base sm:text-lg leading-tight mt-1">
+                                            {p.title}
+                                            <span className="block text-foreground/85">
+                                                {p.subtitle}
+                                            </span>
+                                        </div>
                                     </div>
-                                    <div className="font-arabic text-gold text-base mt-1">
-                                        {p.arabic}
-                                    </div>
-                                    <div className="font-display font-bold text-foreground text-xl leading-tight mt-1">
-                                        {p.title}
-                                        <span className="block text-foreground/85">
-                                            {p.subtitle}
-                                        </span>
-                                    </div>
-                                </div>
-                                {isCenter && (
-                                    <div className="absolute top-4 right-4 z-[6] w-10 h-10 rounded-full bg-primary/90 grid place-items-center text-primary-foreground shadow-glow">
-                                        <Play size={14} fill="currentColor" />
-                                    </div>
-                                )}
-                            </motion.button>
-                        );
-                    })}
+                                    {isCenter && (
+                                        <div className="absolute top-3 right-3 z-[6] w-9 h-9 rounded-full bg-primary/90 grid place-items-center text-primary-foreground shadow-glow">
+                                            <Play size={12} fill="currentColor" />
+                                        </div>
+                                    )}
+                                </motion.button>
+                            );
+                        })}
+                    </div>
                 </div>
             </div>
 
-            {/* Brand statement — bottom-left */}
-            <div className="absolute bottom-10 left-6 md:left-12 z-20 max-w-[420px]">
-                <div className="text-[0.65rem] tracking-[0.4em] text-sage uppercase font-display font-medium">
-                    Faris Hammadi · The Arena
-                </div>
-                <h1 className="font-display font-bold text-foreground text-4xl sm:text-5xl lg:text-6xl leading-[0.95] mt-3">
-                    Build the man
-                    <span className="block text-foreground/70 font-light">
-                        the world needs.
-                    </span>
-                </h1>
-                <p className="font-arabic text-gold text-lg md:text-xl mt-3">
-                    القدوة في العمل لا في الكلام
-                </p>
-                <div className="flex gap-3 mt-6">
-                    <Button
-                        onClick={onCTA}
-                        variant="ghost"
-                        className="btn-power text-sm"
-                    >
-                        Walk the Path
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        className="btn-glass text-sm"
-                    >
-                        Watch Reel
-                    </Button>
-                </div>
-            </div>
-
-            {/* Counter — bottom-right */}
-            <div className="absolute bottom-10 right-6 md:right-12 z-20 text-right">
-                <div className="font-display text-[0.65rem] tracking-[0.4em] text-foreground/40 uppercase mb-2">
+            {/* Counter — bottom-right (responsive position) */}
+            <div className="absolute bottom-4 right-5 md:bottom-8 md:right-10 z-20 text-right pointer-events-auto">
+                <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] text-foreground/40 uppercase mb-1 sm:mb-2">
                     Program
                 </div>
-                <div className="font-display text-foreground text-4xl md:text-5xl font-bold leading-none">
+                <div className="font-display text-foreground text-2xl sm:text-3xl md:text-4xl font-bold leading-none">
                     {String(active + 1).padStart(2, '0')}
-                    <span className="text-foreground/30 text-2xl">
+                    <span className="text-foreground/30 text-base sm:text-xl md:text-2xl">
                         /{String(total).padStart(2, '0')}
                     </span>
                 </div>
-                <div className="flex gap-2 mt-4 justify-end">
+                <div className="flex gap-1.5 mt-3 justify-end">
                     <button
                         onClick={prev}
-                        className="w-11 h-11 grid place-items-center rounded-full glass-card hover:border-primary/50 transition-colors"
+                        data-testid="hero-prev"
+                        className="w-9 h-9 md:w-10 md:h-10 grid place-items-center rounded-full glass-card hover:border-primary/50 transition-colors"
                         aria-label="Previous"
                     >
-                        <ChevronLeft size={18} />
+                        <ChevronLeft size={16} />
                     </button>
                     <button
                         onClick={next}
-                        className="w-11 h-11 grid place-items-center rounded-full glass-card hover:border-primary/50 transition-colors"
+                        data-testid="hero-next"
+                        className="w-9 h-9 md:w-10 md:h-10 grid place-items-center rounded-full glass-card hover:border-primary/50 transition-colors"
                         aria-label="Next"
                     >
-                        <ChevronRight size={18} />
+                        <ChevronRight size={16} />
                     </button>
                 </div>
             </div>
 
-            {/* Vertical dot progress — left side */}
-            <div className="hidden lg:flex absolute left-12 top-1/2 -translate-y-1/2 z-20 flex-col gap-3">
-                {programs.map((p, i) => (
-                    <button
-                        key={p.id}
-                        onClick={() => setActive(i)}
-                        className="flex items-center gap-3 group"
-                        aria-label={`Show ${p.title}`}
-                    >
-                        <span
-                            className={`block transition-all duration-500 rounded-full ${
-                                active === i
-                                    ? 'w-1 h-8 bg-primary shadow-glow'
-                                    : 'w-1 h-1 bg-foreground/30 group-hover:bg-foreground/70'
-                            }`}
-                        />
-                        <span
-                            className={`font-display text-[0.65rem] tracking-[0.25em] uppercase transition-colors ${
-                                active === i
-                                    ? 'text-foreground'
-                                    : 'text-foreground/30'
-                            }`}
-                        >
-                            {p.title}
-                        </span>
-                    </button>
-                ))}
-            </div>
-
-            {/* Scroll hint */}
-            <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 animate-drift">
-                <span className="w-px h-6 bg-foreground/30" />
+            {/* Scroll hint — hidden on small screens to save space */}
+            <div className="hidden sm:flex absolute bottom-2 left-1/2 -translate-x-1/2 z-20 items-center gap-2 font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 animate-drift">
+                <span className="w-px h-4 sm:h-6 bg-foreground/30" />
                 Scroll
             </div>
         </section>
