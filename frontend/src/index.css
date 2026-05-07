@@ -182,9 +182,10 @@
 }
 
 .scene-tall {
-    /* Used for pinned scenes — Words, Programs, etc. Height set per-scene. */
+    /* Used for pinned scenes — Words, Programs, etc. Height set per-scene.
+       NOTE: do NOT set overflow:hidden here — that creates a scroll container
+       which prevents `position: sticky` children from sticking to the viewport. */
     width: 100vw;
-    overflow: hidden;
     position: relative;
 }
 

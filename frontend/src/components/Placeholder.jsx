@@ -8,6 +8,8 @@ import { getImageForLabel } from '@/lib/images';
  * Otherwise falls back to the elegant gradient placeholder with scene-tagged label.
  *
  * tone: 'tone-athlete' | 'tone-scholar' | 'tone-outdoor' | undefined
+ * eager: when true, image loads immediately with high fetch priority
+ *        (use for above-the-fold / active hero card).
  */
 export const Placeholder = ({
     label = 'IMAGE PLACEHOLDER',
@@ -16,6 +18,7 @@ export const Placeholder = ({
     showGrain = true,
     overlay = 0.3,
     objectPosition = 'center',
+    eager = false,
     children,
 }) => {
     const realImage = getImageForLabel(label);
@@ -26,8 +29,9 @@ export const Placeholder = ({
                 <img
                     src={realImage}
                     alt={label}
-                    loading="lazy"
+                    loading={eager ? 'eager' : 'lazy'}
                     decoding="async"
+                    fetchpriority={eager ? 'high' : 'auto'}
                     className="absolute inset-0 w-full h-full object-cover"
                     style={{ objectPosition }}
                 />

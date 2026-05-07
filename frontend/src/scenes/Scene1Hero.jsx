@@ -41,6 +41,7 @@ export const Scene1Hero = ({ onCTA }) => {
                         tone={current.tone}
                         label={current.imageLabel}
                         overlay={0.65}
+                        eager
                     />
                     <div
                         className="absolute inset-0 pointer-events-none"
@@ -137,6 +138,7 @@ export const Scene1Hero = ({ onCTA }) => {
                                         tone={p.tone}
                                         label={p.imageLabel}
                                         overlay={isCenter ? 0.2 : 0.45}
+                                        eager={isCenter}
                                     />
                                     <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-[5] text-left bg-gradient-to-t from-black/85 via-black/40 to-transparent">
                                         <div className="text-[0.55rem] sm:text-[0.6rem] tracking-[0.3em] text-sage uppercase font-display font-medium">
