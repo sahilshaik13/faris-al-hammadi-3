@@ -1,0 +1,5 @@
+/* App.css — minimal shell. All design lives in index.css */
+.App {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+}
