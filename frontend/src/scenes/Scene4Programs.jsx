@@ -10,30 +10,61 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Scene 4 — The Programs (horizontal pinned scroll).
  * GSAP-driven: section is pinned in view while a horizontal track translates.
- * The total scroll distance equals (frames - 1) viewports, so it feels tight
- * (no blank dead-space) and exits cleanly into Scene 5.
+ * The total scroll distance equals the track overflow plus a small tail so the
+ * last card sits cleanly inside the viewport before the pin releases.
+ *
+ * Layout:
+ *   • A dedicated header band at the top (auto-height) carries the scene tag,
+ *     Arabic title and "Five paths. One direction." headline.
+ *   • The horizontal track lives in the remaining flex-1 region, so cards can
+ *     never run underneath the headline regardless of viewport size.
  */
 export const Scene4Programs = () => {
     const sectionRef = useRef(null);
     const trackRef = useRef(null);
+    const progressFillRef = useRef(null);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
             const track = trackRef.current;
-            if (!track) return;
+            const section = sectionRef.current;
+            const fill = progressFillRef.current;
+            if (!track || !section) return;
 
-            const distance = () => track.scrollWidth - window.innerWidth;
+            const getDistance = () => {
+                const cards = track.querySelectorAll('[data-program-card]');
+                const lastCard = cards[cards.length - 1];
+                if (!lastCard) return 0;
+
+                const vw = window.innerWidth;
+                const rightPadding = vw >= 1024 ? 56 : vw >= 768 ? 40 : 20;
+                const lastRightWithinTrack = lastCard.offsetLeft + lastCard.offsetWidth;
+                const visibleRightTarget = vw - rightPadding;
+                return Math.max(0, lastRightWithinTrack - visibleRightTarget);
+            };
 
             const tween = gsap.to(track, {
-                x: () => -distance(),
+                x: () => -getDistance(),
                 ease: 'none',
                 scrollTrigger: {
-                    trigger: sectionRef.current,
+                    trigger: section,
                     start: 'top top',
-                    end: () => `+=${distance()}`,
-                    scrub: 0.6,
+                    end: () => `+=${Math.ceil(getDistance())}`,
+                    scrub: true,
                     pin: true,
                     anticipatePin: 1,
+                    fastScrollEnd: true,
+                    onUpdate: (self) => {
+                        if (fill) fill.style.width = `${(self.progress * 100).toFixed(2)}%`;
+                    },
+                    onLeave: () => {
+                        if (fill) fill.style.width = '100%';
+                        gsap.set(track, { x: -getDistance() });
+                    },
+                    onLeaveBack: () => {
+                        if (fill) fill.style.width = '0%';
+                        gsap.set(track, { x: 0 });
+                    },
                     invalidateOnRefresh: true,
                 },
             });
@@ -47,39 +78,42 @@ export const Scene4Programs = () => {
     return (
         <section
             ref={sectionRef}
-            className="relative bg-background"
+            className="relative bg-background flex flex-col"
             style={{ height: '100vh' }}
             aria-label="The Programs"
             data-testid="scene-programs"
         >
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
 
-            {/* Sticky section heading */}
-            <div className="absolute top-20 md:top-24 left-5 md:left-12 z-30 max-w-md">
-                <div className="font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
-                    04 · The Programs
+            {/* Header band — sits ABOVE the track, never overlaps cards */}
+            <header className="relative z-30 flex items-end justify-between gap-4 px-5 md:px-12 pt-20 sm:pt-24 md:pt-28 pb-3 md:pb-4">
+                <div className="max-w-[26rem] md:max-w-[34rem]">
+                    <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
+                        04 · The Programs
+                    </div>
+                    <div className="font-arabic text-gold text-sm sm:text-base md:text-lg mt-1">
+                        البرامج
+                    </div>
+                    <h2 className="font-display font-bold text-foreground text-xl sm:text-2xl md:text-3xl lg:text-[2.6rem] leading-[0.95] mt-1.5">
+                        Five paths.
+                        <span className="block text-foreground/55 font-light">
+                            One direction.
+                        </span>
+                    </h2>
                 </div>
-                <div className="font-arabic text-gold text-base md:text-xl mt-1">
-                    البرامج
+                <div className="hidden sm:flex items-center gap-2 font-display text-[0.55rem] md:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 pb-2 shrink-0">
+                    <span className="block w-6 md:w-8 h-px bg-foreground/30" />
+                    Scroll → Horizontal
                 </div>
-                <h2 className="font-display font-bold text-foreground text-2xl sm:text-3xl md:text-5xl leading-[0.95] mt-2">
-                    Five paths.
-                    <span className="block text-foreground/55 font-light">
-                        One direction.
-                    </span>
-                </h2>
-            </div>
+            </header>
 
-            <div className="absolute top-20 md:top-24 right-5 md:right-12 z-30 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 hidden sm:block">
-                Scroll → Horizontal
-            </div>
-
-            {/* Horizontal track (pinned by GSAP) */}
-            <div className="h-full w-full flex items-center overflow-hidden pt-44 sm:pt-48 lg:pt-56 pb-10">
+            {/* Horizontal track (pinned by GSAP) — flex-1 means it occupies all
+                remaining vertical space below the header band */}
+            <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden pb-10">
                 <div
                     ref={trackRef}
                     data-track
-                    className="flex gap-5 sm:gap-7 md:gap-10 pl-[5vw] pr-[15vw] will-change-transform"
+                    className="flex gap-4 sm:gap-6 md:gap-8 lg:gap-10 pl-[5vw] pr-[8vw] md:pr-[9vw] will-change-transform"
                 >
                     {programs.map((p, i) => (
                         <ProgramCard key={p.id} p={p} index={i} />
@@ -88,10 +122,12 @@ export const Scene4Programs = () => {
             </div>
 
             {/* Bottom progress bar */}
-            <ProgressBar sectionRef={sectionRef} />
+            <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-foreground/8 z-30">
+                <div ref={progressFillRef} className="h-full bg-primary shadow-glow w-0" />
+            </div>
 
             {/* Counter */}
-            <div className="absolute bottom-6 right-5 md:right-12 z-30 font-display text-[0.7rem] tracking-[0.3em] uppercase text-foreground/55">
+            <div className="absolute bottom-5 right-5 md:right-12 z-30 font-display text-[0.65rem] md:text-[0.7rem] tracking-[0.3em] uppercase text-foreground/55">
                 {programs.length} Programs
             </div>
         </section>
@@ -100,8 +136,9 @@ export const Scene4Programs = () => {
 
 const ProgramCard = ({ p, index }) => (
     <article
-        className="relative shrink-0 w-[80vw] sm:w-[58vw] md:w-[44vw] lg:w-[36vw] xl:w-[32vw] aspect-[3/4] max-h-[70vh] rounded-3xl overflow-hidden glass-card group"
+        className="relative shrink-0 w-[78vw] sm:w-[54vw] md:w-[42vw] lg:w-[34vw] xl:w-[30vw] aspect-[3/4] max-h-[68vh] rounded-3xl overflow-hidden glass-card group"
         data-testid={`program-card-${p.id}`}
+        data-program-card
     >
         <Placeholder tone={p.tone} label={p.imageLabel} overlay={0.5} />
 
@@ -113,37 +150,37 @@ const ProgramCard = ({ p, index }) => (
             {String(index + 1).padStart(2, '0')}
         </div>
 
-        <div className="absolute inset-0 z-[5] flex flex-col justify-between p-5 sm:p-7 md:p-9">
+        <div className="absolute inset-0 z-[5] flex flex-col justify-between p-4 sm:p-6 md:p-8">
             <div className="flex items-center justify-between">
-                <span className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] text-sage uppercase">
+                <span className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.35em] text-sage uppercase">
                     {p.number}
                 </span>
-                <span className="font-arabic text-gold text-base sm:text-lg">
+                <span className="font-arabic text-gold text-sm sm:text-base">
                     {p.arabic}
                 </span>
             </div>
 
             <div>
-                <h3 className="font-display font-bold text-foreground text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[0.9]">
+                <h3 className="font-display font-bold text-foreground text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-[0.92]">
                     {p.title}
                     <span className="block text-foreground/85">
                         {p.subtitle}
                     </span>
                 </h3>
-                <p className="text-foreground/70 text-xs sm:text-sm md:text-base mt-3 sm:mt-4 max-w-sm leading-relaxed">
+                <p className="text-foreground/70 text-[0.7rem] sm:text-xs md:text-sm mt-2 sm:mt-3 max-w-sm leading-relaxed">
                     {p.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mt-4 sm:mt-5">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
                     {p.tags.map((t) => (
                         <span
                             key={t}
-                            className="font-display text-[0.6rem] tracking-[0.2em] uppercase px-3 py-1 rounded-full border border-[hsl(0_0%_100%/0.18)] text-foreground/75"
+                            className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] uppercase px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-[hsl(0_0%_100%/0.18)] text-foreground/75"
                         >
                             {t}
                         </span>
                     ))}
                 </div>
-                <button className="mt-5 sm:mt-6 inline-flex items-center gap-2 font-display font-semibold text-sage text-xs sm:text-sm tracking-wide hover:text-foreground transition-colors group/btn">
+                <button className="mt-4 sm:mt-5 inline-flex items-center gap-2 font-display font-semibold text-sage text-[0.7rem] sm:text-xs md:text-sm tracking-wide hover:text-foreground transition-colors group/btn">
                     Explore Program
                     <ArrowRight
                         size={14}
@@ -155,35 +192,5 @@ const ProgramCard = ({ p, index }) => (
         <div className="absolute inset-0 ring-1 ring-inset ring-[hsl(0_0%_100%/0.06)] group-hover:ring-primary/40 transition-all duration-700 ease-cinematic rounded-3xl pointer-events-none" />
     </article>
 );
-
-const ProgressBar = ({ sectionRef }) => {
-    const fillRef = useRef(null);
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.to(fillRef.current, {
-                width: '100%',
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: 'top top',
-                    end: () => {
-                        const tr = sectionRef.current?.querySelector('[data-track]');
-                        // fallback: same range as the main pin
-                        return `+=${(tr?.scrollWidth || window.innerWidth) - window.innerWidth}`;
-                    },
-                    scrub: 0.6,
-                    invalidateOnRefresh: true,
-                },
-            });
-        }, sectionRef);
-        return () => ctx.revert();
-    }, [sectionRef]);
-
-    return (
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-foreground/8 z-30">
-            <div ref={fillRef} className="h-full bg-primary shadow-glow w-0" />
-        </div>
-    );
-};
 
 export default Scene4Programs;

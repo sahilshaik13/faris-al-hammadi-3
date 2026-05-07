@@ -176,16 +176,26 @@
 ------------------------------------------------------------------ */
 .scene {
     height: 100vh;
-    width: 100vw;
+    width: 100%;
     overflow: hidden;
     position: relative;
+}
+
+/* Use the dynamic viewport unit on supporting browsers so mobile chrome
+   (URL bar showing/hiding) doesn't shift the section's effective height
+   after load — this keeps absolute-centred layers locked to the visible
+   centre and prevents the hero carousel from drifting on first paint. */
+@supports (height: 100dvh) {
+    .scene {
+        height: 100dvh;
+    }
 }
 
 .scene-tall {
     /* Used for pinned scenes — Words, Programs, etc. Height set per-scene.
        NOTE: do NOT set overflow:hidden here — that creates a scroll container
        which prevents `position: sticky` children from sticking to the viewport. */
-    width: 100vw;
+    width: 100%;
     position: relative;
 }
 

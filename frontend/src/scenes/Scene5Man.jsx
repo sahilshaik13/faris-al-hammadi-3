@@ -14,12 +14,12 @@ export const Scene5Man = ({ onCTA }) => {
         <section className="scene bg-background" aria-label="The Man" data-testid="scene-man">
             <Placeholder
                 tone="tone-scholar"
-                label="Image 14 — Faris Hammadi (thobe portrait)"
+                label="Image 15 — Quran reading"
                 overlay={0.55}
                 objectPosition="center top"
                 className="!absolute inset-0"
             />
-            <div className="absolute inset-0 bg-gradient-to-tr from-black/75 via-black/35 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/40 to-transparent pointer-events-none" />
 
             {/* Connecting lines SVG — only on lg+ */}
             <svg
@@ -66,7 +66,7 @@ export const Scene5Man = ({ onCTA }) => {
             </div>
 
             {/* Stats row — positioned in upper third on lg+ to avoid the name block */}
-            <div className="absolute top-32 md:top-36 inset-x-5 lg:inset-auto lg:top-auto z-[10] flex flex-row lg:block gap-3 lg:gap-0 justify-between flex-wrap pointer-events-none">
+            <div className="absolute top-28 md:top-32 inset-x-5 lg:inset-auto lg:top-auto z-[10] flex flex-row lg:block gap-2 sm:gap-3 lg:gap-0 justify-between flex-wrap pointer-events-none">
                 <FloatingCard
                     num="500+"
                     label="Youth Mentored"
@@ -110,18 +110,18 @@ export const Scene5Man = ({ onCTA }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute bottom-20 sm:bottom-10 left-5 md:left-12 z-[10] max-w-[480px]"
+                className="absolute bottom-16 sm:bottom-8 md:bottom-10 left-5 md:left-12 z-[10] max-w-[480px]"
             >
-                <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] uppercase text-sage mb-2 sm:mb-3">
+                <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] uppercase text-sage mb-1.5 sm:mb-2">
                     Mentor · Athlete · Role Model
                 </div>
                 <h2 className="font-display font-bold text-foreground text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight">
                     Faris Hammadi
                 </h2>
-                <div className="font-arabic text-gold text-lg sm:text-xl md:text-2xl mt-2 sm:mt-3">
+                <div className="font-arabic text-gold text-lg sm:text-xl md:text-2xl mt-1.5 sm:mt-2">
                     فارس حمادي
                 </div>
-                <p className="text-foreground/65 mt-3 sm:mt-5 max-w-[420px] leading-relaxed text-xs sm:text-sm md:text-base">
+                <p className="text-foreground/65 mt-2.5 sm:mt-4 max-w-[420px] leading-relaxed text-xs sm:text-sm md:text-base">
                     Eight years building the path. From the gym floor to the lecture
                     hall — walking the values he asks others to carry.
                 </p>
@@ -133,7 +133,7 @@ export const Scene5Man = ({ onCTA }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.7, delay: 1.0 }}
-                className="absolute bottom-6 sm:bottom-10 right-5 md:right-12 z-[10]"
+                className="absolute bottom-5 sm:bottom-8 right-5 md:right-12 z-[10]"
             >
                 <Button
                     onClick={onCTA}

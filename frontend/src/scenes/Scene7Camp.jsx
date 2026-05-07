@@ -141,18 +141,18 @@ export const Scene7Camp = () => {
                                 delay: 0.3 + i * 0.12,
                                 ease: [0.22, 1, 0.36, 1],
                             }}
-                            className={`absolute ${positions[i]} glass-strong rounded-xl md:rounded-2xl px-3 py-2 md:px-5 md:py-4 max-w-[160px] md:max-w-[200px] pointer-events-auto`}
+                            className={`absolute ${positions[i]} glass-strong rounded-xl md:rounded-2xl px-2.5 py-2 md:px-4 md:py-3 min-w-[120px] max-w-[160px] sm:min-w-[160px] sm:max-w-[210px] md:max-w-[230px] pointer-events-auto`}
                             data-testid={`camp-card-${c.icon}`}
                         >
                             <div className="flex items-center gap-2 md:gap-3">
                                 <span className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-primary/15 border border-primary/30 grid place-items-center text-sage shrink-0">
                                     <Icon size={14} />
                                 </span>
-                                <div className="min-w-0">
-                                    <div className="font-display font-bold text-foreground text-xs md:text-sm truncate">
+                                <div className="min-w-0 flex-1">
+                                    <div className="font-display font-bold text-foreground text-[0.72rem] md:text-sm leading-tight">
                                         {c.title}
                                     </div>
-                                    <div className="font-display text-[0.55rem] md:text-[0.65rem] tracking-[0.2em] uppercase text-foreground/55 truncate">
+                                    <div className="font-display text-[0.5rem] md:text-[0.6rem] tracking-normal md:tracking-[0.18em] md:uppercase text-foreground/60 leading-tight mt-0.5">
                                         {c.subtitle}
                                     </div>
                                 </div>

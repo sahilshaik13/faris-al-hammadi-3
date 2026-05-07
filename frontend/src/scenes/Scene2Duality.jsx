@@ -10,6 +10,13 @@ import Placeholder from '@/components/Placeholder';
  * `whileInView` directly on each panel, the initial `x: -100%` / `x: 100%`
  * transform would push them off-screen — and IntersectionObserver would
  * report intersectionRatio = 0, so the animation would never fire.
+ *
+ * Layout rules:
+ *   • Each panel's caption block is constrained to its OWN half — it never
+ *     bleeds across the centre seam, so the "SAME MAN." headline always
+ *     sits over a clean negative-space band.
+ *   • On small viewports the centre headline is pulled up so the seam
+ *     shimmer + bottom captions retain breathing room.
  */
 export const Scene2Duality = () => {
     const sectionRef = useRef(null);
@@ -41,14 +48,16 @@ export const Scene2Duality = () => {
                     <span className="hidden md:block absolute left-3 bottom-10 writing-vertical-flip font-display font-bold text-[0.7rem] tracking-[0.3em] text-foreground/30 z-[5]">
                         THE ARENA
                     </span>
-                    <div className="absolute bottom-6 sm:bottom-8 left-5 sm:left-8 right-5 sm:right-8 md:right-1/3 z-[6]">
-                        <div className="text-sage uppercase font-display font-medium tracking-[0.3em] text-[0.6rem] sm:text-[0.65rem] mb-2 sm:mb-3">
+                    {/* Caption — pinned to the left half only (right edge stops
+                        well before the seam so it cannot overlap centre text) */}
+                    <div className="absolute bottom-5 sm:bottom-7 md:bottom-9 left-4 sm:left-6 md:left-10 right-3 sm:right-5 md:right-8 z-[6]">
+                        <div className="text-sage uppercase font-display font-medium tracking-[0.3em] text-[0.55rem] sm:text-[0.65rem] mb-1.5 sm:mb-2">
                             Discipline
                         </div>
-                        <div className="font-display font-bold text-foreground text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                        <div className="font-display font-bold text-foreground text-xl sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
                             5 DAYS / WEEK
                         </div>
-                        <div className="text-foreground/75 mt-1.5 sm:mt-2 text-xs sm:text-sm md:text-base">
+                        <div className="text-foreground/75 mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm">
                             No shortcuts. No excuses.
                         </div>
                     </div>
@@ -74,17 +83,18 @@ export const Scene2Duality = () => {
                     <span className="hidden md:block absolute right-3 bottom-10 writing-vertical font-arabic font-bold text-3xl text-gold/30 z-[5]">
                         القدوة
                     </span>
+                    {/* Caption — pinned to the right half only */}
                     <div
-                        className="absolute bottom-6 sm:bottom-8 right-5 sm:right-8 left-5 sm:left-8 md:left-1/3 z-[6] text-right"
+                        className="absolute bottom-5 sm:bottom-7 md:bottom-9 right-4 sm:right-6 md:right-10 left-3 sm:left-5 md:left-8 z-[6] text-right"
                         dir="rtl"
                     >
-                        <div className="text-gold uppercase font-arabic font-bold tracking-[0.2em] text-xs sm:text-sm mb-1.5 sm:mb-2">
+                        <div className="text-gold uppercase font-arabic font-bold tracking-[0.2em] text-[0.65rem] sm:text-xs md:text-sm mb-1 sm:mb-1.5">
                             القيم
                         </div>
-                        <div className="font-arabic font-bold text-foreground text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                        <div className="font-arabic font-bold text-foreground text-xl sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
                             ١٠+ سنوات
                         </div>
-                        <div className="font-arabic text-gold/90 mt-1.5 sm:mt-2 text-xs sm:text-sm md:text-base">
+                        <div className="font-arabic text-gold/90 mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm">
                             القدوة في العمل لا في الكلام
                         </div>
                     </div>
@@ -102,25 +112,32 @@ export const Scene2Duality = () => {
                 style={{ boxShadow: '0 0 20px hsl(146 50% 36% / 0.7)', zIndex: 11 }}
             />
 
-            {/* Center overlap text */}
+            {/* Center overlap text — pulled up slightly on small screens so the
+                bottom captions never reach into the headline column.
+                NOTE: We center via a non-animated wrapper so framer-motion's
+                inline `transform` (used for `y`) cannot cancel the
+                `translate(-50%,-50%)` centering. */}
+            <div
+                className="absolute left-1/2 top-[42%] sm:top-1/2 z-[20] -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none w-[92%] sm:w-auto px-4"
+                style={{ textShadow: '0 0 40px hsl(0 0% 0% / 0.92)' }}
+            >
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[20] text-center pointer-events-none"
-                style={{ textShadow: '0 0 40px hsl(0 0% 0% / 0.85)' }}
             >
-                <div className="font-display font-bold text-foreground leading-[0.85] text-5xl sm:text-7xl md:text-8xl lg:text-[8rem]">
+                <div className="font-display font-bold text-foreground leading-[0.85] text-[3rem] sm:text-7xl md:text-8xl lg:text-[8rem]">
                     SAME
                     <span className="block">MAN.</span>
                 </div>
-                <div className="font-display text-foreground/50 mt-4 text-xs tracking-[0.4em] uppercase">
+                <div className="font-display text-foreground/55 mt-3 sm:mt-4 text-[0.6rem] sm:text-xs tracking-[0.4em] uppercase">
                     Athlete · Mentor · Believer
                 </div>
             </motion.div>
+            </div>
 
             {/* Scene tag */}
-            <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40">
+            <div className="absolute top-20 sm:top-24 left-1/2 -translate-x-1/2 z-20 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40">
                 02 · The Duality
             </div>
         </section>

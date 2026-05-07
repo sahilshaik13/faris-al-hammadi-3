@@ -18,7 +18,7 @@ export const Scene10Footer = ({ onNavigate }) => {
             <div className="absolute -top-1/3 left-1/2 -translate-x-1/2 w-[60vmin] h-[60vmin] rounded-full bg-primary/8 blur-[140px] pointer-events-none" />
 
             {/* Top — Manifesto strip */}
-            <div className="flex-1 grid place-items-center px-6 md:px-12 pt-32">
+            <div className="flex-1 grid place-items-center px-5 md:px-12 pt-24 sm:pt-28 pb-4 sm:pb-6">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -26,21 +26,21 @@ export const Scene10Footer = ({ onNavigate }) => {
                     transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                     className="text-center max-w-3xl"
                 >
-                    <div className="font-arabic text-gold text-xl md:text-2xl mb-3">
+                    <div className="font-arabic text-gold text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3">
                         القدوة
                     </div>
-                    <p className="font-display text-foreground/85 text-2xl md:text-3xl lg:text-4xl leading-snug font-light tracking-tight text-balance">
+                    <p className="font-display text-foreground/85 text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-snug font-light tracking-tight text-balance">
                         Build the man{' '}
                         <span className="text-foreground/55">the world needs.</span>
                     </p>
-                    <p className="font-arabic text-gold/85 text-base md:text-lg mt-5">
+                    <p className="font-arabic text-gold/85 text-sm sm:text-base md:text-lg mt-3 sm:mt-4">
                         القدوة في العمل لا في الكلام
                     </p>
                 </motion.div>
             </div>
 
             {/* Middle — Links grid */}
-            <div className="border-t border-[hsl(0_0%_100%/0.06)] px-6 md:px-12 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-7xl mx-auto w-full">
+            <div className="border-t border-[hsl(0_0%_100%/0.06)] px-5 md:px-12 py-6 sm:py-8 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto w-full">
                 <FooterCol title="Programs">
                     <FooterLink onClick={() => onNavigate?.(4)}>Character Building</FooterLink>
                     <FooterLink onClick={() => onNavigate?.(4)}>Life Skills</FooterLink>
@@ -74,7 +74,7 @@ export const Scene10Footer = ({ onNavigate }) => {
             </div>
 
             {/* Bottom — Brand mark + copyright */}
-            <div className="border-t border-[hsl(0_0%_100%/0.06)] px-6 md:px-12 py-6 flex flex-col md:flex-row items-center justify-between gap-3 max-w-7xl mx-auto w-full">
+            <div className="border-t border-[hsl(0_0%_100%/0.06)] px-5 md:px-12 py-4 sm:py-5 flex flex-col md:flex-row items-center justify-between gap-3 max-w-7xl mx-auto w-full">
                 <button
                     onClick={() => onNavigate?.(1)}
                     className="flex items-center gap-3 group"
@@ -99,16 +99,16 @@ export const Scene10Footer = ({ onNavigate }) => {
 
 const FooterCol = ({ title, children }) => (
     <div>
-        <div className="font-display text-[0.65rem] tracking-[0.4em] uppercase text-foreground/40 mb-4">
+        <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.4em] uppercase text-foreground/40 mb-3">
             {title}
         </div>
-        <ul className="flex flex-col gap-2.5">{children}</ul>
+        <ul className="flex flex-col gap-2">{children}</ul>
     </div>
 );
 
 const FooterLink = ({ children, onClick, href }) => {
     const cls =
-        'flex items-center font-display text-foreground/70 hover:text-foreground transition-colors text-sm';
+        'flex items-center font-display text-foreground/70 hover:text-foreground transition-colors text-xs sm:text-sm';
     if (href) {
         return (
             <li>

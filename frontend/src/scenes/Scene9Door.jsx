@@ -95,29 +95,29 @@ export const Scene9Door = ({ onCTA }) => {
             </div>
 
             {/* Centered text & CTA */}
-            <div className="absolute inset-0 z-20 flex flex-col items-center justify-end pb-24 md:pb-32 text-center px-6">
+            <div className="absolute inset-0 z-20 flex flex-col items-center justify-end pb-14 sm:pb-20 md:pb-24 text-center px-5">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, amount: 0.3 }}
                     transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                 >
-                    <div className="font-arabic text-gold text-lg md:text-2xl mb-3">
+                    <div className="font-arabic text-gold text-base sm:text-lg md:text-2xl mb-2 sm:mb-3">
                         الباب مفتوح
                     </div>
-                    <h2 className="font-display font-bold text-foreground text-5xl sm:text-6xl md:text-7xl lg:text-[7.5rem] leading-[0.9] tracking-tight">
+                    <h2 className="font-display font-bold text-foreground text-4xl sm:text-6xl md:text-7xl lg:text-[7rem] leading-[0.9] tracking-tight">
                         Walk
                         <span className="block text-foreground/65 font-light italic">
                             the Path.
                         </span>
                     </h2>
-                    <p className="text-foreground/65 mt-6 max-w-md mx-auto text-sm md:text-base leading-relaxed">
+                    <p className="text-foreground/65 mt-4 sm:mt-5 max-w-md mx-auto text-xs sm:text-sm md:text-base leading-relaxed">
                         The door is open. The work is yours.
                         <br />
                         Step through when you’re ready.
                     </p>
 
-                    <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
+                    <div className="flex flex-wrap items-center justify-center gap-3 mt-5 sm:mt-7">
                         <Button
                             onClick={onCTA}
                             variant="ghost"

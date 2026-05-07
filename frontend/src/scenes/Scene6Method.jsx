@@ -11,35 +11,35 @@ import { methodSteps } from '@/lib/data';
 export const Scene6Method = () => {
     return (
         <section
-            className="scene bg-background grid grid-cols-1 md:grid-cols-[34%_66%]"
+            className="scene bg-background grid grid-cols-[38%_62%] md:grid-cols-[36%_64%]"
             aria-label="The Method"
             data-testid="scene-method"
         >
             {/* Left — portrait */}
-            <div className="relative h-[28vh] md:h-full">
+            <div className="relative h-full">
                 <Placeholder
                     tone="tone-scholar"
                     label="Image 16 — Faris speaking at mic"
                     overlay={0.45}
                 />
                 <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent" />
-                <div className="absolute bottom-4 md:bottom-6 left-5 md:left-10">
+                <div className="absolute bottom-3 md:bottom-6 left-3 md:left-10">
                     <div className="font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 mb-2">
                         06 · The Method
                     </div>
-                    <div className="font-arabic text-gold text-base md:text-xl">
+                    <div className="font-arabic text-sm md:text-xl text-gold">
                         المنهج
                     </div>
                 </div>
             </div>
 
             {/* Right — timeline (compressed so 4 steps always fit) */}
-            <div className="relative h-full px-5 md:px-10 lg:px-12 py-6 md:py-8 flex flex-col">
-                <div className="mb-4 md:mb-6">
+            <div className="relative h-full px-3 sm:px-4 md:px-10 lg:px-12 pt-6 md:pt-24 pb-5 md:pb-8 flex flex-col">
+                <div className="mb-3 md:mb-5">
                     <div className="font-display text-[0.6rem] md:text-[0.65rem] tracking-[0.4em] uppercase text-sage mb-2">
                         How we work
                     </div>
-                    <h2 className="font-display font-bold text-foreground text-2xl sm:text-3xl md:text-3xl lg:text-4xl xl:text-5xl leading-[0.95]">
+                    <h2 className="font-display font-bold text-foreground text-[1.8rem] sm:text-3xl md:text-3xl lg:text-4xl xl:text-5xl leading-[0.95]">
                         Four steps to
                         <span className="block text-foreground/65 font-light">
                             walk the path.
@@ -47,7 +47,7 @@ export const Scene6Method = () => {
                     </h2>
                 </div>
 
-                <div className="relative pl-7 md:pl-10 flex-1 min-h-0 flex flex-col justify-center">
+                <div className="relative pl-5 sm:pl-7 md:pl-10 flex-1 min-h-0 flex flex-col justify-center">
                     {/* Static timeline track */}
                     <div className="absolute left-2.5 md:left-4 top-1 bottom-1 w-px bg-foreground/10" />
                     {/* Active grow line */}
@@ -59,7 +59,7 @@ export const Scene6Method = () => {
                         className="absolute left-2.5 md:left-4 top-1 w-px bg-gradient-to-b from-primary via-primary/70 to-primary/15"
                     />
 
-                    <ul className="flex flex-col gap-3 md:gap-4 lg:gap-5">
+                    <ul className="flex flex-col gap-2 sm:gap-3 md:gap-4 lg:gap-5">
                         {methodSteps.map((s, i) => (
                             <motion.li
                                 key={s.n}
@@ -75,19 +75,19 @@ export const Scene6Method = () => {
                                 data-testid={`method-step-${s.n}`}
                             >
                                 {/* Node dot */}
-                                <span className="absolute -left-[22px] md:-left-[30px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary shadow-glow" />
-                                <div className="flex items-baseline gap-2 mb-0.5">
-                                    <span className="font-display text-[0.55rem] md:text-[0.6rem] tracking-[0.3em] uppercase text-primary/85">
+                                <span className="absolute -left-[18px] sm:-left-[22px] md:-left-[30px] top-1.5 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-primary shadow-glow" />
+                                <div className="flex items-baseline gap-1 sm:gap-2 mb-0.5">
+                                    <span className="font-display text-[0.45rem] sm:text-[0.55rem] md:text-[0.6rem] tracking-[0.25em] uppercase text-primary/85">
                                         Step {s.n}
                                     </span>
-                                    <span className="font-arabic text-gold text-xs md:text-sm">
+                                    <span className="font-arabic text-gold text-[0.6rem] sm:text-xs md:text-sm">
                                         {s.ar}
                                     </span>
                                 </div>
-                                <div className="font-display font-bold text-foreground text-base sm:text-lg md:text-lg lg:text-xl xl:text-2xl leading-tight">
+                                <div className="font-display font-bold text-foreground text-[0.95rem] sm:text-base md:text-lg lg:text-xl xl:text-2xl leading-tight">
                                     {s.title}
                                 </div>
-                                <p className="text-foreground/60 text-xs sm:text-sm md:text-sm lg:text-[0.95rem] leading-relaxed max-w-[560px] mt-0.5 line-clamp-2 md:line-clamp-none">
+                                <p className="text-foreground/60 text-[0.6rem] sm:text-xs md:text-sm lg:text-[0.95rem] leading-relaxed max-w-[560px] mt-0.5 line-clamp-2 md:line-clamp-none">
                                     {s.body}
                                 </p>
                             </motion.li>

@@ -9,6 +9,14 @@ const QURAN_READING = '/images/quran-reading.png';
 const DEADLIFT = '/images/deadlift.png';
 const KETTLEBELL = '/images/kettlebell.png';
 
+// Stable preload list for startup warm-cache.
+export const criticalImageAssets = [
+    FARIS_THOBE,
+    QURAN_READING,
+    DEADLIFT,
+    KETTLEBELL,
+];
+
 /**
  * Map of PRD image labels → real image URL (or null for gradient).
  * Multiple labels may share the same source if the photography fits the role.

@@ -7,13 +7,25 @@ import { Button } from '@/components/ui/button';
 
 /**
  * Scene 1 — The Arena (Hero)
- * Voyage-style 3D coverflow with morphing background.
- * Layout is split into a left text column and a right carousel column on
- * lg+ viewports, and stacks vertically on mobile/tablet so nothing gets
- * clipped on a 1366×768 laptop.
+ *
+ * Two responsive layouts coexist using absolute positioning layers (NOT a grid),
+ * so post-load reflow can't drift the carousel away from its centred position:
+ *
+ *   • Mobile / tablet: carousel is centred to the section's vertical midline
+ *     via `absolute inset-0 flex items-center`. Text block lives in its own
+ *     absolute layer pinned to the bottom.
+ *
+ *   • Desktop (lg+): carousel sits on the right half of the section; text
+ *     block sits on the left half, vertically centred.
+ *
+ * The card stage uses a fixed-height inner container so cards always render
+ * on a stable midline regardless of font/image load timing.
  */
 export const Scene1Hero = ({ onCTA }) => {
     const [active, setActive] = useState(2);
+    const [viewportW, setViewportW] = useState(
+        typeof window !== 'undefined' ? window.innerWidth : 1280,
+    );
     const total = programs.length;
     const current = programs[active];
 
@@ -22,8 +34,18 @@ export const Scene1Hero = ({ onCTA }) => {
         return () => clearInterval(id);
     }, [total]);
 
+    useEffect(() => {
+        const onResize = () => setViewportW(window.innerWidth);
+        window.addEventListener('resize', onResize, { passive: true });
+        return () => window.removeEventListener('resize', onResize);
+    }, []);
+
     const next = () => setActive((p) => (p + 1) % total);
     const prev = () => setActive((p) => (p - 1 + total) % total);
+    const isLg = viewportW >= 1024;
+    const spacing = isLg
+        ? Math.max(140, Math.min(viewportW * 0.13, 220))
+        : Math.max(96, Math.min(viewportW * 0.18, 170));
 
     return (
         <section className="scene bg-background" aria-label="Hero" data-testid="scene-hero">
@@ -57,79 +79,47 @@ export const Scene1Hero = ({ onCTA }) => {
 
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
 
-            {/* Layout grid: text left, carousel right (lg+); stacks on smaller */}
-            <div className="relative z-10 h-full w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-2 lg:gap-8 px-5 sm:px-8 lg:pl-16 lg:pr-20 pt-24 pb-20 lg:pt-28 lg:pb-28">
-                {/* Left — brand block */}
-                <div className="flex flex-col justify-end lg:justify-center max-w-[560px] order-2 lg:order-1">
-                    <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] text-sage uppercase font-medium">
-                        Faris Hammadi · The Arena
-                    </div>
-                    <h1 className="font-display font-bold text-foreground text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-[0.95] mt-3 lg:mt-4">
-                        Build the man
-                        <span className="block text-foreground/70 font-light">
-                            the world needs.
-                        </span>
-                    </h1>
-                    <p className="font-arabic text-gold text-base sm:text-lg lg:text-xl mt-3 lg:mt-5">
-                        القدوة في العمل لا في الكلام
-                    </p>
-                    <p className="hidden lg:block text-foreground/55 text-sm xl:text-base mt-5 max-w-[440px] leading-relaxed">
-                        A modern brotherhood for young men — where strength, character and faith are forged together.
-                    </p>
-                    <div className="flex flex-wrap gap-3 mt-5 lg:mt-7">
-                        <Button
-                            onClick={onCTA}
-                            variant="ghost"
-                            data-testid="hero-cta-walk"
-                            className="btn-power text-xs sm:text-sm h-auto"
-                        >
-                            Walk the Path
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            data-testid="hero-cta-watch"
-                            className="btn-glass text-xs sm:text-sm h-auto"
-                        >
-                            Watch Reel
-                        </Button>
-                    </div>
-                </div>
+            {/* CAROUSEL LAYER — fills the section so cards align to its true
+                vertical midline on every breakpoint. On lg+ the layer shifts
+                to the right half, leaving the left for the text block.
+                Uses % units (h-full) so it tracks resize / dvh changes 1:1. */}
+            <div
+                className="absolute inset-0 lg:left-[44%] lg:right-0 z-[11] flex items-center justify-center pointer-events-none"
+                style={{ perspective: '1800px' }}
+            >
+                <div className="relative w-full h-full pointer-events-auto">
+                    {programs.map((p, i) => {
+                        const offset = i - active;
+                        const abs = Math.abs(offset);
+                        const isCenter = offset === 0;
+                        const tx = offset * spacing;
+                        const rot = offset * -25;
+                        const scale = isCenter ? 1 : 1 - abs * 0.1;
+                        const z = isCenter ? 60 : 30 - abs * 10;
+                        const opacity = abs > 2 ? 0 : 1 - abs * 0.28;
 
-                {/* Right — 3D coverflow */}
-                <div
-                    className="relative w-full h-full min-h-0 order-1 lg:order-2"
-                    style={{ perspective: '1800px' }}
-                >
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        {programs.map((p, i) => {
-                            const offset = i - active;
-                            const abs = Math.abs(offset);
-                            const isCenter = offset === 0;
-                            // Responsive translation: tighter on mobile, wider on lg
-                            const tx = `calc(${offset} * clamp(110px, 16vw, 220px))`;
-                            const rot = offset * -25;
-                            const scale = isCenter ? 1 : 1 - abs * 0.12;
-                            const z = isCenter ? 60 : 30 - abs * 10;
-                            const opacity = abs > 2 ? 0 : 1 - abs * 0.28;
-
-                            return (
+                        return (
+                            // Wrapper handles the centering (Tailwind translate);
+                            // Framer Motion's inline `transform` lives on the
+                            // inner motion.button so it can never override the
+                            // -translate-x-1/2 / -translate-y-1/2 centering.
+                            <div
+                                key={p.id}
+                                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                                style={{ zIndex: z }}
+                            >
                                 <motion.button
-                                    key={p.id}
                                     onClick={() => setActive(i)}
                                     aria-label={`${p.title} ${p.subtitle}`}
                                     data-testid={`hero-card-${p.id}`}
-                                    animate={{
-                                        x: tx,
-                                        rotateY: rot,
-                                        scale,
-                                        opacity,
-                                        zIndex: z,
-                                    }}
+                                    animate={{ x: tx, rotateY: rot, scale, opacity }}
                                     transition={{
-                                        duration: 0.9,
-                                        ease: [0.22, 1, 0.36, 1],
+                                        type: 'spring',
+                                        stiffness: 120,
+                                        damping: 18,
+                                        mass: 0.7,
                                     }}
-                                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[170px] sm:w-[210px] md:w-[230px] lg:w-[260px] xl:w-[290px] aspect-[3/4] rounded-2xl overflow-hidden glass-card group"
+                                    className="block w-[200px] sm:w-[232px] md:w-[244px] lg:w-[260px] xl:w-[290px] aspect-[3/4] rounded-2xl overflow-hidden glass-card group"
                                     style={{
                                         transformStyle: 'preserve-3d',
                                         boxShadow: isCenter
@@ -163,14 +153,52 @@ export const Scene1Hero = ({ onCTA }) => {
                                         </div>
                                     )}
                                 </motion.button>
-                            );
-                        })}
-                    </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+
+            {/* TEXT BLOCK — pinned to the very bottom on mobile so it cannot
+                push the carousel off centre. On lg+ becomes a vertically
+                centred block on the left half. */}
+            <div className="absolute z-[12] left-0 right-0 bottom-0 px-5 pb-5 sm:px-8 sm:pb-8 lg:left-16 lg:right-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:px-0 lg:pb-0 lg:max-w-[480px] xl:max-w-[540px]">
+                <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] text-sage uppercase font-medium">
+                    Faris Hammadi · The Arena
+                </div>
+                <h1 className="font-display font-bold text-foreground text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-[0.95] mt-2.5 lg:mt-3">
+                    Build the man
+                    <span className="block text-foreground/70 font-light">
+                        the world needs.
+                    </span>
+                </h1>
+                <p className="font-arabic text-gold text-base sm:text-lg lg:text-xl mt-2.5 lg:mt-4">
+                    القدوة في العمل لا في الكلام
+                </p>
+                <p className="hidden lg:block text-foreground/55 text-sm xl:text-base mt-4 max-w-[440px] leading-relaxed">
+                    A modern brotherhood for young men — where strength, character and faith are forged together.
+                </p>
+                <div className="flex flex-wrap gap-3 mt-4 lg:mt-6">
+                    <Button
+                        onClick={onCTA}
+                        variant="ghost"
+                        data-testid="hero-cta-walk"
+                        className="btn-power text-xs sm:text-sm h-auto"
+                    >
+                        Walk the Path
+                    </Button>
+                    <Button
+                        variant="ghost"
+                        data-testid="hero-cta-watch"
+                        className="btn-glass text-xs sm:text-sm h-auto"
+                    >
+                        Watch Reel
+                    </Button>
                 </div>
             </div>
 
             {/* Counter — bottom-right (responsive position) */}
-            <div className="absolute bottom-4 right-5 md:bottom-8 md:right-10 z-20 text-right pointer-events-auto">
+            <div className="absolute bottom-4 right-5 md:bottom-8 md:right-10 z-20 text-right pointer-events-auto hidden sm:block">
                 <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] text-foreground/40 uppercase mb-1 sm:mb-2">
                     Program
                 </div>
@@ -194,6 +222,37 @@ export const Scene1Hero = ({ onCTA }) => {
                         data-testid="hero-next"
                         className="w-9 h-9 md:w-10 md:h-10 grid place-items-center rounded-full glass-card hover:border-primary/50 transition-colors"
                         aria-label="Next"
+                    >
+                        <ChevronRight size={16} />
+                    </button>
+                </div>
+            </div>
+
+            {/* Mobile counter + nav — pinned to top-right above the carousel */}
+            <div className="sm:hidden absolute z-20 right-4 top-4 flex flex-col items-end gap-2 pointer-events-auto">
+                <div className="text-right">
+                    <div className="font-display text-[0.55rem] tracking-[0.4em] text-foreground/40 uppercase mb-1">
+                        Program
+                    </div>
+                    <div className="font-display text-foreground text-2xl font-bold leading-none">
+                        {String(active + 1).padStart(2, '0')}
+                        <span className="text-foreground/30 text-base">
+                            /{String(total).padStart(2, '0')}
+                        </span>
+                    </div>
+                </div>
+                <div className="flex gap-1.5">
+                    <button
+                        onClick={prev}
+                        aria-label="Previous"
+                        className="w-9 h-9 grid place-items-center rounded-full glass-card hover:border-primary/50 transition-colors"
+                    >
+                        <ChevronLeft size={16} />
+                    </button>
+                    <button
+                        onClick={next}
+                        aria-label="Next"
+                        className="w-9 h-9 grid place-items-center rounded-full glass-card hover:border-primary/50 transition-colors"
                     >
                         <ChevronRight size={16} />
                     </button>
