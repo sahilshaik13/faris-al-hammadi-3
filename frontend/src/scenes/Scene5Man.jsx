@@ -65,35 +65,35 @@ export const Scene5Man = ({ onCTA }) => {
                 05 · The Man
             </div>
 
-            {/* Stats row — pinned top on mobile, floats on lg+ */}
+            {/* Stats row — positioned in upper third on lg+ to avoid the name block */}
             <div className="absolute top-32 md:top-36 inset-x-5 lg:inset-auto lg:top-auto z-[10] flex flex-row lg:block gap-3 lg:gap-0 justify-between flex-wrap pointer-events-none">
                 <FloatingCard
                     num="500+"
                     label="Youth Mentored"
-                    lgPosition="lg:absolute lg:top-[18%] lg:left-[5%]"
+                    lgPosition="lg:absolute lg:top-[20%] lg:right-[5%]"
                     delay={0.3}
                 />
                 <FloatingCard
                     num="7+"
                     label="Years on the Path"
-                    lgPosition="lg:absolute lg:top-[14%] lg:right-[5%]"
+                    lgPosition="lg:absolute lg:top-[36%] lg:right-[3%]"
                     delay={0.45}
                 />
                 <FloatingCard
                     num="4"
                     label="Core Programs"
-                    lgPosition="lg:absolute lg:top-[48%] lg:right-[3%]"
+                    lgPosition="lg:absolute lg:top-[52%] lg:right-[6%]"
                     delay={0.6}
                 />
             </div>
 
-            {/* Arabic ethos card — hidden on small for space */}
+            {/* Arabic ethos card — moved to top-right so it doesn't sit under name */}
             <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.7, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="hidden md:block absolute bottom-[28%] left-5 md:left-12 z-[10] glass-card rounded-2xl px-5 py-4 max-w-[260px]"
+                className="hidden lg:block absolute top-[20%] left-[5%] z-[10] glass-card rounded-2xl px-5 py-4 max-w-[260px]"
                 dir="rtl"
             >
                 <div className="flex items-center gap-2">

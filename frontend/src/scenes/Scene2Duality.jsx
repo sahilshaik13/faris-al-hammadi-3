@@ -33,19 +33,22 @@ export const Scene2Duality = () => {
                     <Placeholder
                         tone="tone-athlete"
                         label="Image 9 — Deadlift starting position"
-                        overlay={0.35}
+                        overlay={0.4}
                     />
-                    <span className="hidden md:block absolute left-3 bottom-10 writing-vertical-flip font-display font-bold text-[0.7rem] tracking-[0.3em] text-foreground/25">
+                    {/* Strong gradient at the bottom so the white headline never
+                        clashes with the underlying photograph */}
+                    <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none z-[3]" />
+                    <span className="hidden md:block absolute left-3 bottom-10 writing-vertical-flip font-display font-bold text-[0.7rem] tracking-[0.3em] text-foreground/30 z-[5]">
                         THE ARENA
                     </span>
-                    <div className="absolute bottom-8 left-8 right-8 md:right-1/3 z-[5]">
-                        <div className="text-sage uppercase font-display font-medium tracking-[0.3em] text-[0.65rem] mb-3">
+                    <div className="absolute bottom-6 sm:bottom-8 left-5 sm:left-8 right-5 sm:right-8 md:right-1/3 z-[6]">
+                        <div className="text-sage uppercase font-display font-medium tracking-[0.3em] text-[0.6rem] sm:text-[0.65rem] mb-2 sm:mb-3">
                             Discipline
                         </div>
-                        <div className="font-display font-bold text-foreground text-3xl md:text-4xl lg:text-5xl leading-tight">
+                        <div className="font-display font-bold text-foreground text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
                             5 DAYS / WEEK
                         </div>
-                        <div className="text-foreground/55 mt-2 text-sm md:text-base">
+                        <div className="text-foreground/75 mt-1.5 sm:mt-2 text-xs sm:text-sm md:text-base">
                             No shortcuts. No excuses.
                         </div>
                     </div>
@@ -65,22 +68,23 @@ export const Scene2Duality = () => {
                     <Placeholder
                         tone="tone-scholar"
                         label="Image 14 — Thobe portrait"
-                        overlay={0.2}
+                        overlay={0.3}
                     />
-                    <span className="hidden md:block absolute right-3 bottom-10 writing-vertical font-arabic font-bold text-3xl text-gold/25">
+                    <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/65 to-transparent pointer-events-none z-[3]" />
+                    <span className="hidden md:block absolute right-3 bottom-10 writing-vertical font-arabic font-bold text-3xl text-gold/30 z-[5]">
                         القدوة
                     </span>
                     <div
-                        className="absolute bottom-8 right-8 left-8 md:left-1/3 z-[5] text-right"
+                        className="absolute bottom-6 sm:bottom-8 right-5 sm:right-8 left-5 sm:left-8 md:left-1/3 z-[6] text-right"
                         dir="rtl"
                     >
-                        <div className="text-gold uppercase font-arabic font-bold tracking-[0.2em] text-sm mb-2">
+                        <div className="text-gold uppercase font-arabic font-bold tracking-[0.2em] text-xs sm:text-sm mb-1.5 sm:mb-2">
                             القيم
                         </div>
-                        <div className="font-arabic font-bold text-foreground text-3xl md:text-4xl lg:text-5xl leading-tight">
+                        <div className="font-arabic font-bold text-foreground text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
                             ١٠+ سنوات
                         </div>
-                        <div className="font-arabic text-gold/85 mt-2 text-sm md:text-base">
+                        <div className="font-arabic text-gold/90 mt-1.5 sm:mt-2 text-xs sm:text-sm md:text-base">
                             القدوة في العمل لا في الكلام
                         </div>
                     </div>

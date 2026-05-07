@@ -33,21 +33,17 @@ export const Scene8Voices = () => {
             {/* Soft brand glow */}
             <div className="absolute -top-1/3 left-1/2 -translate-x-1/2 w-[80vmin] h-[80vmin] rounded-full bg-primary/10 blur-[140px] pointer-events-none" />
 
-            {/* Scene tag */}
-            <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40">
-                08 · The Voices
-            </div>
-
-            {/* Section heading */}
-            <div className="absolute top-32 md:top-36 left-6 md:left-12 z-20">
-                <div className="font-arabic text-gold text-base md:text-lg mb-1">
+            {/* Section heading — positioned at the very top center, compact, so
+                it never sits underneath the testimonial quote */}
+            <div className="absolute top-20 md:top-24 left-1/2 -translate-x-1/2 z-20 text-center px-6">
+                <div className="font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 mb-1.5">
+                    08 · The Voices
+                </div>
+                <div className="font-arabic text-gold text-sm md:text-base mb-1">
                     أصوات الحقيقة
                 </div>
-                <h2 className="font-display font-bold text-foreground text-2xl md:text-4xl lg:text-5xl leading-tight">
-                    The proof
-                    <span className="block text-foreground/55 font-light">
-                        is in the men.
-                    </span>
+                <h2 className="font-display font-bold text-foreground text-base sm:text-lg md:text-xl leading-snug">
+                    The proof is in the men.
                 </h2>
             </div>
 

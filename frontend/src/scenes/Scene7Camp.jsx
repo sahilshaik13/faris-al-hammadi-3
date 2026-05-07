@@ -98,36 +98,37 @@ export const Scene7Camp = () => {
                 07 · The Camp
             </div>
 
-            {/* Center title */}
+            {/* Center title — sized so it never bleeds into corner cards */}
             <motion.div
                 style={{ y: titleY }}
                 className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 pointer-events-none"
             >
-                <div className="font-arabic text-gold text-xl md:text-2xl mb-3">
+                <div className="font-arabic text-gold text-base md:text-xl mb-2 md:mb-3">
                     المخيم مع فارس
                 </div>
-                <h2 className="font-display font-bold text-foreground text-5xl sm:text-6xl md:text-7xl lg:text-[7rem] leading-[0.9] tracking-tight">
+                <h2 className="font-display font-bold text-foreground text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6rem] leading-[0.9] tracking-tight max-w-[18ch]">
                     Three days.
                     <span className="block text-foreground/55 font-light">
                         No phones.
                     </span>
                 </h2>
-                <p className="text-foreground/65 mt-6 max-w-md text-sm md:text-base">
+                <p className="text-foreground/65 mt-4 md:mt-5 max-w-md text-xs sm:text-sm md:text-base px-4">
                     Mountain air. Hard challenges. Real conversations.
-                    <br />
+                    <br className="hidden sm:inline" />
                     The trip that rewires priorities.
                 </p>
             </motion.div>
 
-            {/* Floating value cards */}
+            {/* Floating value cards — pushed further into the corners so they
+                never sit underneath the headline */}
             <div className="absolute inset-0 z-[15] pointer-events-none">
                 {campCards.map((c, i) => {
                     const Icon = icons[c.icon] || Star;
                     const positions = [
-                        'top-[24%] left-[6%]',
-                        'top-[28%] right-[8%]',
-                        'bottom-[28%] left-[10%]',
-                        'bottom-[24%] right-[6%]',
+                        'top-[14%] left-[3%] sm:top-[16%] sm:left-[4%]',
+                        'top-[14%] right-[3%] sm:top-[16%] sm:right-[4%]',
+                        'bottom-[16%] left-[3%] sm:bottom-[18%] sm:left-[4%]',
+                        'bottom-[16%] right-[3%] sm:bottom-[18%] sm:right-[4%]',
                     ];
                     return (
                         <motion.div
@@ -140,18 +141,18 @@ export const Scene7Camp = () => {
                                 delay: 0.3 + i * 0.12,
                                 ease: [0.22, 1, 0.36, 1],
                             }}
-                            className={`absolute ${positions[i]} glass-strong rounded-2xl px-5 py-4 max-w-[200px] pointer-events-auto`}
+                            className={`absolute ${positions[i]} glass-strong rounded-xl md:rounded-2xl px-3 py-2 md:px-5 md:py-4 max-w-[160px] md:max-w-[200px] pointer-events-auto`}
                             data-testid={`camp-card-${c.icon}`}
                         >
-                            <div className="flex items-center gap-3">
-                                <span className="w-9 h-9 rounded-full bg-primary/15 border border-primary/30 grid place-items-center text-sage">
-                                    <Icon size={16} />
+                            <div className="flex items-center gap-2 md:gap-3">
+                                <span className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-primary/15 border border-primary/30 grid place-items-center text-sage shrink-0">
+                                    <Icon size={14} />
                                 </span>
-                                <div>
-                                    <div className="font-display font-bold text-foreground text-sm">
+                                <div className="min-w-0">
+                                    <div className="font-display font-bold text-foreground text-xs md:text-sm truncate">
                                         {c.title}
                                     </div>
-                                    <div className="font-display text-[0.65rem] tracking-[0.2em] uppercase text-foreground/55">
+                                    <div className="font-display text-[0.55rem] md:text-[0.65rem] tracking-[0.2em] uppercase text-foreground/55 truncate">
                                         {c.subtitle}
                                     </div>
                                 </div>

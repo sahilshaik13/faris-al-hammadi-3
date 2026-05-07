@@ -58,20 +58,23 @@ export const Scene1Hero = ({ onCTA }) => {
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
 
             {/* Layout grid: text left, carousel right (lg+); stacks on smaller */}
-            <div className="relative z-10 h-full w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-2 lg:gap-6 px-5 sm:px-8 lg:pl-14 lg:pr-24 pt-24 pb-20 lg:pt-28 lg:pb-24">
+            <div className="relative z-10 h-full w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-2 lg:gap-8 px-5 sm:px-8 lg:pl-16 lg:pr-20 pt-24 pb-20 lg:pt-28 lg:pb-28">
                 {/* Left — brand block */}
-                <div className="flex flex-col justify-end lg:justify-center max-w-[520px] order-2 lg:order-1">
+                <div className="flex flex-col justify-end lg:justify-center max-w-[560px] order-2 lg:order-1">
                     <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] text-sage uppercase font-medium">
                         Faris Hammadi · The Arena
                     </div>
-                    <h1 className="font-display font-bold text-foreground text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-[0.95] mt-3">
+                    <h1 className="font-display font-bold text-foreground text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-[0.95] mt-3 lg:mt-4">
                         Build the man
                         <span className="block text-foreground/70 font-light">
                             the world needs.
                         </span>
                     </h1>
-                    <p className="font-arabic text-gold text-base sm:text-lg md:text-xl mt-3 lg:mt-4">
+                    <p className="font-arabic text-gold text-base sm:text-lg lg:text-xl mt-3 lg:mt-5">
                         القدوة في العمل لا في الكلام
+                    </p>
+                    <p className="hidden lg:block text-foreground/55 text-sm xl:text-base mt-5 max-w-[440px] leading-relaxed">
+                        A modern brotherhood for young men — where strength, character and faith are forged together.
                     </p>
                     <div className="flex flex-wrap gap-3 mt-5 lg:mt-7">
                         <Button

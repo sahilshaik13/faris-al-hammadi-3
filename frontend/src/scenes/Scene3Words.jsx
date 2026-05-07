@@ -95,41 +95,44 @@ export const Scene3Words = () => {
                     03 · The Words
                 </div>
 
-                {/* Quote stage — left-quote mark + lines + right-quote mark */}
-                <div className="relative h-full w-full max-w-5xl mx-auto px-6 sm:px-10 flex flex-col items-center justify-center text-center gap-2 sm:gap-3 md:gap-4">
-                    {/* Open quote mark */}
-                    <motion.span
-                        style={{ opacity: useTransform(scrollYProgress, [0, 0.05], [0, 0.4]) }}
-                        className="absolute top-[12%] left-4 md:left-12 font-display text-foreground/35 text-7xl md:text-9xl leading-none select-none pointer-events-none"
-                        aria-hidden
-                    >
-                        “
-                    </motion.span>
+                {/* Quote stage — fixed-height centered area so the building
+                    block of lines stays anchored on the horizontal midline */}
+                <div className="relative h-full w-full max-w-5xl mx-auto px-6 sm:px-10 flex items-center justify-center">
+                    <div className="flex flex-col items-center justify-center text-center gap-2 sm:gap-3 md:gap-4 w-full">
+                        {/* Open quote mark */}
+                        <motion.span
+                            style={{ opacity: useTransform(scrollYProgress, [0, 0.05], [0, 0.4]) }}
+                            className="absolute top-[10%] left-2 sm:left-6 md:left-10 font-display text-foreground/35 text-6xl md:text-8xl lg:text-9xl leading-none select-none pointer-events-none"
+                            aria-hidden
+                        >
+                            “
+                        </motion.span>
 
-                    {lines.map((line, i) => (
-                        <Line key={i} line={line} index={i} progress={scrollYProgress} />
-                    ))}
+                        {lines.map((line, i) => (
+                            <Line key={i} line={line} index={i} progress={scrollYProgress} />
+                        ))}
 
-                    {/* Close quote mark */}
-                    <motion.span
-                        style={{ opacity: useTransform(scrollYProgress, [0.85, 0.95], [0, 0.4]) }}
-                        className="absolute bottom-[18%] right-4 md:right-12 font-display text-foreground/35 text-7xl md:text-9xl leading-none select-none pointer-events-none"
-                        aria-hidden
-                    >
-                        ”
-                    </motion.span>
+                        {/* Close quote mark */}
+                        <motion.span
+                            style={{ opacity: useTransform(scrollYProgress, [0.85, 0.95], [0, 0.4]) }}
+                            className="absolute bottom-[14%] right-2 sm:right-6 md:right-10 font-display text-foreground/35 text-6xl md:text-8xl lg:text-9xl leading-none select-none pointer-events-none"
+                            aria-hidden
+                        >
+                            ”
+                        </motion.span>
 
-                    {/* Attribution */}
-                    <motion.div
-                        style={{ opacity: attrOpacity, y: attrY }}
-                        className="flex items-center gap-3 mt-8 md:mt-10 font-display text-foreground/70"
-                    >
-                        <span className="block w-10 h-px bg-gold/60" />
-                        <span className="text-xs sm:text-sm tracking-[0.18em] uppercase">
-                            Faris Hammadi
-                        </span>
-                        <span className="font-arabic text-gold text-base">فارس حمادي</span>
-                    </motion.div>
+                        {/* Attribution */}
+                        <motion.div
+                            style={{ opacity: attrOpacity, y: attrY }}
+                            className="flex items-center gap-3 mt-6 md:mt-8 font-display text-foreground/70"
+                        >
+                            <span className="block w-10 h-px bg-gold/60" />
+                            <span className="text-xs sm:text-sm tracking-[0.18em] uppercase">
+                                Faris Hammadi
+                            </span>
+                            <span className="font-arabic text-gold text-base">فارس حمادي</span>
+                        </motion.div>
+                    </div>
                 </div>
 
                 {/* Scroll progress bar — bottom */}

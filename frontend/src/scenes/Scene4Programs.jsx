@@ -79,12 +79,11 @@ export const Scene4Programs = () => {
                 <div
                     ref={trackRef}
                     data-track
-                    className="flex gap-5 sm:gap-7 md:gap-10 pl-[5vw] pr-[5vw] will-change-transform"
+                    className="flex gap-5 sm:gap-7 md:gap-10 pl-[5vw] pr-[15vw] will-change-transform"
                 >
                     {programs.map((p, i) => (
                         <ProgramCard key={p.id} p={p} index={i} />
                     ))}
-                    <div className="shrink-0 w-[5vw] h-full" />
                 </div>
             </div>
 
