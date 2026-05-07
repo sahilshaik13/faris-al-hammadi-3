@@ -24,7 +24,7 @@ export const imageMap = {
     'Image 15 — Quran reading': QURAN_READING,
     'Image 16 — Faris speaking at mic': FARIS_THOBE,
     'Image 16 — Speaking at mic': FARIS_THOBE,
-    'Image 17 — Open doorway / horizon': QURAN_READING,
+    'Image 17 — Open doorway / horizon': null, // door scene — let cinematic gradient + arched SVG carry the look
 };
 
 /** Get an image URL for a given PRD label, or null if no real image is mapped. */

@@ -47,7 +47,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                 </button>
 
                 {/* Center links */}
-                <nav className="hidden md:flex items-center gap-8">
+                <nav className="hidden lg:flex items-center gap-8">
                     {links.map((l) => (
                         <button
                             key={l.label}
@@ -63,14 +63,14 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                 <div className="flex items-center gap-3">
                     <Button
                         onClick={() => onNavigate?.(9)}
-                        className="hidden md:inline-flex btn-power text-sm h-auto"
+                        className="hidden lg:inline-flex btn-power text-sm h-auto"
                         variant="ghost"
                     >
                         Book Consultation
                     </Button>
                     <button
                         onClick={() => setMobileOpen((v) => !v)}
-                        className="md:hidden w-10 h-10 grid place-items-center rounded-full glass-card text-foreground"
+                        className="lg:hidden w-10 h-10 grid place-items-center rounded-full glass-card text-foreground"
                         aria-label="Toggle menu"
                     >
                         {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -80,7 +80,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
 
             {/* Mobile menu */}
             {mobileOpen && (
-                <div className="md:hidden border-t border-[hsl(0_0%_100%/0.06)] bg-[hsl(0_0%_3%/0.97)] backdrop-blur-xl px-6 py-6 animate-fade-in">
+                <div className="lg:hidden border-t border-[hsl(0_0%_100%/0.06)] bg-[hsl(0_0%_3%/0.97)] backdrop-blur-xl px-6 py-6 animate-fade-in">
                     <nav className="flex flex-col gap-4">
                         {links.map((l) => (
                             <button

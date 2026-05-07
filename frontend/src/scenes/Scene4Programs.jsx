@@ -75,9 +75,10 @@ export const Scene4Programs = () => {
             </div>
 
             {/* Horizontal track (pinned by GSAP) */}
-            <div className="h-full w-full flex items-center overflow-hidden pt-32 md:pt-44 pb-10">
+            <div className="h-full w-full flex items-center overflow-hidden pt-44 sm:pt-48 lg:pt-56 pb-10">
                 <div
                     ref={trackRef}
+                    data-track
                     className="flex gap-5 sm:gap-7 md:gap-10 pl-[5vw] pr-[5vw] will-change-transform"
                 >
                     {programs.map((p, i) => (
