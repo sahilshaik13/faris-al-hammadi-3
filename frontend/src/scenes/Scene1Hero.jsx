@@ -64,6 +64,62 @@ export const Scene1Hero = ({ onCTA }) => {
 
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
 
+            {/* Glowing Door absolutely behind everything in the scene text area */}
+            <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: false, amount: 0.3 }}
+                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute left-0 lg:left-16 bottom-0 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 px-5 sm:px-8 lg:px-0 w-[480px] xl:w-[540px] h-[520px] z-[5] flex items-center justify-center pointer-events-none opacity-100 mix-blend-screen"
+            >
+                <svg
+                    width="320"
+                    height="520"
+                    viewBox="0 0 320 520"
+                    className="w-[140%] h-[140%] min-w-[350px] max-w-[500px]"
+                >
+                    <defs>
+                        <linearGradient id="doorGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="hsl(146 50% 36% / 0.15)" />
+                            <stop offset="50%" stopColor="hsl(43 53% 54% / 0.60)" />
+                            <stop offset="100%" stopColor="hsl(0 0% 100% / 0.95)" />
+                        </linearGradient>
+                        <radialGradient id="doorGlow" cx="50%" cy="60%" r="50%">
+                            <stop offset="0%" stopColor="hsl(43 53% 54% / 0.85)" />
+                            <stop offset="100%" stopColor="hsl(43 53% 54% / 0)" />
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="160" cy="320" rx="200" ry="240" fill="url(#doorGlow)" />
+                    <motion.path
+                        d="M40 510 V200 a120 120 0 0 1 240 0 V510"
+                        stroke="url(#doorGrad)"
+                        strokeWidth="4"
+                        fill="hsl(43 53% 54% / 0.15)"
+                        initial={{ pathLength: 0 }}
+                        whileInView={{ pathLength: 1 }}
+                        transition={{ duration: 1.6, ease: 'easeOut' }}
+                    />
+                    <motion.path
+                        d="M70 510 V210 a90 90 0 0 1 180 0 V510"
+                        stroke="hsl(0 0% 100% / 0.6)"
+                        strokeWidth="2"
+                        fill="none"
+                        initial={{ pathLength: 0 }}
+                        whileInView={{ pathLength: 1 }}
+                        transition={{ duration: 1.6, delay: 0.2, ease: 'easeOut' }}
+                    />
+                    <motion.path
+                        d="M100 510 V220 a60 60 0 0 1 120 0 V510"
+                        stroke="hsl(0 0% 100% / 0.3)"
+                        strokeWidth="1"
+                        fill="none"
+                        initial={{ pathLength: 0 }}
+                        whileInView={{ pathLength: 1 }}
+                        transition={{ duration: 1.6, delay: 0.4, ease: 'easeOut' }}
+                    />
+                </svg>
+            </motion.div>
+
             <div
                 className="absolute inset-0 top-[-10vh] lg:top-0 lg:left-[44%] lg:right-0 z-[11] flex items-center justify-center pointer-events-none"
                 style={{ perspective: '1800px' }}
@@ -145,65 +201,10 @@ export const Scene1Hero = ({ onCTA }) => {
 
             <div className="absolute z-[12] left-0 right-0 bottom-0 px-5 pb-5 sm:px-8 sm:pb-8 lg:left-16 lg:right-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:px-0 lg:pb-0 lg:w-[480px] xl:w-[540px]">
                 <div className="relative text-center lg:text-left pt-10 lg:pt-0 z-20">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.96 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: false, amount: 0.3 }}
-                        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[-1] flex items-center justify-center pointer-events-none opacity-100 mix-blend-screen"
-                    >
-                        <svg
-                            width="320"
-                            height="520"
-                            viewBox="0 0 320 520"
-                            className="w-[140%] h-[140%] min-w-[350px] max-w-[500px]"
-                        >
-                            <defs>
-                                <linearGradient id="doorGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="hsl(146 50% 36% / 0.15)" />
-                                    <stop offset="50%" stopColor="hsl(43 53% 54% / 0.60)" />
-                                    <stop offset="100%" stopColor="hsl(0 0% 100% / 0.95)" />
-                                </linearGradient>
-                                <radialGradient id="doorGlow" cx="50%" cy="60%" r="50%">
-                                    <stop offset="0%" stopColor="hsl(43 53% 54% / 0.85)" />
-                                    <stop offset="100%" stopColor="hsl(43 53% 54% / 0)" />
-                                </radialGradient>
-                            </defs>
-                            <ellipse cx="160" cy="320" rx="200" ry="240" fill="url(#doorGlow)" />
-                            <motion.path
-                                d="M40 510 V200 a120 120 0 0 1 240 0 V510"
-                                stroke="url(#doorGrad)"
-                                strokeWidth="4"
-                                fill="hsl(43 53% 54% / 0.15)"
-                                initial={{ pathLength: 0 }}
-                                whileInView={{ pathLength: 1 }}
-                                transition={{ duration: 1.6, ease: 'easeOut' }}
-                            />
-                            <motion.path
-                                d="M70 510 V210 a90 90 0 0 1 180 0 V510"
-                                stroke="hsl(0 0% 100% / 0.6)"
-                                strokeWidth="2"
-                                fill="none"
-                                initial={{ pathLength: 0 }}
-                                whileInView={{ pathLength: 1 }}
-                                transition={{ duration: 1.6, delay: 0.2, ease: 'easeOut' }}
-                            />
-                            <motion.path
-                                d="M100 510 V220 a60 60 0 0 1 120 0 V510"
-                                stroke="hsl(0 0% 100% / 0.3)"
-                                strokeWidth="1"
-                                fill="none"
-                                initial={{ pathLength: 0 }}
-                                whileInView={{ pathLength: 1 }}
-                                transition={{ duration: 1.6, delay: 0.4, ease: 'easeOut' }}
-                            />
-                        </svg>
-                    </motion.div>
-
                     <div className="font-arabic text-gold text-xl sm:text-2xl lg:text-3xl mb-2 sm:mb-3 drop-shadow-md">
                         الباب مفتوح
                     </div>
-                    <h1 className="font-display font-bold text-foreground text-4xl sm:text-5xl md:text-6xl lg:text-[5rem] xl:text-[5.5rem] leading-[0.9] tracking-tight drop-shadow-lg">
+                    <h1 className="font-display font-bold text-foreground text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.5rem] leading-[0.9] tracking-tight drop-shadow-lg">
                         Walk
                         <span className="block text-foreground/80 font-light italic">
                             the Path.

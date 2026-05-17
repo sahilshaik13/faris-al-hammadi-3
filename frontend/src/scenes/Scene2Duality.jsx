@@ -22,7 +22,7 @@ const LeftPanel = ({ inView }) => (
             <div className="text-sage uppercase font-display font-medium tracking-[0.3em] text-[0.55rem] sm:text-[0.65rem] mb-1.5 sm:mb-2">
                 Discipline
             </div>
-            <div className="font-display font-bold text-foreground text-xl sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+            <div className="font-display font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
                 5 DAYS / WEEK
             </div>
             <div className="text-foreground/75 mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm">
@@ -59,7 +59,7 @@ const RightPanel = ({ inView }) => (
             <div className="text-gold uppercase font-arabic font-bold tracking-[0.2em] text-[0.65rem] sm:text-xs md:text-sm mb-1 sm:mb-1.5">
                 القيم
             </div>
-            <div className="font-arabic font-bold text-foreground text-xl sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+            <div className="font-arabic font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
                 ١٠+ سنوات
             </div>
             <div className="font-arabic text-gold/90 mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm">
@@ -85,7 +85,7 @@ export const Scene2Duality = () => {
                 <RightPanel inView={inView} />
             </div>
 
-            <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px z-[10] bg-gradient-seam" />
+            <div className="absolute top-24 bottom-0 left-1/2 -translate-x-1/2 w-px z-[10] bg-gradient-seam" />
 
             <motion.div
                 className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-foreground/80"
@@ -95,7 +95,7 @@ export const Scene2Duality = () => {
             />
 
             <div
-                className="absolute left-1/2 top-[42%] sm:top-1/2 z-[20] -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none w-[92%] sm:w-auto px-4"
+                className="absolute left-1/2 top-[35%] sm:top-1/2 z-[20] -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none w-[92%] sm:w-auto px-4"
                 style={{ textShadow: '0 0 40px hsl(0 0% 0% / 0.92)' }}
             >
                 <motion.div
@@ -103,7 +103,7 @@ export const Scene2Duality = () => {
                     animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 >
-                    <div className="font-display font-bold text-foreground leading-[0.85] text-[3rem] sm:text-7xl md:text-8xl lg:text-[8rem]">
+                    <div className="font-display font-bold text-foreground leading-[0.85] text-5xl sm:text-7xl md:text-8xl lg:text-[8rem]">
                         SAME
                         <span className="block">MAN.</span>
                     </div>

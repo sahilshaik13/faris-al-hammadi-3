@@ -10,9 +10,9 @@ const lines = [
     { text: 'more than he fears failure.', kind: 'en', size: 'lg', color: 'text-foreground' },
 ];
 
-const LINES_END = 0.40;
-const ATTR_START = 0.45;
-const ATTR_END = 0.55;
+const LINES_END = 0.8;
+const ATTR_START = 0.85;
+const ATTR_END = 0.95;
 const totalLines = lines.length;
 const segment = LINES_END / totalLines;
 
@@ -24,7 +24,7 @@ const sizeClass = {
 
 const Line = ({ line, index, progress }) => {
     const start = index * segment;
-    const peak = start + 0.05;
+    const peak = start + 0.15;
     const opacity = useTransform(progress, [start, peak, 0.99], [0, 1, 1]);
     const y = useTransform(progress, [start, peak], [16, 0]);
     const fontFamily = line.kind === 'ar' ? 'font-arabic' : 'font-display';
@@ -60,7 +60,7 @@ export const Scene3Words = () => {
         <section
             ref={ref}
             className="scene-tall bg-background relative"
-            style={{ height: '120vh' }}
+            style={{ height: '150vh' }}
             aria-label="The Words"
             data-testid="scene-words"
         >
@@ -89,7 +89,7 @@ export const Scene3Words = () => {
                         </motion.span>
 
                         {lines.map((line, i) => (
-                            <Line key={i} line={line} index={i} progress={scrollYProgress} />
+                            <Line key={line.text} line={line} index={i} progress={scrollYProgress} />
                         ))}
 
                         <motion.span
