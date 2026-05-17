@@ -10,30 +10,34 @@ const lines = [
     { text: 'more than he fears failure.', kind: 'en', size: 'lg', color: 'text-foreground' },
 ];
 
-const LINES_END = 0.8;
-const ATTR_START = 0.85;
-const ATTR_END = 0.95;
+// Re-timed to reveal lines fast (over first 55% of the scroll track),
+// then hold the fully formed text on-screen for the remaining 45% of the scroll.
+const LINES_END = 0.55;
+const ATTR_START = 0.58;
+const ATTR_END = 0.65;
 const totalLines = lines.length;
 const segment = LINES_END / totalLines;
 
+// Slightly reduced sizes to ensure the entire passage fits beautifully
+// on all screen sizes once fully revealed.
 const sizeClass = {
-    sm: 'text-base sm:text-2xl md:text-3xl lg:text-4xl',
-    lg: 'text-lg sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl',
-    xl: 'text-2xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl',
+    sm: 'text-sm sm:text-xl md:text-2xl lg:text-3xl',
+    lg: 'text-base sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl',
+    xl: 'text-xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl',
 };
 
 const Line = ({ line, index, progress }) => {
     const start = index * segment;
-    const peak = start + 0.15;
+    const peak = start + 0.08;
     const opacity = useTransform(progress, [start, peak, 0.99], [0, 1, 1]);
-    const y = useTransform(progress, [start, peak], [16, 0]);
+    const y = useTransform(progress, [start, peak], [20, 0]);
     const fontFamily = line.kind === 'ar' ? 'font-arabic' : 'font-display';
 
     return (
         <motion.span
             style={{ opacity, y }}
             dir={line.kind === 'ar' ? 'rtl' : 'ltr'}
-            className={`block ${fontFamily} ${sizeClass[line.size]} ${line.color} font-bold leading-[0.95] text-balance`}
+            className={`block ${fontFamily} ${sizeClass[line.size]} ${line.color} font-bold leading-[0.95] text-balance my-[2px] sm:my-1`}
             data-testid={`words-line-${index}`}
         >
             {line.text}
@@ -50,21 +54,26 @@ export const Scene3Words = () => {
 
     const glow = useTransform(scrollYProgress, [0, 0.7], [0, 0.22]);
     const attrOpacity = useTransform(scrollYProgress, [ATTR_START, ATTR_END], [0, 1]);
-    const attrY = useTransform(scrollYProgress, [ATTR_START, ATTR_END], [12, 0]);
-    const fillWidth = useTransform(scrollYProgress, [0, ATTR_END], ['0%', '100%']);
-    const startQuoteOpacity = useTransform(scrollYProgress, [0, 0.05], [0, 0.4]);
-    const endQuoteOpacity = useTransform(scrollYProgress, [LINES_END, ATTR_END], [0, 0.4]);
-    const hintOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
+    const attrY = useTransform(scrollYProgress, [ATTR_START, ATTR_END], [15, 0]);
+    
+    // Progress bar maps to 100% of the scene's scroll to accurately indicate length
+    const fillWidth = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+    
+    const startQuoteOpacity = useTransform(scrollYProgress, [0, 0.05], [0, 0.3]);
+    const endQuoteOpacity = useTransform(scrollYProgress, [LINES_END, ATTR_END], [0, 0.3]);
+    const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
     return (
         <section
             ref={ref}
             className="scene-tall bg-background relative"
-            style={{ height: '150vh' }}
+            // Increased height ensures a comfortable, distinct scroll transition
+            // while having plenty of track to hold the text on-screen.
+            style={{ height: '350vh' }}
             aria-label="The Words"
             data-testid="scene-words"
         >
-            <div className="sticky top-0 h-screen w-full overflow-hidden">
+            <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col">
                 <div className="absolute inset-0 pattern-islamic opacity-50 pointer-events-none" />
 
                 <motion.div
@@ -78,11 +87,12 @@ export const Scene3Words = () => {
                     04 · The Words
                 </div>
 
-                <div className="relative h-full w-full max-w-5xl mx-auto px-4 sm:px-10 flex items-center justify-center">
-                    <div className="flex flex-col items-center justify-center text-center gap-1 sm:gap-3 md:gap-4 w-full">
+                {/* Central Quote Container */}
+                <div className="relative flex-1 w-full max-w-5xl mx-auto px-6 sm:px-12 flex items-center justify-center pt-8">
+                    <div className="flex flex-col items-center justify-center text-center w-full relative">
                         <motion.span
                             style={{ opacity: startQuoteOpacity }}
-                            className="absolute top-[9%] left-2 sm:left-6 md:left-10 font-display text-foreground/35 text-4xl sm:text-7xl md:text-8xl lg:text-9xl leading-none select-none pointer-events-none"
+                            className="absolute -top-10 sm:-top-16 md:-top-20 left-0 sm:left-4 font-display text-foreground/20 text-5xl sm:text-7xl md:text-8xl leading-none select-none pointer-events-none"
                             aria-hidden
                         >
                             “
@@ -94,7 +104,7 @@ export const Scene3Words = () => {
 
                         <motion.span
                             style={{ opacity: endQuoteOpacity }}
-                            className="absolute bottom-[18%] right-2 sm:right-6 md:right-10 font-display text-foreground/35 text-4xl sm:text-7xl md:text-8xl lg:text-9xl leading-none select-none pointer-events-none"
+                            className="absolute -bottom-8 sm:-bottom-12 right-0 sm:right-4 font-display text-foreground/20 text-5xl sm:text-7xl md:text-8xl leading-none select-none pointer-events-none"
                             aria-hidden
                         >
                             ”
@@ -102,7 +112,7 @@ export const Scene3Words = () => {
 
                         <motion.div
                             style={{ opacity: attrOpacity, y: attrY }}
-                            className="flex items-center gap-2 sm:gap-3 mt-4 sm:mt-5 md:mt-7 font-display text-foreground/70"
+                            className="flex items-center gap-2 sm:gap-3 mt-6 sm:mt-10 font-display text-foreground/70"
                         >
                             <span className="block w-8 sm:w-10 h-px bg-gold/60" />
                             <span className="text-[0.58rem] sm:text-sm tracking-[0.16em] sm:tracking-[0.18em] uppercase">
@@ -113,20 +123,24 @@ export const Scene3Words = () => {
                     </div>
                 </div>
 
-                <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 w-32 sm:w-40 h-px bg-foreground/10 z-10">
+                {/* Footer Area with Progress Bar */}
+                <div className="relative h-24 sm:h-32 w-full flex flex-col items-center justify-end pb-8 sm:pb-12 pointer-events-none shrink-0">
                     <motion.div
-                        className="h-full bg-primary"
-                        style={{ width: fillWidth }}
-                    />
-                </div>
+                        style={{ opacity: hintOpacity }}
+                        className="absolute top-0 left-1/2 -translate-x-1/2 flex items-center gap-2 font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 animate-drift z-10"
+                    >
+                        <span className="block w-px h-4 sm:h-5 bg-foreground/30" />
+                        Keep scrolling
+                    </motion.div>
 
-                <motion.div
-                    style={{ opacity: hintOpacity }}
-                    className="absolute bottom-10 sm:bottom-12 left-1/2 -translate-x-1/2 flex items-center gap-2 font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 animate-drift z-10"
-                >
-                    <span className="block w-px h-4 sm:h-5 bg-foreground/30" />
-                    Keep scrolling
-                </motion.div>
+                    {/* Progress Bar Container - highly visible and properly placed */}
+                    <div className="w-48 sm:w-64 h-[3px] bg-foreground/10 z-10 rounded-full overflow-hidden">
+                        <motion.div
+                            className="h-full bg-primary"
+                            style={{ width: fillWidth }}
+                        />
+                    </div>
+                </div>
             </div>
         </section>
     );
