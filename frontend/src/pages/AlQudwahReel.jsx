@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from '@studio-freight/lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -47,6 +47,7 @@ export default function AlQudwahReel() {
             lenis.destroy();
             delete window.__lenis;
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {
@@ -66,9 +67,10 @@ export default function AlQudwahReel() {
 
         sectionRefs.current.forEach((el) => el && observer.observe(el));
         return () => observer.disconnect();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const scrollToScene = (id) => {
+    const scrollToScene = useCallback((id) => {
         const target = sectionRefs.current[id - 1];
         if (!target) return;
         const lenis = window.__lenis;
@@ -77,11 +79,11 @@ export default function AlQudwahReel() {
         } else {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-    };
+    }, []);
 
-    const setRef = (idx) => (el) => {
+    const setRef = useCallback((idx) => (el) => {
         sectionRefs.current[idx] = el;
-    };
+    }, []);
 
     return (
         <div ref={wrapperRef} className="relative w-full bg-background text-foreground">

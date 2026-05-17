@@ -18,11 +18,11 @@ export const useStartupPreload = () => {
         let cancelled = false;
 
         const run = async () => {
-            const wasWarmed = localStorage.getItem(WARM_KEY) === '1';
+            // FIX: Use sessionStorage instead of localStorage for security
+            const wasWarmed = sessionStorage.getItem(WARM_KEY) === '1';
             const minDelay = wasWarmed ? 240 : 700;
             const delayPromise = new Promise((r) => setTimeout(r, minDelay));
 
-            // Runtime memory for already-preloaded assets in this tab.
             window.__alqRuntimeCache = window.__alqRuntimeCache ?? {
                 images: new Set(),
             };
@@ -37,7 +37,7 @@ export const useStartupPreload = () => {
             criticalImageAssets.forEach((src) =>
                 window.__alqRuntimeCache.images.add(src),
             );
-            localStorage.setItem(WARM_KEY, '1');
+            sessionStorage.setItem(WARM_KEY, '1');
             window.__alqPreloadReady = true;
 
             if (!cancelled) setReady(true);
@@ -48,7 +48,8 @@ export const useStartupPreload = () => {
         return () => {
             cancelled = true;
         };
-    }, []);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [criticalImageAssets]);
 
     return ready;
 };

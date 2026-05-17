@@ -57,12 +57,11 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                 </nav>
 
                 <div className="flex items-center gap-3">
-                    {/* H-04: Calendly booking link for Consultation */}
                     <a
                         href="#calendly-placeholder"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hidden lg:inline-flex inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm"
+                        className="hidden lg:inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm"
                     >
                         Book Consultation
                     </a>
