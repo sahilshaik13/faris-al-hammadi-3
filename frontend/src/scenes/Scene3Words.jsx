@@ -10,7 +10,6 @@ const lines = [
     { text: 'more than he fears failure.', kind: 'en', size: 'lg', color: 'text-foreground' },
 ];
 
-// S3-01: Adjusted timing constants so animation runs slower across increased scroll distance
 const LINES_END = 0.65;
 const ATTR_START = 0.70;
 const ATTR_END = 0.85;
@@ -61,7 +60,7 @@ export const Scene3Words = () => {
         <section
             ref={ref}
             className="scene-tall bg-background relative"
-            style={{ height: '900vh' }}
+            style={{ height: '200vh' }}
             aria-label="The Words"
             data-testid="scene-words"
         >

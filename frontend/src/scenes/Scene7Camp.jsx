@@ -1,7 +1,14 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Placeholder from '@/components/Placeholder';
-import { campCards } from '@/lib/data';
+import { Compass, Users, Heart, Star } from 'lucide-react';
+
+const CARDS = [
+  { icon: Compass, title: 'Leadership', desc: 'Navigate challenges with clarity and conviction' },
+  { icon: Star, title: 'Self-Reliance', desc: 'Build unshakeable confidence from within' },
+  { icon: Users, title: 'Brotherhood', desc: 'Form bonds that last a lifetime' },
+  { icon: Heart, title: 'Values in Action', desc: 'Live your beliefs, not just preach them' },
+];
 
 export const Scene7Camp = () => {
     const ref = useRef(null);
@@ -13,12 +20,11 @@ export const Scene7Camp = () => {
     const ySky = useTransform(scrollYProgress, [0, 1], ['0%', '-15%']);
     const yMid = useTransform(scrollYProgress, [0, 1], ['0%', '-30%']);
     const yFg = useTransform(scrollYProgress, [0, 1], ['0%', '-50%']);
-    const titleY = useTransform(scrollYProgress, [0, 1], ['20%', '-20%']);
 
     return (
         <section
             ref={ref}
-            className="scene bg-gradient-camp-sky relative"
+            className="scene bg-gradient-camp-sky relative flex flex-col justify-between"
             aria-label="The Retreat"
             data-testid="scene-retreat"
         >
@@ -81,71 +87,55 @@ export const Scene7Camp = () => {
                 ))}
             </div>
 
-            <div className="absolute top-24 left-1/2 -translate-x-1/2 z-30 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
-                03 · The Retreat
-            </div>
-
-            <motion.div
-                style={{ y: titleY }}
-                className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 pointer-events-none"
-            >
-                <div className="font-arabic text-gold text-base md:text-xl mb-2 md:mb-3">
-                    المخيم مع فارس
+            <div className="relative z-20 flex-1 flex flex-col justify-between pt-24 pb-10 px-6 md:px-16 w-full h-full">
+                
+                <div className="flex justify-between items-start w-full mt-4 md:mt-10">
+                    <div>
+                        <div className="inline-block px-3 py-1 bg-primary/20 rounded-full font-display text-[0.55rem] sm:text-[0.65rem] tracking-[0.2em] text-sage uppercase font-medium mb-4 border border-primary/30">
+                            Beyond the Screen
+                        </div>
+                        <h2 className="font-display font-bold text-foreground text-5xl sm:text-6xl md:text-[5.5rem] lg:text-[7.5rem] leading-[0.85] tracking-tight uppercase">
+                            Retreat<br />With Faris.
+                        </h2>
+                    </div>
+                    
+                    <div className="hidden md:block text-right pt-6">
+                        <div className="font-arabic text-foreground/40 text-4xl lg:text-6xl mt-2 drop-shadow-md">
+                            تخييم مع فارس
+                        </div>
+                    </div>
                 </div>
-                {/* User image text says BEYOND THE SCREEN CAMPING WITH FARIS 
-                    but PR R-01 says Rename 'Camping' to 'Retreat' */}
-                <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] text-sage uppercase font-medium mb-4">
-                    Beyond the Screen
-                </div>
-                <h2 className="font-display font-bold text-foreground text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6rem] leading-[0.9] tracking-tight max-w-[18ch]">
-                    Retreat with Faris.
-                </h2>
-                <div className="font-arabic text-gold text-base sm:text-lg lg:text-2xl mt-4">
-                    تخييم مع فارس
-                </div>
-            </motion.div>
 
-            {/* R-02: Replace info/text cards with full images */}
-            <div className="absolute inset-0 z-[15] pointer-events-none">
-                {campCards.map((c, i) => {
-                    const positions = [
-                        'top-[14%] left-[3%] sm:top-[16%] sm:left-[4%]',
-                        'top-[14%] right-[3%] sm:top-[16%] sm:right-[4%]',
-                        'bottom-[16%] left-[3%] sm:bottom-[18%] sm:left-[4%]',
-                        'bottom-[16%] right-[3%] sm:bottom-[18%] sm:right-[4%]',
-                    ];
-                    return (
-                        <motion.div
-                            key={c.title}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: false, amount: 0.3 }}
-                            transition={{
-                                duration: 0.7,
-                                delay: 0.3 + i * 0.12,
-                                ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className={`absolute ${positions[i]} w-[120px] h-[160px] sm:w-[160px] sm:h-[210px] md:w-[200px] md:h-[260px] rounded-xl overflow-hidden glass-strong pointer-events-auto`}
-                            data-testid={`camp-image-card-${c.icon}`}
-                        >
-                            <Placeholder tone="tone-outdoor" label={c.title} overlay={0.4} />
-                            <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                                <div className="font-display font-bold text-foreground text-[0.7rem] md:text-xs">
-                                    {c.title}
-                                </div>
-                                <div className="font-display text-[0.5rem] md:text-[0.6rem] text-foreground/70 mt-1 leading-tight line-clamp-2">
-                                    {c.subtitle}
-                                </div>
-                            </div>
-                        </motion.div>
-                    );
-                })}
-            </div>
-
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-4 font-display text-[0.65rem] tracking-[0.4em] uppercase text-foreground/55">
-                <span>Cohort of 12</span>
-                <span className="block w-8 h-px bg-foreground/30" />
-                <span>Quarterly</span>
+                <div className="w-full mt-auto pt-10">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 max-w-5xl">
+                        {CARDS.map((c, i) => {
+                            const Icon = c.icon;
+                            return (
+                                <motion.div
+                                    key={i}
+                                    initial={{ opacity: 0, y: 30 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: false, amount: 0.3 }}
+                                    transition={{
+                                        duration: 0.7,
+                                        delay: 0.1 + i * 0.1,
+                                        ease: [0.22, 1, 0.36, 1],
+                                    }}
+                                    className="flex flex-col p-4 md:p-5 rounded-[20px] border border-white/10"
+                                    style={{
+                                        background: 'rgba(10,10,10,0.70)',
+                                        backdropFilter: 'blur(20px)',
+                                        WebkitBackdropFilter: 'blur(20px)',
+                                    }}
+                                >
+                                    <Icon className="text-sage mb-3 md:mb-5" size={24} />
+                                    <h3 className="font-display font-bold text-foreground text-xs md:text-sm uppercase tracking-wider mb-1.5 md:mb-2">{c.title}</h3>
+                                    <p className="font-display text-[0.65rem] md:text-xs text-foreground/70 leading-relaxed">{c.desc}</p>
+                                </motion.div>
+                            )
+                        })}
+                    </div>
+                </div>
             </div>
         </section>
     );

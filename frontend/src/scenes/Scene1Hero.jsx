@@ -33,7 +33,6 @@ export const Scene1Hero = ({ onCTA }) => {
 
     return (
         <section className="scene bg-background" aria-label="Hero" data-testid="scene-hero">
-            {/* Morphing background */}
             <AnimatePresence mode="sync">
                 <motion.div
                     key={current.id}
@@ -49,7 +48,6 @@ export const Scene1Hero = ({ onCTA }) => {
                         overlay={0.65}
                         eager
                     />
-                    {/* H-01 & H-02: Reduced blur + Parabolic curve density blur */}
                     <div
                         className="absolute inset-0 pointer-events-none"
                         style={{
@@ -57,8 +55,7 @@ export const Scene1Hero = ({ onCTA }) => {
                             WebkitBackdropFilter: 'blur(12px)',
                             maskImage: 'radial-gradient(ellipse at bottom, transparent 0%, black 100%)',
                             WebkitMaskImage: 'radial-gradient(ellipse at bottom, transparent 0%, black 100%)',
-                            background:
-                                'linear-gradient(180deg, hsl(0 0% 0% / 0.45), hsl(0 0% 0% / 0.78))',
+                            background: 'linear-gradient(180deg, hsl(0 0% 0% / 0.45), hsl(0 0% 0% / 0.78))',
                         }}
                     />
                 </motion.div>
@@ -66,9 +63,8 @@ export const Scene1Hero = ({ onCTA }) => {
 
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
 
-            {/* CAROUSEL LAYER */}
             <div
-                className="absolute inset-0 lg:left-[44%] lg:right-0 z-[11] flex items-center justify-center pointer-events-none"
+                className="absolute inset-0 top-[-15vh] lg:top-0 lg:left-[44%] lg:right-0 z-[11] flex items-center justify-center pointer-events-none"
                 style={{ perspective: '1800px' }}
             >
                 <div className="relative w-full h-full pointer-events-auto">
@@ -99,11 +95,9 @@ export const Scene1Hero = ({ onCTA }) => {
                                         damping: 18,
                                         mass: 0.7,
                                     }}
-                                    /* C-01: Fixed size across all breakpoints */
                                     className="block w-[260px] h-[360px] rounded-2xl overflow-hidden glass-card group relative"
                                     style={{
                                         transformStyle: 'preserve-3d',
-                                        /* C-02: Glow border effect to carousel cards */
                                         boxShadow: isCenter
                                             ? '0 30px 80px -20px hsl(146 50% 36% / 0.4), 0 0 15px hsl(43 53% 54% / 0.5) inset, 0 0 10px hsl(43 53% 54% / 0.8)'
                                             : '0 20px 40px -20px hsl(0 0% 0% / 0.6), 0 0 5px hsl(43 53% 54% / 0.2) inset',
@@ -142,105 +136,102 @@ export const Scene1Hero = ({ onCTA }) => {
                 </div>
             </div>
 
-            {/* H-03: TEXT BLOCK REPLACED WITH DOOR SECTION CONTENT */}
             <div className="absolute z-[12] left-0 right-0 bottom-0 px-5 pb-5 sm:px-8 sm:pb-8 lg:left-16 lg:right-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:px-0 lg:pb-0 lg:w-[480px] xl:w-[540px]">
-                {/* Glowing arched door SVG positioned behind text */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: false, amount: 0.3 }}
-                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 z-[-1] flex items-center justify-center pointer-events-none opacity-40 lg:opacity-70"
-                >
-                    <svg
-                        width="320"
-                        height="520"
-                        viewBox="0 0 320 520"
-                        className="max-w-[40vmin] max-h-[60vh] lg:max-w-[100%] lg:max-h-[100%]"
+                <div className="relative text-center lg:text-left pt-10 lg:pt-0">
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: false, amount: 0.3 }}
+                        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute left-1/2 lg:left-[40%] top-1/2 -translate-x-1/2 -translate-y-[45%] z-[-1] flex items-center justify-center pointer-events-none opacity-100 mix-blend-screen"
                     >
-                        <defs>
-                            <linearGradient id="doorGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="hsl(146 50% 36% / 0.05)" />
-                                <stop offset="50%" stopColor="hsl(43 53% 54% / 0.30)" />
-                                <stop offset="100%" stopColor="hsl(0 0% 100% / 0.55)" />
-                            </linearGradient>
-                            <radialGradient id="doorGlow" cx="50%" cy="60%" r="50%">
-                                <stop offset="0%" stopColor="hsl(43 53% 54% / 0.55)" />
-                                <stop offset="100%" stopColor="hsl(43 53% 54% / 0)" />
-                            </radialGradient>
-                        </defs>
-                        <ellipse cx="160" cy="320" rx="200" ry="240" fill="url(#doorGlow)" />
-                        <motion.path
-                            d="M40 510 V200 a120 120 0 0 1 240 0 V510"
-                            stroke="url(#doorGrad)"
-                            strokeWidth="2"
-                            fill="hsl(43 53% 54% / 0.06)"
-                            initial={{ pathLength: 0 }}
-                            whileInView={{ pathLength: 1 }}
-                            transition={{ duration: 1.6, ease: 'easeOut' }}
-                        />
-                        <motion.path
-                            d="M70 510 V210 a90 90 0 0 1 180 0 V510"
-                            stroke="hsl(0 0% 100% / 0.18)"
-                            strokeWidth="1"
-                            fill="none"
-                            initial={{ pathLength: 0 }}
-                            whileInView={{ pathLength: 1 }}
-                            transition={{ duration: 1.6, delay: 0.2, ease: 'easeOut' }}
-                        />
-                        <motion.path
-                            d="M100 510 V220 a60 60 0 0 1 120 0 V510"
-                            stroke="hsl(0 0% 100% / 0.10)"
-                            strokeWidth="1"
-                            fill="none"
-                            initial={{ pathLength: 0 }}
-                            whileInView={{ pathLength: 1 }}
-                            transition={{ duration: 1.6, delay: 0.4, ease: 'easeOut' }}
-                        />
-                    </svg>
-                </motion.div>
+                        <svg
+                            width="320"
+                            height="520"
+                            viewBox="0 0 320 520"
+                            className="w-[140%] h-[140%] min-w-[400px] max-w-[550px]"
+                        >
+                            <defs>
+                                <linearGradient id="doorGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stopColor="hsl(146 50% 36% / 0.15)" />
+                                    <stop offset="50%" stopColor="hsl(43 53% 54% / 0.60)" />
+                                    <stop offset="100%" stopColor="hsl(0 0% 100% / 0.95)" />
+                                </linearGradient>
+                                <radialGradient id="doorGlow" cx="50%" cy="60%" r="50%">
+                                    <stop offset="0%" stopColor="hsl(43 53% 54% / 0.85)" />
+                                    <stop offset="100%" stopColor="hsl(43 53% 54% / 0)" />
+                                </radialGradient>
+                            </defs>
+                            <ellipse cx="160" cy="320" rx="200" ry="240" fill="url(#doorGlow)" />
+                            <motion.path
+                                d="M40 510 V200 a120 120 0 0 1 240 0 V510"
+                                stroke="url(#doorGrad)"
+                                strokeWidth="3"
+                                fill="hsl(43 53% 54% / 0.08)"
+                                initial={{ pathLength: 0 }}
+                                whileInView={{ pathLength: 1 }}
+                                transition={{ duration: 1.6, ease: 'easeOut' }}
+                            />
+                            <motion.path
+                                d="M70 510 V210 a90 90 0 0 1 180 0 V510"
+                                stroke="hsl(0 0% 100% / 0.45)"
+                                strokeWidth="1.5"
+                                fill="none"
+                                initial={{ pathLength: 0 }}
+                                whileInView={{ pathLength: 1 }}
+                                transition={{ duration: 1.6, delay: 0.2, ease: 'easeOut' }}
+                            />
+                            <motion.path
+                                d="M100 510 V220 a60 60 0 0 1 120 0 V510"
+                                stroke="hsl(0 0% 100% / 0.25)"
+                                strokeWidth="1"
+                                fill="none"
+                                initial={{ pathLength: 0 }}
+                                whileInView={{ pathLength: 1 }}
+                                transition={{ duration: 1.6, delay: 0.4, ease: 'easeOut' }}
+                            />
+                        </svg>
+                    </motion.div>
 
-                {/* Migrated text content */}
-                <div className="text-center lg:text-left pt-20 lg:pt-0">
-                    <div className="font-arabic text-gold text-base sm:text-lg lg:text-2xl mb-2 sm:mb-3">
-                        الباب مفتوح
-                    </div>
-                    <h1 className="font-display font-bold text-foreground text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6rem] leading-[0.9] tracking-tight">
-                        Walk
-                        <span className="block text-foreground/65 font-light italic">
-                            the Path.
-                        </span>
-                    </h1>
-                    <p className="text-foreground/65 mt-3 sm:mt-4 max-w-sm mx-auto lg:mx-0 text-xs sm:text-sm md:text-base leading-relaxed">
-                        The door is open. The work is yours.
-                        <br className="hidden sm:inline" />
-                        Step through when you’re ready.
-                    </p>
-                    
-                    {/* H-04: Calendly Book Now button */}
-                    <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-4 lg:mt-6">
-                        <a
-                            href="#calendly-placeholder"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-xs sm:text-sm"
-                            data-testid="hero-cta-book-now"
-                        >
-                            Book Now
-                        </a>
-                        <Button
-                            variant="ghost"
-                            onClick={onCTA}
-                            data-testid="hero-cta-walk"
-                            className="btn-glass text-xs sm:text-sm h-10"
-                        >
-                            Browse Programs
-                        </Button>
+                    <div className="relative z-10 pt-8 lg:pt-0">
+                        <div className="font-arabic text-gold text-xl sm:text-2xl lg:text-3xl mb-2 sm:mb-3 drop-shadow-md">
+                            الباب مفتوح
+                        </div>
+                        <h1 className="font-display font-bold text-foreground text-5xl sm:text-6xl md:text-7xl lg:text-[7rem] leading-[0.9] tracking-tight drop-shadow-lg">
+                            Walk
+                            <span className="block text-foreground/80 font-light italic">
+                                the Path.
+                            </span>
+                        </h1>
+                        <p className="text-foreground/80 mt-3 sm:mt-4 max-w-sm mx-auto lg:mx-0 text-sm sm:text-base md:text-lg leading-relaxed drop-shadow-md font-medium">
+                            The door is open. The work is yours.
+                            <br className="hidden sm:inline" />
+                            Step through when you’re ready.
+                        </p>
+                        
+                        <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-5 lg:mt-7">
+                            <a
+                                href="#calendly-placeholder"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex h-11 px-6 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm sm:text-base"
+                                data-testid="hero-cta-book-now"
+                            >
+                                Book Now
+                            </a>
+                            <Button
+                                variant="ghost"
+                                onClick={onCTA}
+                                data-testid="hero-cta-walk"
+                                className="btn-glass text-sm sm:text-base h-11 px-6"
+                            >
+                                Browse Programs
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            {/* Counter — bottom-right (responsive position) */}
             <div className="absolute bottom-4 right-5 md:bottom-8 md:right-10 z-20 text-right pointer-events-auto hidden sm:block">
                 <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] text-foreground/40 uppercase mb-1 sm:mb-2">
                     Program
@@ -271,7 +262,6 @@ export const Scene1Hero = ({ onCTA }) => {
                 </div>
             </div>
 
-            {/* Mobile counter + nav */}
             <div className="sm:hidden absolute z-20 right-4 top-4 flex flex-col items-end gap-2 pointer-events-auto">
                 <div className="text-right">
                     <div className="font-display text-[0.55rem] tracking-[0.4em] text-foreground/40 uppercase mb-1">

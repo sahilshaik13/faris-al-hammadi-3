@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight } from 'lucide-react';
 import Placeholder from '@/components/Placeholder';
 import { programs } from '@/lib/data';
 
@@ -93,7 +92,6 @@ export const Scene4Programs = () => {
                         </span>
                     </h2>
                 </div>
-                {/* CS-03: Scroll -> Horizontal text removed */}
             </header>
 
             <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden pb-10">
@@ -129,56 +127,40 @@ const ProgramCard = ({ p, index }) => (
     >
         <Placeholder tone={p.tone} label={p.imageLabel} overlay={p.comingSoon ? 0.7 : 0.5} />
 
-        {!p.comingSoon && (
-            <div
-                className="absolute -right-2 -bottom-6 md:right-2 md:-bottom-10 font-display font-bold text-foreground/[0.05] leading-[0.85] pointer-events-none select-none"
-                style={{ fontSize: '14vw' }}
-            >
-                {String(index + 1).padStart(2, '0')}
+        {p.comingSoon && (
+            <div className="absolute inset-0 z-[5] flex flex-col justify-between p-4 sm:p-6 md:p-8 pointer-events-none">
+                <div className="flex items-center justify-between">
+                    <span className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.35em] text-sage uppercase">
+                        {p.number}
+                    </span>
+                    <span className="font-arabic text-gold text-sm sm:text-base">
+                        {p.arabic}
+                    </span>
+                </div>
+
+                <div>
+                    <h3 className="font-display font-bold text-foreground text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-[0.92]">
+                        {p.title}
+                        <span className="block text-foreground/85">
+                            {p.subtitle}
+                        </span>
+                    </h3>
+                    <p className="text-foreground/70 text-[0.7rem] sm:text-xs md:text-sm mt-2 sm:mt-3 max-w-sm leading-relaxed">
+                        {p.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
+                        {p.tags.map((t) => (
+                            <span
+                                key={t}
+                                className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] uppercase px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-[hsl(0_0%_100%/0.18)] text-foreground/75"
+                            >
+                                {t}
+                            </span>
+                        ))}
+                    </div>
+                </div>
             </div>
         )}
-
-        <div className="absolute inset-0 z-[5] flex flex-col justify-between p-4 sm:p-6 md:p-8">
-            <div className="flex items-center justify-between">
-                <span className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.35em] text-sage uppercase">
-                    {p.number}
-                </span>
-                <span className="font-arabic text-gold text-sm sm:text-base">
-                    {p.arabic}
-                </span>
-            </div>
-
-            <div>
-                <h3 className="font-display font-bold text-foreground text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-[0.92]">
-                    {p.title}
-                    <span className="block text-foreground/85">
-                        {p.subtitle}
-                    </span>
-                </h3>
-                <p className="text-foreground/70 text-[0.7rem] sm:text-xs md:text-sm mt-2 sm:mt-3 max-w-sm leading-relaxed">
-                    {p.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
-                    {p.tags.map((t) => (
-                        <span
-                            key={t}
-                            className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] uppercase px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-[hsl(0_0%_100%/0.18)] text-foreground/75"
-                        >
-                            {t}
-                        </span>
-                    ))}
-                </div>
-                {!p.comingSoon && (
-                    <button className="mt-4 sm:mt-5 inline-flex items-center gap-2 font-display font-semibold text-sage text-[0.7rem] sm:text-xs md:text-sm tracking-wide hover:text-foreground transition-colors group/btn">
-                        Explore Program
-                        <ArrowRight
-                            size={14}
-                            className="transition-transform group-hover/btn:translate-x-1"
-                        />
-                    </button>
-                )}
-            </div>
-        </div>
         <div className="absolute inset-0 ring-1 ring-inset ring-[hsl(0_0%_100%/0.06)] group-hover:ring-primary/40 transition-all duration-700 ease-cinematic rounded-3xl pointer-events-none" />
     </article>
 );
