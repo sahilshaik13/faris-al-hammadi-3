@@ -10,9 +10,9 @@ const lines = [
     { text: 'more than he fears failure.', kind: 'en', size: 'lg', color: 'text-foreground' },
 ];
 
-const LINES_END = 0.65;
-const ATTR_START = 0.70;
-const ATTR_END = 0.85;
+const LINES_END = 0.40;
+const ATTR_START = 0.45;
+const ATTR_END = 0.55;
 const totalLines = lines.length;
 const segment = LINES_END / totalLines;
 
@@ -60,7 +60,7 @@ export const Scene3Words = () => {
         <section
             ref={ref}
             className="scene-tall bg-background relative"
-            style={{ height: '200vh' }}
+            style={{ height: '120vh' }}
             aria-label="The Words"
             data-testid="scene-words"
         >

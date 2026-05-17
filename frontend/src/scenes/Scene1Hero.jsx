@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import Placeholder from '@/components/Placeholder';
 import { programs } from '@/lib/data';
 import { Button } from '@/components/ui/button';
+import BorderGlow from '@/components/BorderGlow';
 
 export const Scene1Hero = ({ onCTA }) => {
     const [active, setActive] = useState(2);
@@ -64,7 +65,7 @@ export const Scene1Hero = ({ onCTA }) => {
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
 
             <div
-                className="absolute inset-0 top-[-15vh] lg:top-0 lg:left-[44%] lg:right-0 z-[11] flex items-center justify-center pointer-events-none"
+                className="absolute inset-0 top-[-10vh] lg:top-0 lg:left-[44%] lg:right-0 z-[11] flex items-center justify-center pointer-events-none"
                 style={{ perspective: '1800px' }}
             >
                 <div className="relative w-full h-full pointer-events-auto">
@@ -95,40 +96,46 @@ export const Scene1Hero = ({ onCTA }) => {
                                         damping: 18,
                                         mass: 0.7,
                                     }}
-                                    className="block w-[260px] h-[360px] rounded-2xl overflow-hidden glass-card group relative"
+                                    className="block w-[260px] h-[360px] rounded-2xl group relative outline-none"
                                     style={{
                                         transformStyle: 'preserve-3d',
-                                        boxShadow: isCenter
-                                            ? '0 30px 80px -20px hsl(146 50% 36% / 0.4), 0 0 15px hsl(43 53% 54% / 0.5) inset, 0 0 10px hsl(43 53% 54% / 0.8)'
-                                            : '0 20px 40px -20px hsl(0 0% 0% / 0.6), 0 0 5px hsl(43 53% 54% / 0.2) inset',
-                                        border: isCenter ? '1px solid hsl(43 53% 54% / 0.4)' : '1px solid hsl(0 0% 100% / 0.1)'
                                     }}
                                 >
-                                    <Placeholder
-                                        tone={p.tone}
-                                        label={p.imageLabel}
-                                        overlay={isCenter ? 0.2 : 0.45}
-                                        eager={isCenter}
-                                    />
-                                    <div className="absolute inset-x-0 bottom-0 p-4 z-[5] text-left bg-gradient-to-t from-black/85 via-black/40 to-transparent">
-                                        <div className="text-[0.6rem] tracking-[0.3em] text-sage uppercase font-display font-medium">
-                                            {p.number}
+                                    <BorderGlow
+                                        glowColor="146 50 36"
+                                        backgroundColor="rgba(10,10,10,0.6)"
+                                        borderRadius={16}
+                                        className="w-full h-full text-left"
+                                        animated={false}
+                                        colors={['#10b981', '#047857', '#064e3b']}
+                                    >
+                                        <Placeholder
+                                            tone={p.tone}
+                                            label={p.imageLabel}
+                                            overlay={isCenter ? 0.2 : 0.45}
+                                            eager={isCenter}
+                                            className="w-full h-full"
+                                        />
+                                        <div className="absolute inset-x-0 bottom-0 p-4 z-[5] bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none">
+                                            <div className="text-[0.6rem] tracking-[0.3em] text-sage uppercase font-display font-medium">
+                                                {p.number}
+                                            </div>
+                                            <div className="font-arabic text-gold text-sm mt-1">
+                                                {p.arabic}
+                                            </div>
+                                            <div className="font-display font-bold text-foreground text-lg leading-tight mt-1">
+                                                {p.title}
+                                                <span className="block text-foreground/85">
+                                                    {p.subtitle}
+                                                </span>
+                                            </div>
                                         </div>
-                                        <div className="font-arabic text-gold text-sm mt-1">
-                                            {p.arabic}
-                                        </div>
-                                        <div className="font-display font-bold text-foreground text-lg leading-tight mt-1">
-                                            {p.title}
-                                            <span className="block text-foreground/85">
-                                                {p.subtitle}
-                                            </span>
-                                        </div>
-                                    </div>
-                                    {isCenter && (
-                                        <div className="absolute top-3 right-3 z-[6] w-9 h-9 rounded-full bg-primary/90 grid place-items-center text-primary-foreground shadow-glow">
-                                            <Play size={12} fill="currentColor" />
-                                        </div>
-                                    )}
+                                        {isCenter && (
+                                            <div className="absolute top-3 right-3 z-[6] w-9 h-9 rounded-full bg-primary/90 grid place-items-center text-primary-foreground shadow-glow pointer-events-none">
+                                                <Play size={12} fill="currentColor" />
+                                            </div>
+                                        )}
+                                    </BorderGlow>
                                 </motion.button>
                             </div>
                         );
@@ -137,19 +144,19 @@ export const Scene1Hero = ({ onCTA }) => {
             </div>
 
             <div className="absolute z-[12] left-0 right-0 bottom-0 px-5 pb-5 sm:px-8 sm:pb-8 lg:left-16 lg:right-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:px-0 lg:pb-0 lg:w-[480px] xl:w-[540px]">
-                <div className="relative text-center lg:text-left pt-10 lg:pt-0">
+                <div className="relative text-center lg:text-left pt-10 lg:pt-0 z-20">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.96 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: false, amount: 0.3 }}
                         transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute left-1/2 lg:left-[40%] top-1/2 -translate-x-1/2 -translate-y-[45%] z-[-1] flex items-center justify-center pointer-events-none opacity-100 mix-blend-screen"
+                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[-1] flex items-center justify-center pointer-events-none opacity-100 mix-blend-screen"
                     >
                         <svg
                             width="320"
                             height="520"
                             viewBox="0 0 320 520"
-                            className="w-[140%] h-[140%] min-w-[400px] max-w-[550px]"
+                            className="w-[140%] h-[140%] min-w-[350px] max-w-[500px]"
                         >
                             <defs>
                                 <linearGradient id="doorGrad" x1="0" y1="0" x2="0" y2="1">
@@ -166,16 +173,16 @@ export const Scene1Hero = ({ onCTA }) => {
                             <motion.path
                                 d="M40 510 V200 a120 120 0 0 1 240 0 V510"
                                 stroke="url(#doorGrad)"
-                                strokeWidth="3"
-                                fill="hsl(43 53% 54% / 0.08)"
+                                strokeWidth="4"
+                                fill="hsl(43 53% 54% / 0.15)"
                                 initial={{ pathLength: 0 }}
                                 whileInView={{ pathLength: 1 }}
                                 transition={{ duration: 1.6, ease: 'easeOut' }}
                             />
                             <motion.path
                                 d="M70 510 V210 a90 90 0 0 1 180 0 V510"
-                                stroke="hsl(0 0% 100% / 0.45)"
-                                strokeWidth="1.5"
+                                stroke="hsl(0 0% 100% / 0.6)"
+                                strokeWidth="2"
                                 fill="none"
                                 initial={{ pathLength: 0 }}
                                 whileInView={{ pathLength: 1 }}
@@ -183,7 +190,7 @@ export const Scene1Hero = ({ onCTA }) => {
                             />
                             <motion.path
                                 d="M100 510 V220 a60 60 0 0 1 120 0 V510"
-                                stroke="hsl(0 0% 100% / 0.25)"
+                                stroke="hsl(0 0% 100% / 0.3)"
                                 strokeWidth="1"
                                 fill="none"
                                 initial={{ pathLength: 0 }}
@@ -193,41 +200,39 @@ export const Scene1Hero = ({ onCTA }) => {
                         </svg>
                     </motion.div>
 
-                    <div className="relative z-10 pt-8 lg:pt-0">
-                        <div className="font-arabic text-gold text-xl sm:text-2xl lg:text-3xl mb-2 sm:mb-3 drop-shadow-md">
-                            الباب مفتوح
-                        </div>
-                        <h1 className="font-display font-bold text-foreground text-5xl sm:text-6xl md:text-7xl lg:text-[7rem] leading-[0.9] tracking-tight drop-shadow-lg">
-                            Walk
-                            <span className="block text-foreground/80 font-light italic">
-                                the Path.
-                            </span>
-                        </h1>
-                        <p className="text-foreground/80 mt-3 sm:mt-4 max-w-sm mx-auto lg:mx-0 text-sm sm:text-base md:text-lg leading-relaxed drop-shadow-md font-medium">
-                            The door is open. The work is yours.
-                            <br className="hidden sm:inline" />
-                            Step through when you’re ready.
-                        </p>
-                        
-                        <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-5 lg:mt-7">
-                            <a
-                                href="#calendly-placeholder"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex h-11 px-6 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm sm:text-base"
-                                data-testid="hero-cta-book-now"
-                            >
-                                Book Now
-                            </a>
-                            <Button
-                                variant="ghost"
-                                onClick={onCTA}
-                                data-testid="hero-cta-walk"
-                                className="btn-glass text-sm sm:text-base h-11 px-6"
-                            >
-                                Browse Programs
-                            </Button>
-                        </div>
+                    <div className="font-arabic text-gold text-xl sm:text-2xl lg:text-3xl mb-2 sm:mb-3 drop-shadow-md">
+                        الباب مفتوح
+                    </div>
+                    <h1 className="font-display font-bold text-foreground text-4xl sm:text-5xl md:text-6xl lg:text-[5rem] xl:text-[5.5rem] leading-[0.9] tracking-tight drop-shadow-lg">
+                        Walk
+                        <span className="block text-foreground/80 font-light italic">
+                            the Path.
+                        </span>
+                    </h1>
+                    <p className="text-foreground/80 mt-3 sm:mt-4 max-w-sm mx-auto lg:mx-0 text-sm sm:text-base md:text-lg leading-relaxed drop-shadow-md font-medium">
+                        The door is open. The work is yours.
+                        <br className="hidden sm:inline" />
+                        Step through when you’re ready.
+                    </p>
+                    
+                    <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-5 lg:mt-7">
+                        <a
+                            href="#calendly-placeholder"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-11 px-6 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm sm:text-base"
+                            data-testid="hero-cta-book-now"
+                        >
+                            Book Now
+                        </a>
+                        <Button
+                            variant="ghost"
+                            onClick={onCTA}
+                            data-testid="hero-cta-walk"
+                            className="btn-glass text-sm sm:text-base h-11 px-6"
+                        >
+                            Browse Programs
+                        </Button>
                     </div>
                 </div>
             </div>

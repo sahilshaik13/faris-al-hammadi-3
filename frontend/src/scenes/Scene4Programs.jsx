@@ -125,7 +125,7 @@ const ProgramCard = ({ p, index }) => (
         data-testid={`program-card-${p.id}`}
         data-program-card
     >
-        <Placeholder tone={p.tone} label={p.imageLabel} overlay={p.comingSoon ? 0.7 : 0.5} />
+        <Placeholder tone={p.tone} label={p.imageLabel} overlay={p.comingSoon ? 0.7 : 0.2} />
 
         {p.comingSoon && (
             <div className="absolute inset-0 z-[5] flex flex-col justify-between p-4 sm:p-6 md:p-8 pointer-events-none">

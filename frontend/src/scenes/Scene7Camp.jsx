@@ -87,27 +87,22 @@ export const Scene7Camp = () => {
                 ))}
             </div>
 
-            <div className="relative z-20 flex-1 flex flex-col justify-between pt-24 pb-10 px-6 md:px-16 w-full h-full">
-                
-                <div className="flex justify-between items-start w-full mt-4 md:mt-10">
-                    <div>
-                        <div className="inline-block px-3 py-1 bg-primary/20 rounded-full font-display text-[0.55rem] sm:text-[0.65rem] tracking-[0.2em] text-sage uppercase font-medium mb-4 border border-primary/30">
-                            Beyond the Screen
-                        </div>
-                        <h2 className="font-display font-bold text-foreground text-5xl sm:text-6xl md:text-[5.5rem] lg:text-[7.5rem] leading-[0.85] tracking-tight uppercase">
-                            Retreat<br />With Faris.
-                        </h2>
+            <div className="relative z-20 flex-1 flex flex-col pt-24 pb-8 md:pb-12 px-5 md:px-16 w-full h-full max-w-7xl mx-auto">
+                <div className="mt-8 md:mt-12">
+                    <div className="inline-block px-3 py-1 bg-primary/20 rounded-md font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.2em] text-primary uppercase font-medium mb-3 md:mb-5">
+                        Beyond the Screen
                     </div>
                     
-                    <div className="hidden md:block text-right pt-6">
-                        <div className="font-arabic text-foreground/40 text-4xl lg:text-6xl mt-2 drop-shadow-md">
-                            تخييم مع فارس
-                        </div>
-                    </div>
+                    <h2 className="font-display font-bold text-foreground text-5xl sm:text-7xl md:text-[6.5rem] lg:text-[8rem] leading-[0.85] tracking-tight uppercase">
+                        CAMPING
+                        <br />
+                        <span className="text-foreground/80">WITH FARIS.</span>
+                    </h2>
                 </div>
 
-                <div className="w-full mt-auto pt-10">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 max-w-5xl">
+                <div className="mt-auto flex flex-col md:flex-row items-end justify-between gap-6 md:gap-8">
+                    
+                    <div className="grid grid-cols-2 gap-2 md:gap-3 w-full md:w-[60%] lg:w-[50%]">
                         {CARDS.map((c, i) => {
                             const Icon = c.icon;
                             return (
@@ -121,20 +116,27 @@ export const Scene7Camp = () => {
                                         delay: 0.1 + i * 0.1,
                                         ease: [0.22, 1, 0.36, 1],
                                     }}
-                                    className="flex flex-col p-4 md:p-5 rounded-[20px] border border-white/10"
+                                    className="flex flex-col p-4 md:p-5 rounded-2xl border border-white/10"
                                     style={{
                                         background: 'rgba(10,10,10,0.70)',
                                         backdropFilter: 'blur(20px)',
                                         WebkitBackdropFilter: 'blur(20px)',
                                     }}
                                 >
-                                    <Icon className="text-sage mb-3 md:mb-5" size={24} />
-                                    <h3 className="font-display font-bold text-foreground text-xs md:text-sm uppercase tracking-wider mb-1.5 md:mb-2">{c.title}</h3>
-                                    <p className="font-display text-[0.65rem] md:text-xs text-foreground/70 leading-relaxed">{c.desc}</p>
+                                    <Icon className="text-primary mb-3 md:mb-4" size={20} />
+                                    <h3 className="font-display font-bold text-foreground text-[0.65rem] md:text-xs uppercase tracking-wider mb-1 md:mb-1.5">{c.title}</h3>
+                                    <p className="font-display text-[0.6rem] md:text-xs text-foreground/70 leading-relaxed">{c.desc}</p>
                                 </motion.div>
                             )
                         })}
                     </div>
+                    
+                    <div className="w-full md:w-auto text-right md:text-right mt-4 md:mt-0">
+                        <div className="font-arabic text-foreground/40 text-4xl lg:text-6xl drop-shadow-md">
+                            تخييم مع فارس
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
