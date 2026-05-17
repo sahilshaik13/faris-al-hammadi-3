@@ -5,22 +5,6 @@ import Placeholder from '@/components/Placeholder';
 import { programs } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 
-/**
- * Scene 1 — The Arena (Hero)
- *
- * Two responsive layouts coexist using absolute positioning layers (NOT a grid),
- * so post-load reflow can't drift the carousel away from its centred position:
- *
- *   • Mobile / tablet: carousel is centred to the section's vertical midline
- *     via `absolute inset-0 flex items-center`. Text block lives in its own
- *     absolute layer pinned to the bottom.
- *
- *   • Desktop (lg+): carousel sits on the right half of the section; text
- *     block sits on the left half, vertically centred.
- *
- * The card stage uses a fixed-height inner container so cards always render
- * on a stable midline regardless of font/image load timing.
- */
 export const Scene1Hero = ({ onCTA }) => {
     const [active, setActive] = useState(2);
     const [viewportW, setViewportW] = useState(
@@ -65,11 +49,14 @@ export const Scene1Hero = ({ onCTA }) => {
                         overlay={0.65}
                         eager
                     />
+                    {/* H-01 & H-02: Reduced blur + Parabolic curve density blur */}
                     <div
                         className="absolute inset-0 pointer-events-none"
                         style={{
-                            backdropFilter: 'blur(28px)',
-                            WebkitBackdropFilter: 'blur(28px)',
+                            backdropFilter: 'blur(12px)',
+                            WebkitBackdropFilter: 'blur(12px)',
+                            maskImage: 'radial-gradient(ellipse at bottom, transparent 0%, black 100%)',
+                            WebkitMaskImage: 'radial-gradient(ellipse at bottom, transparent 0%, black 100%)',
                             background:
                                 'linear-gradient(180deg, hsl(0 0% 0% / 0.45), hsl(0 0% 0% / 0.78))',
                         }}
@@ -79,10 +66,7 @@ export const Scene1Hero = ({ onCTA }) => {
 
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
 
-            {/* CAROUSEL LAYER — fills the section so cards align to its true
-                vertical midline on every breakpoint. On lg+ the layer shifts
-                to the right half, leaving the left for the text block.
-                Uses % units (h-full) so it tracks resize / dvh changes 1:1. */}
+            {/* CAROUSEL LAYER */}
             <div
                 className="absolute inset-0 lg:left-[44%] lg:right-0 z-[11] flex items-center justify-center pointer-events-none"
                 style={{ perspective: '1800px' }}
@@ -99,10 +83,6 @@ export const Scene1Hero = ({ onCTA }) => {
                         const opacity = abs > 2 ? 0 : 1 - abs * 0.28;
 
                         return (
-                            // Wrapper handles the centering (Tailwind translate);
-                            // Framer Motion's inline `transform` lives on the
-                            // inner motion.button so it can never override the
-                            // -translate-x-1/2 / -translate-y-1/2 centering.
                             <div
                                 key={p.id}
                                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -119,12 +99,15 @@ export const Scene1Hero = ({ onCTA }) => {
                                         damping: 18,
                                         mass: 0.7,
                                     }}
-                                    className="block w-[200px] sm:w-[232px] md:w-[244px] lg:w-[260px] xl:w-[290px] aspect-[3/4] rounded-2xl overflow-hidden glass-card group"
+                                    /* C-01: Fixed size across all breakpoints */
+                                    className="block w-[260px] h-[360px] rounded-2xl overflow-hidden glass-card group relative"
                                     style={{
                                         transformStyle: 'preserve-3d',
+                                        /* C-02: Glow border effect to carousel cards */
                                         boxShadow: isCenter
-                                            ? '0 30px 80px -20px hsl(146 50% 36% / 0.4)'
-                                            : '0 20px 40px -20px hsl(0 0% 0% / 0.6)',
+                                            ? '0 30px 80px -20px hsl(146 50% 36% / 0.4), 0 0 15px hsl(43 53% 54% / 0.5) inset, 0 0 10px hsl(43 53% 54% / 0.8)'
+                                            : '0 20px 40px -20px hsl(0 0% 0% / 0.6), 0 0 5px hsl(43 53% 54% / 0.2) inset',
+                                        border: isCenter ? '1px solid hsl(43 53% 54% / 0.4)' : '1px solid hsl(0 0% 100% / 0.1)'
                                     }}
                                 >
                                     <Placeholder
@@ -133,14 +116,14 @@ export const Scene1Hero = ({ onCTA }) => {
                                         overlay={isCenter ? 0.2 : 0.45}
                                         eager={isCenter}
                                     />
-                                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 z-[5] text-left bg-gradient-to-t from-black/85 via-black/40 to-transparent">
-                                        <div className="text-[0.55rem] sm:text-[0.6rem] tracking-[0.3em] text-sage uppercase font-display font-medium">
+                                    <div className="absolute inset-x-0 bottom-0 p-4 z-[5] text-left bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+                                        <div className="text-[0.6rem] tracking-[0.3em] text-sage uppercase font-display font-medium">
                                             {p.number}
                                         </div>
-                                        <div className="font-arabic text-gold text-xs sm:text-sm mt-1">
+                                        <div className="font-arabic text-gold text-sm mt-1">
                                             {p.arabic}
                                         </div>
-                                        <div className="font-display font-bold text-foreground text-base sm:text-lg leading-tight mt-1">
+                                        <div className="font-display font-bold text-foreground text-lg leading-tight mt-1">
                                             {p.title}
                                             <span className="block text-foreground/85">
                                                 {p.subtitle}
@@ -159,41 +142,101 @@ export const Scene1Hero = ({ onCTA }) => {
                 </div>
             </div>
 
-            {/* TEXT BLOCK — pinned to the very bottom on mobile so it cannot
-                push the carousel off centre. On lg+ becomes a vertically
-                centred block on the left half. */}
-            <div className="absolute z-[12] left-0 right-0 bottom-0 px-5 pb-5 sm:px-8 sm:pb-8 lg:left-16 lg:right-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:px-0 lg:pb-0 lg:max-w-[480px] xl:max-w-[540px]">
-                <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] text-sage uppercase font-medium">
-                    Faris Hammadi · The Arena
-                </div>
-                <h1 className="font-display font-bold text-foreground text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-[0.95] mt-2.5 lg:mt-3">
-                    Build the man
-                    <span className="block text-foreground/70 font-light">
-                        the world needs.
-                    </span>
-                </h1>
-                <p className="font-arabic text-gold text-base sm:text-lg lg:text-xl mt-2.5 lg:mt-4">
-                    القدوة في العمل لا في الكلام
-                </p>
-                <p className="hidden lg:block text-foreground/55 text-sm xl:text-base mt-4 max-w-[440px] leading-relaxed">
-                    A modern brotherhood for young men — where strength, character and faith are forged together.
-                </p>
-                <div className="flex flex-wrap gap-3 mt-4 lg:mt-6">
-                    <Button
-                        onClick={onCTA}
-                        variant="ghost"
-                        data-testid="hero-cta-walk"
-                        className="btn-power text-xs sm:text-sm h-auto"
+            {/* H-03: TEXT BLOCK REPLACED WITH DOOR SECTION CONTENT */}
+            <div className="absolute z-[12] left-0 right-0 bottom-0 px-5 pb-5 sm:px-8 sm:pb-8 lg:left-16 lg:right-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:px-0 lg:pb-0 lg:w-[480px] xl:w-[540px]">
+                {/* Glowing arched door SVG positioned behind text */}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: false, amount: 0.3 }}
+                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 z-[-1] flex items-center justify-center pointer-events-none opacity-40 lg:opacity-70"
+                >
+                    <svg
+                        width="320"
+                        height="520"
+                        viewBox="0 0 320 520"
+                        className="max-w-[40vmin] max-h-[60vh] lg:max-w-[100%] lg:max-h-[100%]"
                     >
-                        Walk the Path
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        data-testid="hero-cta-watch"
-                        className="btn-glass text-xs sm:text-sm h-auto"
-                    >
-                        Watch Reel
-                    </Button>
+                        <defs>
+                            <linearGradient id="doorGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stopColor="hsl(146 50% 36% / 0.05)" />
+                                <stop offset="50%" stopColor="hsl(43 53% 54% / 0.30)" />
+                                <stop offset="100%" stopColor="hsl(0 0% 100% / 0.55)" />
+                            </linearGradient>
+                            <radialGradient id="doorGlow" cx="50%" cy="60%" r="50%">
+                                <stop offset="0%" stopColor="hsl(43 53% 54% / 0.55)" />
+                                <stop offset="100%" stopColor="hsl(43 53% 54% / 0)" />
+                            </radialGradient>
+                        </defs>
+                        <ellipse cx="160" cy="320" rx="200" ry="240" fill="url(#doorGlow)" />
+                        <motion.path
+                            d="M40 510 V200 a120 120 0 0 1 240 0 V510"
+                            stroke="url(#doorGrad)"
+                            strokeWidth="2"
+                            fill="hsl(43 53% 54% / 0.06)"
+                            initial={{ pathLength: 0 }}
+                            whileInView={{ pathLength: 1 }}
+                            transition={{ duration: 1.6, ease: 'easeOut' }}
+                        />
+                        <motion.path
+                            d="M70 510 V210 a90 90 0 0 1 180 0 V510"
+                            stroke="hsl(0 0% 100% / 0.18)"
+                            strokeWidth="1"
+                            fill="none"
+                            initial={{ pathLength: 0 }}
+                            whileInView={{ pathLength: 1 }}
+                            transition={{ duration: 1.6, delay: 0.2, ease: 'easeOut' }}
+                        />
+                        <motion.path
+                            d="M100 510 V220 a60 60 0 0 1 120 0 V510"
+                            stroke="hsl(0 0% 100% / 0.10)"
+                            strokeWidth="1"
+                            fill="none"
+                            initial={{ pathLength: 0 }}
+                            whileInView={{ pathLength: 1 }}
+                            transition={{ duration: 1.6, delay: 0.4, ease: 'easeOut' }}
+                        />
+                    </svg>
+                </motion.div>
+
+                {/* Migrated text content */}
+                <div className="text-center lg:text-left pt-20 lg:pt-0">
+                    <div className="font-arabic text-gold text-base sm:text-lg lg:text-2xl mb-2 sm:mb-3">
+                        الباب مفتوح
+                    </div>
+                    <h1 className="font-display font-bold text-foreground text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6rem] leading-[0.9] tracking-tight">
+                        Walk
+                        <span className="block text-foreground/65 font-light italic">
+                            the Path.
+                        </span>
+                    </h1>
+                    <p className="text-foreground/65 mt-3 sm:mt-4 max-w-sm mx-auto lg:mx-0 text-xs sm:text-sm md:text-base leading-relaxed">
+                        The door is open. The work is yours.
+                        <br className="hidden sm:inline" />
+                        Step through when you’re ready.
+                    </p>
+                    
+                    {/* H-04: Calendly Book Now button */}
+                    <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-4 lg:mt-6">
+                        <a
+                            href="#calendly-placeholder"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-xs sm:text-sm"
+                            data-testid="hero-cta-book-now"
+                        >
+                            Book Now
+                        </a>
+                        <Button
+                            variant="ghost"
+                            onClick={onCTA}
+                            data-testid="hero-cta-walk"
+                            className="btn-glass text-xs sm:text-sm h-10"
+                        >
+                            Browse Programs
+                        </Button>
+                    </div>
                 </div>
             </div>
 
@@ -228,7 +271,7 @@ export const Scene1Hero = ({ onCTA }) => {
                 </div>
             </div>
 
-            {/* Mobile counter + nav — pinned to top-right above the carousel */}
+            {/* Mobile counter + nav */}
             <div className="sm:hidden absolute z-20 right-4 top-4 flex flex-col items-end gap-2 pointer-events-auto">
                 <div className="text-right">
                     <div className="font-display text-[0.55rem] tracking-[0.4em] text-foreground/40 uppercase mb-1">
@@ -259,7 +302,6 @@ export const Scene1Hero = ({ onCTA }) => {
                 </div>
             </div>
 
-            {/* Scroll hint — hidden on small screens to save space */}
             <div className="hidden sm:flex absolute bottom-2 left-1/2 -translate-x-1/2 z-20 items-center gap-2 font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 animate-drift">
                 <span className="w-px h-4 sm:h-6 bg-foreground/30" />
                 Scroll

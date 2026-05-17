@@ -7,22 +7,15 @@ import { programs } from '@/lib/data';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Scene 4 — The Programs (horizontal pinned scroll).
- * GSAP-driven: section is pinned in view while a horizontal track translates.
- * The total scroll distance equals the track overflow plus a small tail so the
- * last card sits cleanly inside the viewport before the pin releases.
- *
- * Layout:
- *   • A dedicated header band at the top (auto-height) carries the scene tag,
- *     Arabic title and "Five paths. One direction." headline.
- *   • The horizontal track lives in the remaining flex-1 region, so cards can
- *     never run underneath the headline regardless of viewport size.
- */
 export const Scene4Programs = () => {
     const sectionRef = useRef(null);
     const trackRef = useRef(null);
     const progressFillRef = useRef(null);
+
+    const activePrograms = programs.filter(p => !p.comingSoon);
+    const activeCount = activePrograms.length;
+    const wordMap = { 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five' };
+    const countWord = wordMap[activeCount] || activeCount;
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -85,30 +78,24 @@ export const Scene4Programs = () => {
         >
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
 
-            {/* Header band — sits ABOVE the track, never overlaps cards */}
             <header className="relative z-30 flex items-end justify-between gap-4 px-5 md:px-12 pt-20 sm:pt-24 md:pt-28 pb-3 md:pb-4">
                 <div className="max-w-[26rem] md:max-w-[34rem]">
                     <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
-                        04 · The Programs
+                        05 · The Programs
                     </div>
                     <div className="font-arabic text-gold text-sm sm:text-base md:text-lg mt-1">
                         البرامج
                     </div>
                     <h2 className="font-display font-bold text-foreground text-xl sm:text-2xl md:text-3xl lg:text-[2.6rem] leading-[0.95] mt-1.5">
-                        Five paths.
+                        {countWord} paths.
                         <span className="block text-foreground/55 font-light">
                             One direction.
                         </span>
                     </h2>
                 </div>
-                <div className="hidden sm:flex items-center gap-2 font-display text-[0.55rem] md:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 pb-2 shrink-0">
-                    <span className="block w-6 md:w-8 h-px bg-foreground/30" />
-                    Scroll → Horizontal
-                </div>
+                {/* CS-03: Scroll -> Horizontal text removed */}
             </header>
 
-            {/* Horizontal track (pinned by GSAP) — flex-1 means it occupies all
-                remaining vertical space below the header band */}
             <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden pb-10">
                 <div
                     ref={trackRef}
@@ -121,14 +108,12 @@ export const Scene4Programs = () => {
                 </div>
             </div>
 
-            {/* Bottom progress bar */}
             <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-foreground/8 z-30">
                 <div ref={progressFillRef} className="h-full bg-primary shadow-glow w-0" />
             </div>
 
-            {/* Counter */}
             <div className="absolute bottom-5 right-5 md:right-12 z-30 font-display text-[0.65rem] md:text-[0.7rem] tracking-[0.3em] uppercase text-foreground/55">
-                {programs.length} Programs
+                {activeCount} Programs
             </div>
         </section>
     );
@@ -136,19 +121,22 @@ export const Scene4Programs = () => {
 
 const ProgramCard = ({ p, index }) => (
     <article
-        className="relative shrink-0 w-[78vw] sm:w-[54vw] md:w-[42vw] lg:w-[34vw] xl:w-[30vw] aspect-[3/4] max-h-[68vh] rounded-3xl overflow-hidden glass-card group"
+        className={`relative shrink-0 w-[78vw] sm:w-[54vw] md:w-[42vw] lg:w-[34vw] xl:w-[30vw] aspect-[3/4] max-h-[68vh] rounded-3xl overflow-hidden glass-card group ${
+            p.comingSoon ? 'grayscale opacity-75 blur-[1px]' : ''
+        }`}
         data-testid={`program-card-${p.id}`}
         data-program-card
     >
-        <Placeholder tone={p.tone} label={p.imageLabel} overlay={0.5} />
+        <Placeholder tone={p.tone} label={p.imageLabel} overlay={p.comingSoon ? 0.7 : 0.5} />
 
-        {/* Decorative giant index */}
-        <div
-            className="absolute -right-2 -bottom-6 md:right-2 md:-bottom-10 font-display font-bold text-foreground/[0.05] leading-[0.85] pointer-events-none select-none"
-            style={{ fontSize: '14vw' }}
-        >
-            {String(index + 1).padStart(2, '0')}
-        </div>
+        {!p.comingSoon && (
+            <div
+                className="absolute -right-2 -bottom-6 md:right-2 md:-bottom-10 font-display font-bold text-foreground/[0.05] leading-[0.85] pointer-events-none select-none"
+                style={{ fontSize: '14vw' }}
+            >
+                {String(index + 1).padStart(2, '0')}
+            </div>
+        )}
 
         <div className="absolute inset-0 z-[5] flex flex-col justify-between p-4 sm:p-6 md:p-8">
             <div className="flex items-center justify-between">
@@ -180,13 +168,15 @@ const ProgramCard = ({ p, index }) => (
                         </span>
                     ))}
                 </div>
-                <button className="mt-4 sm:mt-5 inline-flex items-center gap-2 font-display font-semibold text-sage text-[0.7rem] sm:text-xs md:text-sm tracking-wide hover:text-foreground transition-colors group/btn">
-                    Explore Program
-                    <ArrowRight
-                        size={14}
-                        className="transition-transform group-hover/btn:translate-x-1"
-                    />
-                </button>
+                {!p.comingSoon && (
+                    <button className="mt-4 sm:mt-5 inline-flex items-center gap-2 font-display font-semibold text-sage text-[0.7rem] sm:text-xs md:text-sm tracking-wide hover:text-foreground transition-colors group/btn">
+                        Explore Program
+                        <ArrowRight
+                            size={14}
+                            className="transition-transform group-hover/btn:translate-x-1"
+                        />
+                    </button>
+                )}
             </div>
         </div>
         <div className="absolute inset-0 ring-1 ring-inset ring-[hsl(0_0%_100%/0.06)] group-hover:ring-primary/40 transition-all duration-700 ease-cinematic rounded-3xl pointer-events-none" />

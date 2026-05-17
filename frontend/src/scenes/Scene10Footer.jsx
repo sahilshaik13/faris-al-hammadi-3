@@ -42,18 +42,18 @@ export const Scene10Footer = ({ onNavigate }) => {
             {/* Middle — Links grid */}
             <div className="border-t border-[hsl(0_0%_100%/0.06)] px-5 md:px-12 py-6 sm:py-8 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto w-full">
                 <FooterCol title="Programs">
-                    <FooterLink onClick={() => onNavigate?.(4)}>Character Building</FooterLink>
-                    <FooterLink onClick={() => onNavigate?.(4)}>Life Skills</FooterLink>
-                    <FooterLink onClick={() => onNavigate?.(7)}>Camping with Faris</FooterLink>
-                    <FooterLink onClick={() => onNavigate?.(4)}>Private Consult</FooterLink>
-                    <FooterLink onClick={() => onNavigate?.(4)}>Online Courses</FooterLink>
+                    <FooterLink onClick={() => onNavigate?.(5)}>Character Building</FooterLink>
+                    <FooterLink onClick={() => onNavigate?.(5)}>Life Skills</FooterLink>
+                    <FooterLink onClick={() => onNavigate?.(3)}>Retreat with Faris</FooterLink>
+                    <FooterLink onClick={() => onNavigate?.(5)}>Private Consult</FooterLink>
+                    <FooterLink onClick={() => onNavigate?.(5)}>Online Courses</FooterLink>
                 </FooterCol>
 
                 <FooterCol title="Path">
-                    <FooterLink onClick={() => onNavigate?.(5)}>The Man</FooterLink>
+                    <FooterLink onClick={() => onNavigate?.(2)}>The Man</FooterLink>
                     <FooterLink onClick={() => onNavigate?.(6)}>The Method</FooterLink>
-                    <FooterLink onClick={() => onNavigate?.(8)}>Voices</FooterLink>
-                    <FooterLink onClick={() => onNavigate?.(9)}>Walk the Path</FooterLink>
+                    <FooterLink onClick={() => onNavigate?.(7)}>Voices</FooterLink>
+                    <FooterLink onClick={() => onNavigate?.(1)}>Walk the Path</FooterLink>
                 </FooterCol>
 
                 <FooterCol title="Connect">

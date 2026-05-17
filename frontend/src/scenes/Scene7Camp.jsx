@@ -1,14 +1,8 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Placeholder from '@/components/Placeholder';
-import { Mountain, Compass, Flame, Star } from 'lucide-react';
 import { campCards } from '@/lib/data';
 
-/**
- * Scene 7 — The Camp
- * Multi-layer parallax: sky / mountains / foreground move at different speeds.
- * Floating value cards drift with offset.
- */
 export const Scene7Camp = () => {
     const ref = useRef(null);
     const { scrollYProgress } = useScroll({
@@ -21,16 +15,13 @@ export const Scene7Camp = () => {
     const yFg = useTransform(scrollYProgress, [0, 1], ['0%', '-50%']);
     const titleY = useTransform(scrollYProgress, [0, 1], ['20%', '-20%']);
 
-    const icons = { mountain: Mountain, compass: Compass, flame: Flame, star: Star };
-
     return (
         <section
             ref={ref}
             className="scene bg-gradient-camp-sky relative"
-            aria-label="The Camp"
-            data-testid="scene-camp"
+            aria-label="The Retreat"
+            data-testid="scene-retreat"
         >
-            {/* Sky / atmosphere */}
             <motion.div
                 style={{ y: ySky }}
                 className="absolute inset-0 will-change-transform"
@@ -43,7 +34,6 @@ export const Scene7Camp = () => {
                 />
             </motion.div>
 
-            {/* Mid layer — soft mountain silhouette */}
             <motion.div
                 style={{ y: yMid }}
                 className="absolute inset-x-0 bottom-0 h-2/3 will-change-transform pointer-events-none"
@@ -58,7 +48,6 @@ export const Scene7Camp = () => {
                 </svg>
             </motion.div>
 
-            {/* Foreground — closer ridge */}
             <motion.div
                 style={{ y: yFg }}
                 className="absolute inset-x-0 bottom-0 h-1/2 will-change-transform pointer-events-none"
@@ -72,7 +61,6 @@ export const Scene7Camp = () => {
                 </svg>
             </motion.div>
 
-            {/* Star/spark dust */}
             <div className="absolute inset-0 pointer-events-none">
                 {[...Array(40)].map((_, i) => (
                     <motion.span
@@ -93,12 +81,10 @@ export const Scene7Camp = () => {
                 ))}
             </div>
 
-            {/* Scene tag */}
             <div className="absolute top-24 left-1/2 -translate-x-1/2 z-30 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
-                07 · The Camp
+                03 · The Retreat
             </div>
 
-            {/* Center title — sized so it never bleeds into corner cards */}
             <motion.div
                 style={{ y: titleY }}
                 className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 pointer-events-none"
@@ -106,24 +92,22 @@ export const Scene7Camp = () => {
                 <div className="font-arabic text-gold text-base md:text-xl mb-2 md:mb-3">
                     المخيم مع فارس
                 </div>
+                {/* User image text says BEYOND THE SCREEN CAMPING WITH FARIS 
+                    but PR R-01 says Rename 'Camping' to 'Retreat' */}
+                <div className="font-display text-[0.6rem] sm:text-[0.65rem] tracking-[0.35em] text-sage uppercase font-medium mb-4">
+                    Beyond the Screen
+                </div>
                 <h2 className="font-display font-bold text-foreground text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[6rem] leading-[0.9] tracking-tight max-w-[18ch]">
-                    Three days.
-                    <span className="block text-foreground/55 font-light">
-                        No phones.
-                    </span>
+                    Retreat with Faris.
                 </h2>
-                <p className="text-foreground/65 mt-4 md:mt-5 max-w-md text-xs sm:text-sm md:text-base px-4">
-                    Mountain air. Hard challenges. Real conversations.
-                    <br className="hidden sm:inline" />
-                    The trip that rewires priorities.
-                </p>
+                <div className="font-arabic text-gold text-base sm:text-lg lg:text-2xl mt-4">
+                    تخييم مع فارس
+                </div>
             </motion.div>
 
-            {/* Floating value cards — pushed further into the corners so they
-                never sit underneath the headline */}
+            {/* R-02: Replace info/text cards with full images */}
             <div className="absolute inset-0 z-[15] pointer-events-none">
                 {campCards.map((c, i) => {
-                    const Icon = icons[c.icon] || Star;
                     const positions = [
                         'top-[14%] left-[3%] sm:top-[16%] sm:left-[4%]',
                         'top-[14%] right-[3%] sm:top-[16%] sm:right-[4%]',
@@ -141,20 +125,16 @@ export const Scene7Camp = () => {
                                 delay: 0.3 + i * 0.12,
                                 ease: [0.22, 1, 0.36, 1],
                             }}
-                            className={`absolute ${positions[i]} glass-strong rounded-xl md:rounded-2xl px-2.5 py-2 md:px-4 md:py-3 min-w-[120px] max-w-[160px] sm:min-w-[160px] sm:max-w-[210px] md:max-w-[230px] pointer-events-auto`}
-                            data-testid={`camp-card-${c.icon}`}
+                            className={`absolute ${positions[i]} w-[120px] h-[160px] sm:w-[160px] sm:h-[210px] md:w-[200px] md:h-[260px] rounded-xl overflow-hidden glass-strong pointer-events-auto`}
+                            data-testid={`camp-image-card-${c.icon}`}
                         >
-                            <div className="flex items-center gap-2 md:gap-3">
-                                <span className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-primary/15 border border-primary/30 grid place-items-center text-sage shrink-0">
-                                    <Icon size={14} />
-                                </span>
-                                <div className="min-w-0 flex-1">
-                                    <div className="font-display font-bold text-foreground text-[0.72rem] md:text-sm leading-tight">
-                                        {c.title}
-                                    </div>
-                                    <div className="font-display text-[0.5rem] md:text-[0.6rem] tracking-normal md:tracking-[0.18em] md:uppercase text-foreground/60 leading-tight mt-0.5">
-                                        {c.subtitle}
-                                    </div>
+                            <Placeholder tone="tone-outdoor" label={c.title} overlay={0.4} />
+                            <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
+                                <div className="font-display font-bold text-foreground text-[0.7rem] md:text-xs">
+                                    {c.title}
+                                </div>
+                                <div className="font-display text-[0.5rem] md:text-[0.6rem] text-foreground/70 mt-1 leading-tight line-clamp-2">
+                                    {c.subtitle}
                                 </div>
                             </div>
                         </motion.div>
@@ -162,7 +142,6 @@ export const Scene7Camp = () => {
                 })}
             </div>
 
-            {/* Bottom info */}
             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-4 font-display text-[0.65rem] tracking-[0.4em] uppercase text-foreground/55">
                 <span>Cohort of 12</span>
                 <span className="block w-8 h-px bg-foreground/30" />

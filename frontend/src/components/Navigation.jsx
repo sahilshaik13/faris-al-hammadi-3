@@ -1,22 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
-import { sceneList } from '@/lib/data';
 
 export const Navigation = ({ activeScene = 1, onNavigate }) => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
 
     useEffect(() => {
-        // when active scene > 1 — nav background solidifies
         setScrolled(activeScene !== 1);
     }, [activeScene]);
 
     const links = [
-        { label: 'Programs', target: 4 },
-        { label: 'About', target: 5 },
-        { label: 'Camping', target: 7 },
-        { label: 'Contact', target: 9 },
+        { label: 'About', target: 2 },
+        { label: 'Retreat', target: 3 },
+        { label: 'Programs', target: 5 },
+        { label: 'Contact', target: 8 },
     ];
 
     return (
@@ -29,7 +27,6 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                 }`}
         >
             <div className="flex items-center justify-between px-6 md:px-12 lg:px-14 py-5">
-                {/* Logo */}
                 <button
                     onClick={() => onNavigate?.(1)}
                     className="flex items-center gap-3 group"
@@ -46,7 +43,6 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                     </span>
                 </button>
 
-                {/* Center links */}
                 <nav className="hidden lg:flex items-center gap-8">
                     {links.map((l) => (
                         <button
@@ -61,13 +57,15 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                 </nav>
 
                 <div className="flex items-center gap-3">
-                    <Button
-                        onClick={() => onNavigate?.(9)}
-                        className="hidden lg:inline-flex btn-power text-sm h-auto"
-                        variant="ghost"
+                    {/* H-04: Calendly booking link for Consultation */}
+                    <a
+                        href="#calendly-placeholder"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hidden lg:inline-flex inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm"
                     >
                         Book Consultation
-                    </Button>
+                    </a>
                     <button
                         onClick={() => setMobileOpen((v) => !v)}
                         className="lg:hidden w-10 h-10 grid place-items-center rounded-full glass-card text-foreground"
@@ -78,7 +76,6 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                 </div>
             </div>
 
-            {/* Mobile menu */}
             {mobileOpen && (
                 <div className="lg:hidden border-t border-[hsl(0_0%_100%/0.06)] bg-[hsl(0_0%_3%/0.97)] backdrop-blur-xl px-6 py-6 animate-fade-in">
                     <nav className="flex flex-col gap-4">
@@ -94,16 +91,14 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                                 {l.label}
                             </button>
                         ))}
-                        <Button
-                            onClick={() => {
-                                onNavigate?.(9);
-                                setMobileOpen(false);
-                            }}
-                            className="btn-power mt-2 self-start"
-                            variant="ghost"
+                        <a
+                            href="#calendly-placeholder"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power mt-2 self-start text-sm"
                         >
                             Book Consultation
-                        </Button>
+                        </a>
                     </nav>
                 </div>
             )}

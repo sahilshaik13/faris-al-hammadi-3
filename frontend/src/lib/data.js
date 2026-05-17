@@ -6,7 +6,7 @@
 export const programs = [
     {
         id: 1,
-        number: '01 / 05',
+        number: '01 / 03',
         arabic: 'بناء الشخصية',
         title: 'CHARACTER',
         subtitle: 'BUILDING',
@@ -19,7 +19,7 @@ export const programs = [
     },
     {
         id: 2,
-        number: '02 / 05',
+        number: '02 / 03',
         arabic: 'مهارات الحياة',
         title: 'LIFE',
         subtitle: 'SKILLS',
@@ -32,20 +32,7 @@ export const programs = [
     },
     {
         id: 3,
-        number: '03 / 05',
-        arabic: 'المخيم مع فارس',
-        title: 'CAMPING',
-        subtitle: 'WITH FARIS',
-        description:
-            'Three days. No phones. Mountain air, hard challenges and real conversations. The trip that rewires priorities.',
-        tags: ['Cohort of 12', 'Quarterly'],
-        tone: 'tone-outdoor',
-        imageLabel: 'Image 13 — Rowing → outdoor',
-        accent: 'sage',
-    },
-    {
-        id: 4,
-        number: '04 / 05',
+        number: '03 / 03',
         arabic: 'استشارة شخصية',
         title: 'PRIVATE',
         subtitle: 'CONSULT',
@@ -57,17 +44,32 @@ export const programs = [
         accent: 'gold',
     },
     {
-        id: 5,
-        number: '05 / 05',
-        arabic: 'الدورات الرقمية',
-        title: 'ONLINE',
-        subtitle: 'COURSES',
+        id: 4,
+        number: '--',
+        arabic: 'قريباً',
+        title: 'DIGITAL',
+        subtitle: 'RETREAT',
         description:
-            'Self-paced courses on training, character and faith. Built for the brother who wants to start where he stands.',
-        tags: ['Self-paced', 'Lifetime'],
+            'A fully immersive digital experience designed for deep focus and personal growth.',
+        tags: ['Coming Soon'],
         tone: 'tone-athlete',
         imageLabel: 'Image 7 — Barbell overhead',
         accent: 'primary',
+        comingSoon: true,
+    },
+    {
+        id: 5,
+        number: '--',
+        arabic: 'قريباً',
+        title: 'MASTER',
+        subtitle: 'CLASS',
+        description:
+            'Advanced tactical and spiritual leadership class coming next quarter.',
+        tags: ['Coming Soon'],
+        tone: 'tone-outdoor',
+        imageLabel: 'Image 13 — Camp at dusk',
+        accent: 'sage',
+        comingSoon: true,
     },
 ];
 
@@ -99,10 +101,10 @@ export const methodSteps = [
 ];
 
 export const campCards = [
-    { icon: 'mountain', title: 'Leadership', subtitle: 'Build authority' },
-    { icon: 'compass', title: 'Self-Reliance', subtitle: 'Trust yourself' },
-    { icon: 'flame', title: 'Brotherhood', subtitle: 'Bonds that last' },
-    { icon: 'star', title: 'Values', subtitle: 'Live them daily' },
+    { icon: 'mountain', title: 'Leadership', subtitle: 'Navigate challenges with clarity and conviction' },
+    { icon: 'compass', title: 'Self-Reliance', subtitle: 'Build unshakeable confidence from within' },
+    { icon: 'flame', title: 'Brotherhood', subtitle: 'Form bonds that last a lifetime' },
+    { icon: 'star', title: 'Values in Action', subtitle: 'Live your beliefs, not just preach them' },
 ];
 
 export const testimonials = [
@@ -149,14 +151,12 @@ export const testimonials = [
 ];
 
 export const sceneList = [
-    { id: 1, name: 'The Arena' },
+    { id: 1, name: 'Hero' },
     { id: 2, name: 'The Duality' },
-    { id: 3, name: 'The Words' },
-    { id: 4, name: 'The Programs' },
-    { id: 5, name: 'The Man' },
+    { id: 3, name: 'The Retreat' },
+    { id: 4, name: 'The Words' },
+    { id: 5, name: 'The Programs' },
     { id: 6, name: 'The Method' },
-    { id: 7, name: 'The Camp' },
-    { id: 8, name: 'The Voices' },
-    { id: 9, name: 'The Door' },
-    { id: 10, name: 'Footer' },
+    { id: 7, name: 'The Voices' },
+    { id: 8, name: 'Footer' },
 ];
