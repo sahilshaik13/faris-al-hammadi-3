@@ -6,7 +6,7 @@ import { methodSteps } from '@/lib/data';
 export const Scene6Method = () => {
     return (
         <section
-            className="scene scene-fit relative bg-background grid grid-cols-[60%_40%] gap-3"
+            className="scene relative bg-background grid grid-cols-[60%_40%] gap-3"
             aria-label="The Method"
             data-testid="scene-method"
         >
