@@ -6,6 +6,7 @@ module.exports = {
         extend: {
             fontFamily: {
                 display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                bebas: ['"Bebas Neue"', 'sans-serif'],
                 arabic: ['Noto Kufi Arabic', 'Space Grotesk', 'sans-serif'],
                 sans: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
             },

@@ -11,7 +11,7 @@ export const Scene4Programs = () => {
     const trackRef = useRef(null);
     const progressFillRef = useRef(null);
 
-    const activePrograms = programs.filter(p => !p.comingSoon);
+    const activePrograms = programs.filter((p) => !p.comingSoon);
     const activeCount = activePrograms.length;
     const wordMap = { 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five' };
     const countWord = wordMap[activeCount] || activeCount;
@@ -35,70 +35,104 @@ export const Scene4Programs = () => {
                 return Math.max(0, lastRightWithinTrack - visibleRightTarget);
             };
 
-            const tween = gsap.to(track, {
-                x: () => -getDistance(),
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: section,
-                    start: 'top top',
-                    end: () => `+=${Math.ceil(getDistance())}`,
-                    scrub: true,
-                    pin: true,
-                    anticipatePin: 1,
-                    fastScrollEnd: true,
-                    onUpdate: (self) => {
-                        if (fill) fill.style.width = `${(self.progress * 100).toFixed(2)}%`;
-                    },
-                    onLeave: () => {
-                        if (fill) fill.style.width = '100%';
-                        gsap.set(track, { x: -getDistance() });
-                    },
-                    onLeaveBack: () => {
-                        if (fill) fill.style.width = '0%';
-                        gsap.set(track, { x: 0 });
-                    },
-                    invalidateOnRefresh: true,
-                },
-            });
+            const getHold = () => Math.round(window.innerHeight * 0.08);
+            const getEndBuffer = () => Math.round(window.innerHeight * 0.1);
 
-            return () => tween.scrollTrigger?.kill();
+            const updateFill = (horizontal) => {
+                if (fill) fill.style.width = `${(horizontal * 100).toFixed(2)}%`;
+            };
+
+            const snapTrackEnd = () => {
+                const dist = getDistance();
+                gsap.set(track, { x: -dist, force3D: true });
+                updateFill(1);
+            };
+
+            const resetTrack = () => {
+                gsap.set(track, { x: 0, force3D: true });
+                updateFill(0);
+            };
+
+            gsap.set(track, { x: 0, force3D: true });
+
+            const buildTimeline = () => {
+                const dist = getDistance();
+                const hold = getHold();
+                const endBuffer = getEndBuffer();
+                const scrollDistance = hold + dist + endBuffer;
+                const total = scrollDistance || 1;
+
+                const holdWeight = hold / total;
+                const scrollWeight = dist / total;
+                const bufferWeight = endBuffer / total;
+
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top top',
+                        end: () => `+=${Math.ceil(scrollDistance)}`,
+                        pin: true,
+                        pinSpacing: true,
+                        scrub: true,
+                        anticipatePin: 0,
+                        fastScrollEnd: true,
+                        invalidateOnRefresh: true,
+                        onRefresh: (self) => {
+                            if (self.progress >= 0.999) snapTrackEnd();
+                        },
+                        onUpdate: (self) => {
+                            const d = getDistance();
+                            const x = Math.abs(Number(gsap.getProperty(track, 'x')) || 0);
+                            updateFill(d > 0 ? Math.min(1, x / d) : 0);
+                        },
+                        onLeave: snapTrackEnd,
+                        onLeaveBack: resetTrack,
+                    },
+                });
+
+                tl.to(track, { x: 0, duration: holdWeight, ease: 'none' })
+                    .to(track, { x: -dist, duration: scrollWeight, ease: 'none' })
+                    .to(track, { x: -dist, duration: bufferWeight, ease: 'none' });
+
+                return tl;
+            };
+
+            buildTimeline();
         }, sectionRef);
 
-        return () => ctx.revert();
+        const refreshId = setTimeout(() => ScrollTrigger.refresh(), 500);
+
+        return () => {
+            clearTimeout(refreshId);
+            ctx.revert();
+        };
     }, []);
 
     return (
         <section
             ref={sectionRef}
-            className="relative bg-background flex flex-col"
-            style={{ height: '100vh' }}
+            className="scene relative z-[1] bg-background flex flex-col overflow-hidden"
             aria-label="The Programs"
             data-testid="scene-programs"
         >
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
 
-            <header className="relative z-30 flex items-end justify-between gap-4 px-5 md:px-12 pt-20 sm:pt-24 md:pt-28 pb-3 md:pb-4">
-                <div className="max-w-[26rem] md:max-w-[34rem]">
-                    <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
-                        05 · The Programs
-                    </div>
-                    <div className="font-arabic text-gold text-sm sm:text-base md:text-lg mt-1">
-                        البرامج
-                    </div>
-                    <h2 className="font-display font-bold text-foreground text-xl sm:text-2xl md:text-3xl lg:text-[2.6rem] leading-[0.95] mt-1.5">
-                        {countWord} paths.
-                        <span className="block text-foreground/55 font-light">
-                            One direction.
-                        </span>
-                    </h2>
+            <header className="relative z-30 px-4 sm:px-8 md:px-12 pt-20 sm:pt-16 md:pt-20 pb-1 md:pb-2">
+                <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
+                    05 · The Programs
                 </div>
+                <div className="font-arabic text-gold text-base sm:text-lg mt-1">البرامج</div>
+                <h2 className="font-display font-bold text-foreground text-balance text-[clamp(1.75rem,6vw,2.5rem)] sm:text-3xl md:text-3xl lg:text-5xl xl:text-6xl leading-[0.88] mt-0.5 sm:mt-1">
+                    {countWord} paths.
+                    <span className="block text-foreground/55 font-light">One direction.</span>
+                </h2>
             </header>
 
-            <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden pb-10">
+            <div className="relative flex-1 min-h-0 w-full flex items-center overflow-x-hidden overflow-y-visible pt-3 sm:pt-4 pb-8">
                 <div
                     ref={trackRef}
                     data-track
-                    className="flex gap-4 sm:gap-6 md:gap-8 lg:gap-10 pl-[5vw] pr-[8vw] md:pr-[9vw] will-change-transform"
+                    className="flex gap-3 sm:gap-5 md:gap-7 pl-[5vw] pr-[8vw] md:pr-[9vw] will-change-transform"
                 >
                     {programs.map((p, i) => (
                         <ProgramCard key={p.id} p={p} index={i} />
@@ -109,57 +143,63 @@ export const Scene4Programs = () => {
             <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-foreground/8 z-30">
                 <div ref={progressFillRef} className="h-full bg-primary shadow-glow w-0" />
             </div>
-
-            <div className="absolute bottom-5 right-5 md:right-12 z-30 font-display text-[0.65rem] md:text-[0.7rem] tracking-[0.3em] uppercase text-foreground/55">
-                {activeCount} Programs
-            </div>
         </section>
     );
 };
 
-const ProgramCard = ({ p, index }) => (
-    <article
-        className={`relative shrink-0 w-[78vw] sm:w-[54vw] md:w-[42vw] lg:w-[34vw] xl:w-[30vw] aspect-[3/4] max-h-[68vh] rounded-3xl overflow-hidden glass-card group`}
-        data-testid={`program-card-${p.id}`}
-        data-program-card
-    >
-        <Placeholder tone={p.tone} label={p.imageLabel} overlay={p.comingSoon ? 0.8 : 0.2} />
+const ProgramCard = ({ p, index }) => {
+    const isSoon = Boolean(p.comingSoon);
+    const cardNum = String(index + 1).padStart(2, '0');
 
-        {p.comingSoon ? (
-            <div className="absolute inset-0 z-[5] flex flex-col justify-between p-6 md:p-8">
-                <div className="flex items-center justify-end w-full">
-                    <span className="font-arabic text-foreground/50 text-sm sm:text-base">
-                        {p.arabic}
+    return (
+        <article
+            className={`relative shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw] aspect-[3/4] max-h-[50vh] sm:max-h-[52vh] md:max-h-[52vh] lg:max-h-[55vh] rounded-3xl overflow-hidden glass-card group ${
+                isSoon ? 'opacity-90' : ''
+            }`}
+            data-testid={`program-card-${p.id}`}
+            data-program-card
+        >
+            <div
+                className={
+                    isSoon
+                        ? 'absolute inset-0 grayscale contrast-[0.85] brightness-[0.55]'
+                        : 'absolute inset-0'
+                }
+            >
+                <Placeholder tone={p.tone} label={p.imageLabel} overlay={isSoon ? 0.5 : 0.22} />
+            </div>
+
+            <div
+                className={`absolute z-[4] pointer-events-none select-none font-display font-bold leading-[0.82] ${
+                    isSoon
+                        ? 'right-1 bottom-0 text-foreground/[0.09]'
+                        : 'right-0 bottom-[-0.06em] sm:right-1 md:right-2 md:bottom-[-0.1em] text-foreground/[0.12] group-hover:text-foreground/[0.18] transition-colors duration-700'
+                }`}
+                style={{ fontSize: 'clamp(5.5rem, 22vw, 11rem)' }}
+                aria-hidden
+            >
+                {cardNum}
+            </div>
+
+            {isSoon ? (
+                <div className="absolute inset-0 z-[5] flex items-center justify-center bg-black/40 p-4">
+                    <span className="font-display text-center text-sm font-semibold uppercase tracking-[0.28em] text-foreground/80 sm:text-base md:text-lg">
+                        Coming Soon
                     </span>
                 </div>
-                
-                <div className="mt-auto">
-                    <h3 className="font-display font-bold text-foreground text-2xl sm:text-3xl lg:text-4xl leading-[0.92] uppercase">
+            ) : (
+                <div className="absolute inset-0 z-[5] flex flex-col justify-end p-5 sm:p-6 md:p-7 bg-gradient-to-t from-black/90 via-black/35 to-transparent">
+                    <div className="font-arabic text-gold text-sm sm:text-base">{p.arabic}</div>
+                    <h3 className="font-display font-bold text-foreground text-xl sm:text-2xl lg:text-3xl leading-[0.92] uppercase mt-2">
                         {p.title}
-                        <span className="block text-foreground/80 mt-1">
-                            {p.subtitle}
-                        </span>
+                        <span className="block text-foreground/85">{p.subtitle}</span>
                     </h3>
-                    <p className="text-foreground/60 text-xs sm:text-sm mt-3 sm:mt-4 leading-relaxed max-w-[90%]">
-                        {p.description}
-                    </p>
-                    <div className="mt-5 sm:mt-6">
-                        <span className="inline-flex items-center justify-center font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] uppercase px-3 py-1.5 rounded-full border border-[hsl(0_0%_100%/0.15)] text-foreground/60">
-                            Coming Soon
-                        </span>
-                    </div>
                 </div>
-            </div>
-        ) : (
-            <div
-                className="absolute -right-2 -bottom-6 md:right-2 md:-bottom-10 font-display font-bold text-foreground/[0.05] leading-[0.85] pointer-events-none select-none"
-                style={{ fontSize: '14vw' }}
-            >
-                {String(index + 1).padStart(2, '0')}
-            </div>
-        )}
-        <div className="absolute inset-0 ring-1 ring-inset ring-[hsl(0_0%_100%/0.06)] group-hover:ring-primary/40 transition-all duration-700 ease-cinematic rounded-3xl pointer-events-none" />
-    </article>
-);
+            )}
+
+            <div className="absolute inset-0 ring-1 ring-inset ring-[hsl(0_0%_100%/0.06)] group-hover:ring-primary/40 transition-all duration-700 ease-cinematic rounded-3xl pointer-events-none" />
+        </article>
+    );
+};
 
 export default Scene4Programs;

@@ -31,7 +31,7 @@ export const Placeholder = ({
                     alt={label}
                     loading={eager ? 'eager' : 'lazy'}
                     decoding="async"
-                    fetchpriority={eager ? 'high' : 'auto'}
+                    fetchPriority={eager ? 'high' : 'auto'}
                     className="absolute inset-0 w-full h-full object-cover"
                     style={{ objectPosition }}
                 />

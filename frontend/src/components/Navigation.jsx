@@ -14,19 +14,19 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
         { label: 'About', target: 2 },
         { label: 'Retreat', target: 3 },
         { label: 'Programs', target: 5 },
-        { label: 'Contact', target: 8 },
+        { label: 'Contact', target: 9 },
     ];
 
     return (
         <header
-            className={`fixed top-0 left-0 right-0 z-[1000] transition-[background-color,backdrop-filter,border-color] duration-500 ease-cinematic
+            className={`fixed top-0 left-0 right-0 z-[1000] pt-[env(safe-area-inset-top)] transition-[background-color,backdrop-filter] duration-500 ease-cinematic
                 ${
                     scrolled
-                        ? 'bg-[hsl(0_0%_3%/0.92)] backdrop-blur-xl border-b border-[hsl(0_0%_100%/0.06)]'
-                        : 'bg-gradient-nav border-b border-transparent'
+                        ? 'bg-[hsl(0_0%_3%/0.88)] backdrop-blur-sm'
+                        : 'bg-[hsl(0_0%_0%/0.35)] backdrop-blur-sm'
                 }`}
         >
-            <div className="flex items-center justify-between px-6 md:px-12 lg:px-14 py-5">
+            <div className="flex items-center justify-between px-4 sm:px-6 md:px-10 lg:px-14 py-3 sm:py-4 md:py-5">
                 <button
                     onClick={() => onNavigate?.(1)}
                     className="flex items-center gap-3 group"
@@ -76,7 +76,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
             </div>
 
             {mobileOpen && (
-                <div className="lg:hidden border-t border-[hsl(0_0%_100%/0.06)] bg-[hsl(0_0%_3%/0.97)] backdrop-blur-xl px-6 py-6 animate-fade-in">
+                <div className="lg:hidden border-t border-[hsl(0_0%_100%/0.06)] bg-[hsl(0_0%_3%/0.97)] px-6 py-6 animate-fade-in">
                     <nav className="flex flex-col gap-4">
                         {links.map((l) => (
                             <button

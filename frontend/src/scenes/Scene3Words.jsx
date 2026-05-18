@@ -1,5 +1,9 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const lines = [
     { text: 'The strongest', kind: 'en', size: 'lg', color: 'text-foreground/90' },
@@ -10,34 +14,33 @@ const lines = [
     { text: 'more than he fears failure.', kind: 'en', size: 'lg', color: 'text-foreground' },
 ];
 
-// Re-timed to reveal lines fast (over first 55% of the scroll track),
-// then hold the fully formed text on-screen for the remaining 45% of the scroll.
-const LINES_END = 0.55;
-const ATTR_START = 0.58;
-const ATTR_END = 0.65;
+const LINES_COMPLETE_AT = 0.9;
+const BUFFER_START = 0.9;
+const ATTR_START = 0.82;
+const ATTR_END = 0.88;
+const LINE_REVEAL_BLEND = 0.28;
+const PIN_SCROLL_VH = 75;
 const totalLines = lines.length;
-const segment = LINES_END / totalLines;
+const lineSegment = 1 / totalLines;
 
-// Slightly reduced sizes to ensure the entire passage fits beautifully
-// on all screen sizes once fully revealed.
 const sizeClass = {
-    sm: 'text-sm sm:text-xl md:text-2xl lg:text-3xl',
-    lg: 'text-base sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl',
-    xl: 'text-xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl',
+    sm: 'text-base sm:text-lg md:text-xl lg:text-2xl',
+    lg: 'text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl',
+    xl: 'text-[clamp(1.65rem,7.5vw,2.25rem)] sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl',
 };
 
 const Line = ({ line, index, progress }) => {
-    const start = index * segment;
-    const peak = start + 0.08;
-    const opacity = useTransform(progress, [start, peak, 0.99], [0, 1, 1]);
-    const y = useTransform(progress, [start, peak], [20, 0]);
+    const start = index * lineSegment;
+    const peak = start + lineSegment * LINE_REVEAL_BLEND;
+    const opacity = useTransform(progress, [start, peak, peak + 0.02], [0, 1, 1]);
+    const y = useTransform(progress, [start, peak], [16, 0]);
     const fontFamily = line.kind === 'ar' ? 'font-arabic' : 'font-display';
 
     return (
         <motion.span
             style={{ opacity, y }}
             dir={line.kind === 'ar' ? 'rtl' : 'ltr'}
-            className={`block ${fontFamily} ${sizeClass[line.size]} ${line.color} font-bold leading-[0.95] text-balance my-[2px] sm:my-1`}
+            className={`block ${fontFamily} ${sizeClass[line.size]} ${line.color} font-bold leading-[0.95] max-lg:leading-[1] text-balance my-[2px] sm:my-1`}
             data-testid={`words-line-${index}`}
         >
             {line.text}
@@ -47,48 +50,73 @@ const Line = ({ line, index, progress }) => {
 
 export const Scene3Words = () => {
     const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ['start start', 'end end'],
-    });
+    const scrollYProgress = useMotionValue(0);
 
-    const glow = useTransform(scrollYProgress, [0, 0.7], [0, 0.22]);
+    useEffect(() => {
+        const section = ref.current;
+        if (!section) return;
+
+        const pinDistance = () => Math.round(window.innerHeight * (PIN_SCROLL_VH / 100));
+
+        const ctx = gsap.context(() => {
+            ScrollTrigger.create({
+                trigger: section,
+                start: 'top top',
+                end: () => `+=${pinDistance()}`,
+                pin: true,
+                pinSpacing: true,
+                scrub: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => scrollYProgress.set(self.progress),
+            });
+        }, section);
+
+        const refresh = () => ScrollTrigger.refresh();
+        window.addEventListener('resize', refresh);
+        const refreshId = setTimeout(refresh, 450);
+
+        return () => {
+            clearTimeout(refreshId);
+            window.removeEventListener('resize', refresh);
+            ctx.revert();
+        };
+    }, [scrollYProgress]);
+
+    const linesProgress = useTransform(
+        scrollYProgress,
+        [0, LINES_COMPLETE_AT],
+        [0, 1],
+        { clamp: true },
+    );
+
+    const glow = useTransform(scrollYProgress, [0, LINES_COMPLETE_AT], [0, 0.22]);
     const attrOpacity = useTransform(scrollYProgress, [ATTR_START, ATTR_END], [0, 1]);
-    const attrY = useTransform(scrollYProgress, [ATTR_START, ATTR_END], [15, 0]);
-    
-    // Progress bar maps to 100% of the scene's scroll to accurately indicate length
+    const attrY = useTransform(scrollYProgress, [ATTR_START, ATTR_END], [12, 0]);
     const fillWidth = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-    
-    const startQuoteOpacity = useTransform(scrollYProgress, [0, 0.05], [0, 0.3]);
-    const endQuoteOpacity = useTransform(scrollYProgress, [LINES_END, ATTR_END], [0, 0.3]);
-    const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
+    const startQuoteOpacity = useTransform(scrollYProgress, [0, 0.04], [0, 0.3]);
+    const endQuoteOpacity = useTransform(scrollYProgress, [0.72, BUFFER_START], [0, 0.3]);
+    const hintOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
 
     return (
         <section
             ref={ref}
-            className="scene-tall bg-background relative"
-            // Increased height ensures a comfortable, distinct scroll transition
-            // while having plenty of track to hold the text on-screen.
-            style={{ height: '350vh' }}
+            className="scene bg-background relative z-[1]"
             aria-label="The Words"
             data-testid="scene-words"
         >
-            <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col">
+            <div className="h-full w-full overflow-hidden flex flex-col">
                 <div className="absolute inset-0 pattern-islamic opacity-50 pointer-events-none" />
 
-                <motion.div
-                    style={{ opacity: glow }}
-                    className="absolute inset-0 pointer-events-none"
-                >
-                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vmin] h-[80vmin] rounded-full bg-primary/45 blur-[140px]" />
+                <motion.div style={{ opacity: glow }} className="absolute inset-0 pointer-events-none">
+                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vmin] h-[80vmin] rounded-full bg-primary/45 blur-[140px] max-lg:perf-soft-blur" />
                 </motion.div>
 
                 <div className="absolute top-20 md:top-24 left-1/2 -translate-x-1/2 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45 z-10">
                     04 · The Words
                 </div>
 
-                {/* Central Quote Container */}
-                <div className="relative flex-1 w-full max-w-5xl mx-auto px-6 sm:px-12 flex items-center justify-center pt-8">
+                <div className="relative flex-1 w-full max-w-5xl mx-auto px-6 sm:px-12 flex items-center justify-center pt-16 sm:pt-20 md:pt-24">
                     <div className="flex flex-col items-center justify-center text-center w-full relative">
                         <motion.span
                             style={{ opacity: startQuoteOpacity }}
@@ -99,7 +127,7 @@ export const Scene3Words = () => {
                         </motion.span>
 
                         {lines.map((line, i) => (
-                            <Line key={line.text} line={line} index={i} progress={scrollYProgress} />
+                            <Line key={line.text} line={line} index={i} progress={linesProgress} />
                         ))}
 
                         <motion.span
@@ -116,14 +144,13 @@ export const Scene3Words = () => {
                         >
                             <span className="block w-8 sm:w-10 h-px bg-gold/60" />
                             <span className="text-[0.58rem] sm:text-sm tracking-[0.16em] sm:tracking-[0.18em] uppercase">
-                                Faris Hammadi
+                                Faris Al Hammadi
                             </span>
                             <span className="font-arabic text-gold text-xs sm:text-base">فارس حمادي</span>
                         </motion.div>
                     </div>
                 </div>
 
-                {/* Footer Area with Progress Bar */}
                 <div className="relative h-24 sm:h-32 w-full flex flex-col items-center justify-end pb-8 sm:pb-12 pointer-events-none shrink-0">
                     <motion.div
                         style={{ opacity: hintOpacity }}
@@ -133,12 +160,8 @@ export const Scene3Words = () => {
                         Keep scrolling
                     </motion.div>
 
-                    {/* Progress Bar Container - highly visible and properly placed */}
                     <div className="w-48 sm:w-64 h-[3px] bg-foreground/10 z-10 rounded-full overflow-hidden">
-                        <motion.div
-                            className="h-full bg-primary"
-                            style={{ width: fillWidth }}
-                        />
+                        <motion.div className="h-full bg-primary" style={{ width: fillWidth }} />
                     </div>
                 </div>
             </div>

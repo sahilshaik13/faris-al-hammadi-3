@@ -48,8 +48,7 @@ export const useStartupPreload = () => {
         return () => {
             cancelled = true;
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [criticalImageAssets]);
+    }, []);
 
     return ready;
 };

@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Instagram, Youtube, Mail, ArrowUpRight } from 'lucide-react';
 
 /**
@@ -9,38 +8,15 @@ import { Instagram, Youtube, Mail, ArrowUpRight } from 'lucide-react';
 export const Scene10Footer = ({ onNavigate }) => {
     return (
         <section
-            className="scene relative bg-[#070707] flex flex-col"
+            className="scene scene-fit scene-fit-all relative bg-[#070707] flex flex-col"
             aria-label="Footer"
             data-testid="scene-footer"
-            style={{ height: '100vh' }}
         >
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
-            <div className="absolute -top-1/3 left-1/2 -translate-x-1/2 w-[60vmin] h-[60vmin] rounded-full bg-primary/8 blur-[140px] pointer-events-none" />
+            <div className="absolute -top-1/3 left-1/2 -translate-x-1/2 w-[60vmin] h-[60vmin] rounded-full bg-primary/8 blur-[140px] max-lg:perf-soft-blur pointer-events-none" aria-hidden />
 
-            {/* Top — Manifesto strip */}
-            <div className="flex-1 grid place-items-center px-5 md:px-12 pt-24 sm:pt-28 pb-4 sm:pb-6">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: false, amount: 0.3 }}
-                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-center max-w-3xl"
-                >
-                    <div className="font-arabic text-gold text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3">
-                        القدوة
-                    </div>
-                    <p className="font-display text-foreground/85 text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-snug font-light tracking-tight text-balance">
-                        Build the man{' '}
-                        <span className="text-foreground/55">the world needs.</span>
-                    </p>
-                    <p className="font-arabic text-gold/85 text-sm sm:text-base md:text-lg mt-3 sm:mt-4">
-                        القدوة في العمل لا في الكلام
-                    </p>
-                </motion.div>
-            </div>
-
-            {/* Middle — Links grid */}
-            <div className="border-t border-[hsl(0_0%_100%/0.06)] px-5 md:px-12 py-6 sm:py-8 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 max-w-7xl mx-auto w-full">
+            <div className="flex flex-col justify-start px-5 md:px-12 pt-4 sm:pt-4 pb-2 md:pt-5 md:pb-2">
+                <div className="border-t border-[hsl(0_0%_100%/0.06)] pt-3 sm:pt-4 md:pt-4 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 max-w-7xl mx-auto w-full">
                 <FooterCol title="Programs">
                     <FooterLink onClick={() => onNavigate?.(5)}>Character Building</FooterLink>
                     <FooterLink onClick={() => onNavigate?.(5)}>Life Skills</FooterLink>
@@ -50,7 +26,7 @@ export const Scene10Footer = ({ onNavigate }) => {
                 </FooterCol>
 
                 <FooterCol title="Path">
-                    <FooterLink onClick={() => onNavigate?.(2)}>The Man</FooterLink>
+                    <FooterLink onClick={() => onNavigate?.(8)}>The Man</FooterLink>
                     <FooterLink onClick={() => onNavigate?.(6)}>The Method</FooterLink>
                     <FooterLink onClick={() => onNavigate?.(7)}>Voices</FooterLink>
                     <FooterLink onClick={() => onNavigate?.(1)}>Walk the Path</FooterLink>
@@ -71,10 +47,11 @@ export const Scene10Footer = ({ onNavigate }) => {
                         <Youtube size={14} className="mr-2 opacity-80" /> YouTube
                     </FooterLink>
                 </FooterCol>
+                </div>
             </div>
 
             {/* Bottom — Brand mark + copyright */}
-            <div className="border-t border-[hsl(0_0%_100%/0.06)] px-5 md:px-12 py-4 sm:py-5 flex flex-col md:flex-row items-center justify-between gap-3 max-w-7xl mx-auto w-full">
+            <div className="border-t border-[hsl(0_0%_100%/0.06)] px-5 md:px-12 py-2 sm:py-3 flex flex-col md:flex-row items-center justify-between gap-2 max-w-7xl mx-auto w-full">
                 <button
                     onClick={() => onNavigate?.(1)}
                     className="flex items-center gap-3 group"
@@ -90,7 +67,7 @@ export const Scene10Footer = ({ onNavigate }) => {
                 </button>
 
                 <div className="font-display text-[0.65rem] tracking-[0.3em] uppercase text-foreground/45">
-                    © {new Date().getFullYear()} · Faris Hammadi · Built with intention
+                    © {new Date().getFullYear()} · Faris Al Hammadi · Built with intention
                 </div>
             </div>
         </section>

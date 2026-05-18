@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from '@studio-freight/lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { configureScrollTriggers, getLenisOptions, prefersReducedMotion } from '@/lib/scrollConfig';
 
 import Navigation from '@/components/Navigation';
 import SceneIndicator from '@/components/SceneIndicator';
@@ -13,6 +14,7 @@ import Scene4Programs from '@/scenes/Scene4Programs';
 import Scene6Method from '@/scenes/Scene6Method';
 import Scene7Camp from '@/scenes/Scene7Camp';
 import Scene8Voices from '@/scenes/Scene8Voices';
+import Scene9BuildTheMan from '@/scenes/Scene9BuildTheMan';
 import Scene10Footer from '@/scenes/Scene10Footer';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,26 +25,25 @@ export default function AlQudwahReel() {
     const [activeScene, setActiveScene] = useState(1);
 
     useEffect(() => {
-        const lenis = new Lenis({
-            duration: 1.15,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true,
-            smoothTouch: false,
-            wheelMultiplier: 1,
-            touchMultiplier: 1.4,
-        });
+        configureScrollTriggers(ScrollTrigger);
+
+        const lenis = new Lenis(getLenisOptions());
 
         lenis.on('scroll', ScrollTrigger.update);
+
         const raf = (time) => lenis.raf(time * 1000);
         gsap.ticker.add(raf);
         gsap.ticker.lagSmoothing(0);
+        gsap.ticker.fps(60);
 
         window.__lenis = lenis;
 
-        const refreshId = setTimeout(() => ScrollTrigger.refresh(), 400);
+        const refreshSoon = setTimeout(() => ScrollTrigger.refresh(), 100);
+        const refreshLater = setTimeout(() => ScrollTrigger.refresh(), 800);
 
         return () => {
-            clearTimeout(refreshId);
+            clearTimeout(refreshSoon);
+            clearTimeout(refreshLater);
             gsap.ticker.remove(raf);
             lenis.destroy();
             delete window.__lenis;
@@ -75,7 +76,10 @@ export default function AlQudwahReel() {
         if (!target) return;
         const lenis = window.__lenis;
         if (lenis) {
-            lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+            lenis.scrollTo(target, {
+                offset: 0,
+                duration: prefersReducedMotion() ? 0 : 0.95,
+            });
         } else {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -113,6 +117,9 @@ export default function AlQudwahReel() {
                     <Scene8Voices />
                 </div>
                 <div ref={setRef(7)} data-scene="8">
+                    <Scene9BuildTheMan />
+                </div>
+                <div ref={setRef(8)} data-scene="9">
                     <Scene10Footer onNavigate={scrollToScene} />
                 </div>
             </main>

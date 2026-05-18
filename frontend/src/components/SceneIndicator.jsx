@@ -4,7 +4,7 @@ import { sceneList } from '@/lib/data';
 export const SceneIndicator = ({ activeScene = 1, onNavigate }) => {
     return (
         <div className="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-[999] flex-col gap-2">
-            {sceneList.slice(0, 7).map((s) => {
+            {sceneList.slice(0, 8).map((s) => {
                 const active = activeScene === s.id;
                 return (
                     <button

@@ -72,7 +72,7 @@
             hsl(146 50% 36% / 0.18),
             transparent 60%
         );
-        --gradient-camp-sky: linear-gradient(
+        --gradient-retreat-sky: linear-gradient(
             to bottom,
             hsl(150 40% 8%),
             hsl(0 0% 4%)
@@ -191,6 +191,21 @@
     }
 }
 
+/* Content-sized scenes — no dead 100vh gap below short blocks (mobile + laptop) */
+@media (max-width: 1279px) {
+    .scene.scene-fit {
+        height: auto;
+        min-height: 0;
+    }
+}
+
+/* Content-sized scenes — collapses height on ALL breakpoints including desktop */
+.scene.scene-fit-all {
+    height: auto;
+    min-height: 0;
+}
+
+
 .scene-tall {
     /* Used for pinned scenes — Words, Programs, etc. Height set per-scene.
        NOTE: do NOT set overflow:hidden here — that creates a scroll container
@@ -214,9 +229,48 @@ html.lenis body {
     overflow: hidden;
 }
 
+/* Hero background vignette — gradient only (no live backdrop-filter) */
+.hero-bg-vignette {
+    background: linear-gradient(
+        180deg,
+        hsl(0 0% 0% / 0.35),
+        hsl(0 0% 0% / 0.78)
+    );
+    mask-image: radial-gradient(ellipse at bottom, transparent 0%, black 100%);
+    -webkit-mask-image: radial-gradient(ellipse at bottom, transparent 0%, black 100%);
+}
+
+/* Lighter glass on mobile — backdrop-filter is costly while scrolling */
+@media (max-width: 1023px) {
+    .glass-card,
+    .glass-strong,
+    .retreat-glass-card {
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    .perf-soft-blur {
+        filter: blur(48px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+    }
+
+    .animate-drift,
+    .animate-pulse-glow {
+        animation: none !important;
+    }
+}
+
 @layer utilities {
     .font-display {
         font-family: 'Space Grotesk', sans-serif;
+    }
+    .font-bebas {
+        font-family: 'Bebas Neue', sans-serif;
     }
     .font-arabic {
         font-family: 'Noto Kufi Arabic', 'Space Grotesk', sans-serif;
@@ -254,14 +308,35 @@ html.lenis body {
     .bg-gradient-green-dark {
         background-image: var(--gradient-green-dark);
     }
-    .bg-gradient-camp-sky {
-        background-image: var(--gradient-camp-sky);
+    .bg-gradient-retreat-sky {
+        background-image: var(--gradient-retreat-sky);
     }
     .glass-card {
         background: hsl(var(--glass));
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         border: 1px solid hsl(var(--glass-border));
+    }
+    .retreat-glass-card {
+        background: rgba(10, 10, 10, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+    }
+    .retreat-gallery-card {
+        isolation: isolate;
+        transition: border-color 0.35s var(--ease-cinematic),
+            transform 0.35s var(--ease-cinematic);
+    }
+    .retreat-gallery-card:focus-within,
+    .retreat-gallery-card:hover {
+        border-color: hsl(var(--primary) / 0.45);
+        transform: translateY(-2px);
+    }
+    .retreat-gallery-card .placeholder-image .ph-label {
+        font-size: 0.55rem;
+        opacity: 0.85;
     }
     .glass-strong {
         background: hsl(var(--glass-strong));
@@ -367,6 +442,54 @@ html.lenis body {
 }
 
 /* ------------------------------------------------------------------
+   Scene 1 hero — mobile threshold & CTA shelf
+------------------------------------------------------------------ */
+.hero-threshold-sill {
+    width: min(72%, 11rem);
+    height: 1px;
+    margin-inline: auto;
+    background: var(--gradient-seam);
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+.hero-mobile-cta-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: min(100%, 20rem);
+}
+
+.hero-mobile-cta-row > a,
+.hero-mobile-cta-row > button {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 2.5rem;
+    padding: 0 0.65rem;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    justify-content: center;
+}
+
+.hero-door-frame {
+    mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+}
+
+@media (min-width: 1024px) {
+    .hero-door-frame {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+}
+
+/* ------------------------------------------------------------------
    Image placeholder system — elegant gradients with scene labels
 ------------------------------------------------------------------ */
 .placeholder-image {
@@ -444,7 +567,7 @@ html.lenis body {
         radial-gradient(circle at 20% 80%, hsl(0 0% 100% / 0.04), transparent 40%);
 }
 
-/* Outdoor-toned variant (camping) */
+/* Outdoor-toned variant (retreat) */
 .placeholder-image.tone-outdoor::before {
     background: linear-gradient(
         180deg,

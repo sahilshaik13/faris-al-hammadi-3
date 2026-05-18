@@ -6,7 +6,7 @@
 export const programs = [
     {
         id: 1,
-        number: '01 / 03',
+        number: '01 / 05',
         arabic: 'بناء الشخصية',
         title: 'CHARACTER',
         subtitle: 'BUILDING',
@@ -19,7 +19,7 @@ export const programs = [
     },
     {
         id: 2,
-        number: '02 / 03',
+        number: '02 / 05',
         arabic: 'مهارات الحياة',
         title: 'LIFE',
         subtitle: 'SKILLS',
@@ -32,7 +32,7 @@ export const programs = [
     },
     {
         id: 3,
-        number: '03 / 03',
+        number: '03 / 05',
         arabic: 'استشارة شخصية',
         title: 'PRIVATE',
         subtitle: 'CONSULT',
@@ -67,7 +67,7 @@ export const programs = [
             'Advanced tactical and spiritual leadership class coming next quarter.',
         tags: ['Coming Soon'],
         tone: 'tone-outdoor',
-        imageLabel: 'Image 13 — Camp at dusk',
+        imageLabel: 'Image 13 — Retreat at dusk',
         accent: 'sage',
         comingSoon: true,
     },
@@ -100,12 +100,39 @@ export const methodSteps = [
     },
 ];
 
-export const campCards = [
-    { icon: 'mountain', title: 'Leadership', subtitle: 'Navigate challenges with clarity and conviction' },
-    { icon: 'compass', title: 'Self-Reliance', subtitle: 'Build unshakeable confidence from within' },
-    { icon: 'flame', title: 'Brotherhood', subtitle: 'Form bonds that last a lifetime' },
-    { icon: 'star', title: 'Values in Action', subtitle: 'Live your beliefs, not just preach them' },
+export const retreatGallery = [
+    {
+        title: 'Leadership',
+        subtitle: 'Navigate challenges with clarity and conviction',
+        imageLabel: 'Image 15 — Quran reading',
+        tone: 'tone-scholar',
+        objectPosition: 'center',
+    },
+    {
+        title: 'Self-Reliance',
+        subtitle: 'Build unshakeable confidence from within',
+        imageLabel: 'Image 14 — Thobe portrait',
+        tone: 'tone-scholar',
+        objectPosition: 'center 20%',
+    },
+    {
+        title: 'Brotherhood',
+        subtitle: 'Form bonds that last a lifetime',
+        imageLabel: 'Image 13 — Retreat at dusk (sky)',
+        tone: 'tone-outdoor',
+        objectPosition: 'center 65%',
+    },
+    {
+        title: 'Values in Action',
+        subtitle: 'Live your beliefs, not just preach them',
+        imageLabel: 'Image 13 — Rowing → outdoor',
+        tone: 'tone-outdoor',
+        objectPosition: 'center',
+    },
 ];
+
+/** @deprecated Use retreatGallery */
+export const retreatCards = retreatGallery;
 
 export const testimonials = [
     {
@@ -158,5 +185,6 @@ export const sceneList = [
     { id: 5, name: 'The Programs' },
     { id: 6, name: 'The Method' },
     { id: 7, name: 'The Voices' },
-    { id: 8, name: 'Footer' },
+    { id: 8, name: 'Build the Man' },
+    { id: 9, name: 'Connect' },
 ];

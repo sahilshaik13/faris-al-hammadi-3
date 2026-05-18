@@ -8,6 +8,8 @@ const FARIS_THOBE = '/images/faris-thobe-portrait.png';
 const QURAN_READING = '/images/quran-reading.png';
 const DEADLIFT = '/images/deadlift.png';
 const KETTLEBELL = '/images/kettlebell.png';
+const RETREAT_NIGHT =
+    'https://images.unsplash.com/photo-1772289838390-0512d71300c3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600';
 
 // Stable preload list for startup warm-cache.
 export const criticalImageAssets = [
@@ -15,6 +17,7 @@ export const criticalImageAssets = [
     QURAN_READING,
     DEADLIFT,
     KETTLEBELL,
+    RETREAT_NIGHT,
 ];
 
 /**
@@ -26,7 +29,7 @@ export const imageMap = {
     'Image 7 — Barbell overhead': KETTLEBELL,
     'Image 9 — Deadlift starting position': DEADLIFT,
     'Image 13 — Rowing → outdoor': null, // outdoor — gradient placeholder works better
-    'Image 13 — Camp at dusk (sky)': null, // keep cinematic gradient for camp sky
+    'Image 13 — Retreat at dusk (sky)': RETREAT_NIGHT,
     'Image 14 — Thobe portrait': FARIS_THOBE,
     'Image 14 — Faris Hammadi (thobe portrait)': FARIS_THOBE,
     'Image 15 — Quran reading': QURAN_READING,
