@@ -83,12 +83,8 @@ export const Scene1Hero = ({ onCTA }) => {
         'w-9 h-9 md:w-10 md:h-10 shrink-0 grid place-items-center rounded-full glass-card hover:border-primary/50 transition-colors';
 
     const heroCarouselNav = (
-        <motion.div
-            className="pointer-events-auto z-20 flex flex-col items-center gap-2 pt-1"
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: heroPassageEase, delay: 0.35 }}
+        <div
+            className="pointer-events-auto z-30 flex flex-col items-center gap-2 pt-1"
         >
             <div className="text-center">
                 <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] text-foreground/40 uppercase mb-1">
@@ -119,7 +115,7 @@ export const Scene1Hero = ({ onCTA }) => {
                     <ChevronRight size={16} />
                 </button>
             </div>
-        </motion.div>
+        </div>
     );
 
     const heroCtaButtons = (
@@ -290,7 +286,7 @@ export const Scene1Hero = ({ onCTA }) => {
                 </motion.div>
             </motion.div>
 
-            <div className="order-2 flex flex-1 min-h-[240px] w-full flex-col items-center justify-center gap-1 pointer-events-none lg:order-none lg:absolute lg:left-[54%] lg:right-6 xl:right-10 lg:top-[65%] lg:-translate-y-1/2 lg:h-auto lg:min-h-0 lg:w-[42%] lg:max-w-[640px]">
+            <div className="order-2 flex flex-1 min-h-[240px] w-full flex-col items-center justify-center gap-1 pointer-events-none z-30 lg:order-none lg:absolute lg:left-[54%] lg:right-6 xl:right-10 lg:top-[65%] lg:-translate-y-1/2 lg:h-auto lg:min-h-0 lg:w-[42%] lg:max-w-[640px]">
                 <div className="pointer-events-auto z-20 flex w-full flex-col items-center gap-2 lg:gap-3">
                     <div className="flex w-full items-center justify-center gap-2 lg:gap-4">
                         <button
