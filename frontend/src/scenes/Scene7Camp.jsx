@@ -34,35 +34,38 @@ export const Scene7Camp = () => {
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: sectionRef.current,
-                    start: 'top 70%',
-                    toggleActions: 'play none none reverse',
+                    start: 'top 85%',
+                    end: 'top 20%',
+                    scrub: 0.6,
                 },
             });
 
             if (headlineRef.current) {
                 tl.from(headlineRef.current.children, {
-                    y: 40,
+                    y: 50,
                     opacity: 0,
-                    duration: 0.9,
-                    stagger: 0.12,
-                    ease: 'power3.out',
-                    immediateRender: false,
+                    duration: 1,
+                    stagger: 0.15,
+                    ease: 'power2.out',
+                    immediateRender: true,
                 });
             }
 
             if (cardsRef.current) {
-                tl.from(
-                    cardsRef.current.children,
-                    {
-                        y: 28,
-                        opacity: 0,
-                        duration: 0.7,
-                        stagger: 0.08,
-                        ease: 'power3.out',
-                        immediateRender: false,
+                gsap.from(cardsRef.current.children, {
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    stagger: 0.12,
+                    ease: 'power2.out',
+                    immediateRender: true,
+                    scrollTrigger: {
+                        trigger: cardsRef.current,
+                        start: 'top 90%',
+                        end: 'top 30%',
+                        scrub: 0.6,
                     },
-                    '-=0.35',
-                );
+                });
             }
         }, sectionRef);
 
@@ -72,7 +75,7 @@ export const Scene7Camp = () => {
     return (
         <section
             ref={sectionRef}
-            className="scene bg-gradient-retreat-sky relative overflow-hidden"
+            className="scene scene-fit bg-gradient-retreat-sky relative overflow-hidden"
             aria-label="The Retreat"
             data-testid="scene-retreat"
         >
@@ -91,7 +94,7 @@ export const Scene7Camp = () => {
                 />
             </div>
 
-            <div className="relative z-20 flex h-full flex-col px-4 pt-14 pb-3 sm:px-6 sm:pt-16 sm:pb-5 md:px-10 md:pt-20 md:pb-6 lg:px-16 lg:pb-8">
+            <div className="relative z-20 flex h-full flex-col px-4 pt-4 pb-16 sm:px-6 sm:pt-8 sm:pb-16 md:px-10 md:pt-12 md:pb-6 lg:px-16 lg:pb-8">
                 <div
                     ref={headlineRef}
                     className="grid grid-cols-1 items-start gap-3 lg:grid-cols-[1fr_auto] lg:gap-8"

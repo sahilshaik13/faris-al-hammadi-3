@@ -25,7 +25,7 @@ export default function HeroQueueCarousel({ currentIndex, onSelect }) {
                 setCenterOffset(0);
                 return;
             }
-            const cardW = 210;
+            const cardW = Math.min(trackRef.current.offsetWidth * 0.52, 242);
             setCenterOffset(Math.max(0, (trackRef.current.offsetWidth - cardW) / 2));
         };
         updateCenter();
@@ -37,10 +37,11 @@ export default function HeroQueueCarousel({ currentIndex, onSelect }) {
         <div className="relative w-full max-w-[100vw] px-4 sm:px-6 lg:px-8 pointer-events-auto">
             <div
                 ref={trackRef}
-                className="relative h-[260px] sm:h-[320px] md:h-[360px] w-full overflow-visible"
+                className="relative h-[200px] sm:h-[280px] md:h-[360px] w-full overflow-visible"
             >
                 {programs.map((program, i) => {
-                    const CARD_W = isMobile ? 210 : 242;
+                    const containerW = trackRef.current?.offsetWidth || 375;
+                    const CARD_W = isMobile ? Math.min(containerW * 0.52, 210) : 242;
                     const GAP = 20;
                     const STRIDE = CARD_W + GAP;
                     const queuePos =

@@ -175,9 +175,10 @@
      3. GSAP ScrollTrigger pinning for tall scenes
 ------------------------------------------------------------------ */
 .scene {
-    height: 100vh;
+    min-height: 100vh;
+    height: auto;
     width: 100%;
-    overflow: hidden;
+    overflow: visible;
     position: relative;
 }
 
@@ -187,6 +188,18 @@
    centre and prevents the hero carousel from drifting on first paint. */
 @supports (height: 100dvh) {
     .scene {
+        min-height: 100dvh;
+    }
+}
+
+/* Hero and scenes that need exact viewport pinning */
+.scene.scene-fixed {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+@supports (height: 100dvh) {
+    .scene.scene-fixed {
         height: 100dvh;
     }
 }

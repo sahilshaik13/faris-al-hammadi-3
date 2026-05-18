@@ -7,9 +7,11 @@ import AlQudwahReel from "@/pages/AlQudwahReel";
 import { Toaster } from "@/components/ui/sonner";
 import LoadingScreen from "@/components/LoadingScreen";
 import useStartupPreload from "@/hooks/useStartupPreload";
+import useZoomLock from "@/hooks/useZoomLock";
 
 function App() {
     const ready = useStartupPreload();
+    useZoomLock();
 
     useEffect(() => {
         if (!ready) return;

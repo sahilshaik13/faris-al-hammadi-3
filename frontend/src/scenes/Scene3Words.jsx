@@ -101,7 +101,7 @@ export const Scene3Words = () => {
     return (
         <section
             ref={ref}
-            className="scene bg-background relative z-[1]"
+            className="scene scene-fit bg-background relative z-[1]"
             aria-label="The Words"
             data-testid="scene-words"
         >

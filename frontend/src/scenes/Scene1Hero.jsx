@@ -84,7 +84,7 @@ export const Scene1Hero = ({ onCTA }) => {
 
     const heroCarouselNav = (
         <div
-            className="pointer-events-auto z-30 flex flex-col items-center gap-2 pt-1"
+            className="pointer-events-auto z-30 hidden lg:flex flex-col items-center gap-2 pt-1"
         >
             <div className="text-center">
                 <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] text-foreground/40 uppercase mb-1">
@@ -124,7 +124,7 @@ export const Scene1Hero = ({ onCTA }) => {
                 href="#calendly-placeholder"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 px-6 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm sm:text-base"
+                className="inline-flex h-9 px-4 py-1.5 sm:h-11 sm:px-6 sm:py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-xs sm:text-sm"
                 data-testid="hero-cta-book-now"
             >
                 Book Now
@@ -133,7 +133,7 @@ export const Scene1Hero = ({ onCTA }) => {
                 variant="ghost"
                 onClick={onCTA}
                 data-testid="hero-cta-walk"
-                className="btn-glass text-sm sm:text-base h-11 px-6"
+                className="btn-glass text-xs sm:text-sm h-9 px-4 sm:h-11 sm:px-6"
             >
                 Browse Programs
             </Button>
@@ -141,7 +141,7 @@ export const Scene1Hero = ({ onCTA }) => {
     );
 
     return (
-        <section className="scene bg-background" aria-label="Hero" data-testid="scene-hero">
+        <section className="scene scene-fixed bg-background" aria-label="Hero" data-testid="scene-hero">
             <AnimatePresence mode="sync">
                 <motion.div
                     key={current.id}
@@ -164,7 +164,7 @@ export const Scene1Hero = ({ onCTA }) => {
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
 
 
-            <div className="absolute inset-x-0 top-[6.75rem] bottom-12 z-[11] flex flex-col pointer-events-none lg:contents">
+            <div className="absolute inset-x-0 top-[5rem] sm:top-[6.75rem] bottom-6 sm:bottom-12 z-[11] flex flex-col pointer-events-none lg:contents">
             <motion.div className="order-1 z-[12] w-full flex-shrink-0 px-4 sm:px-8 pointer-events-auto lg:order-none lg:absolute lg:z-[12] lg:left-16 lg:right-auto lg:inset-x-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:px-0 lg:pb-0 lg:w-[480px] xl:w-[540px] lg:overflow-visible">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.98 }}
@@ -175,7 +175,7 @@ export const Scene1Hero = ({ onCTA }) => {
                 >
                 <div className="relative flex w-full max-w-[min(92vw,300px)] flex-col items-center max-lg:gap-0 lg:grid lg:w-full lg:max-w-none lg:min-h-[280px] [grid-template-areas:'stack']">
                 <motion.div
-                    className="hero-door-frame pointer-events-none w-full shrink-0 opacity-50 max-lg:relative max-lg:h-[min(42vh,320px)] max-lg:max-w-[280px] [grid-area:stack] lg:absolute lg:z-0 lg:left-[-25%] lg:bottom-[3.91rem] lg:top-auto lg:h-[clamp(290px,44vh,440px)] lg:w-[140%] lg:min-w-[360px] lg:max-w-[560px]"
+                    className="hero-door-frame pointer-events-none w-full shrink-0 opacity-50 max-lg:relative max-lg:h-[min(38vh,300px)] max-lg:max-w-[270px] [grid-area:stack] lg:absolute lg:z-0 lg:left-[-25%] lg:bottom-[3.91rem] lg:top-auto lg:h-[clamp(290px,44vh,440px)] lg:w-[140%] lg:min-w-[360px] lg:max-w-[560px]"
                     aria-hidden
                 >
                     <svg
@@ -226,7 +226,7 @@ export const Scene1Hero = ({ onCTA }) => {
                     </svg>
                 </motion.div>
                 <motion.div
-                    className="relative z-10 flex w-full flex-col justify-end pointer-events-none max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:mx-auto max-lg:h-[min(42vh,320px)] max-lg:max-w-[280px] [grid-area:stack] lg:relative lg:h-full"
+                    className="relative z-10 flex w-full flex-col justify-end pointer-events-none max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:mx-auto max-lg:h-[min(38vh,300px)] max-lg:max-w-[270px] [grid-area:stack] lg:relative lg:h-full"
                     variants={heroPassageStagger}
                     initial="hidden"
                     whileInView="show"
@@ -241,7 +241,7 @@ export const Scene1Hero = ({ onCTA }) => {
                         </motion.p>
                         <motion.h1
                             variants={heroPassageItem}
-                            className="font-display font-bold text-foreground text-balance text-[clamp(3rem,12vw,4.5rem)] sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[5rem] leading-[0.9] tracking-tight drop-shadow-[0_4px_24px_hsl(0_0%_0%_/_0.65)]"
+                            className="font-display font-bold text-foreground text-balance text-[clamp(2.2rem,10vw,4.5rem)] sm:text-6xl md:text-7xl lg:text-[4.5rem] xl:text-[5rem] leading-[0.9] tracking-tight drop-shadow-[0_4px_24px_hsl(0_0%_0%_/_0.65)]"
                         >
                             Walk
                             <span className="block text-foreground/80 font-light italic">
@@ -286,7 +286,7 @@ export const Scene1Hero = ({ onCTA }) => {
                 </motion.div>
             </motion.div>
 
-            <div className="order-2 flex flex-1 min-h-[240px] w-full flex-col items-center justify-center gap-1 pointer-events-none z-30 lg:order-none lg:absolute lg:left-[54%] lg:right-6 xl:right-10 lg:top-[65%] lg:-translate-y-1/2 lg:h-auto lg:min-h-0 lg:w-[42%] lg:max-w-[640px]">
+            <div className="order-2 flex flex-1 min-h-[180px] sm:min-h-[240px] w-full flex-col items-center justify-center gap-1 pointer-events-none z-30 lg:order-none lg:absolute lg:left-[54%] lg:right-6 xl:right-10 lg:top-[65%] lg:-translate-y-1/2 lg:h-auto lg:min-h-0 lg:w-[42%] lg:max-w-[640px]">
                 <div className="pointer-events-auto z-20 flex w-full flex-col items-center gap-2 lg:gap-3">
                     <div className="flex w-full items-center justify-center gap-2 lg:gap-4">
                         <button

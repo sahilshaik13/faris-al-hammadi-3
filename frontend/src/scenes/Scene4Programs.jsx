@@ -111,7 +111,7 @@ export const Scene4Programs = () => {
     return (
         <section
             ref={sectionRef}
-            className="scene relative z-[1] bg-background flex flex-col overflow-hidden"
+            className="scene scene-fit relative z-[1] bg-background flex flex-col overflow-hidden"
             aria-label="The Programs"
             data-testid="scene-programs"
         >
