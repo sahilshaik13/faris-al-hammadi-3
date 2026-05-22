@@ -47,7 +47,7 @@ export const Scene7Camp = () => {
                     duration: 1,
                     stagger: 0.15,
                     ease: 'power2.out',
-                    immediateRender: true,
+                    immediateRender: false,
                 });
             }
 
@@ -58,7 +58,7 @@ export const Scene7Camp = () => {
                     duration: 1,
                     stagger: 0.12,
                     ease: 'power2.out',
-                    immediateRender: true,
+                    immediateRender: false,
                     scrollTrigger: {
                         trigger: cardsRef.current,
                         start: 'top 90%',
@@ -69,13 +69,20 @@ export const Scene7Camp = () => {
             }
         }, sectionRef);
 
-        return () => ctx.revert();
+        const refreshId = setTimeout(() => ScrollTrigger.refresh(), 400);
+        const refreshLate = setTimeout(() => ScrollTrigger.refresh(), 1200);
+
+        return () => {
+            clearTimeout(refreshId);
+            clearTimeout(refreshLate);
+            ctx.revert();
+        };
     }, []);
 
     return (
         <section
             ref={sectionRef}
-            className="scene scene-fit bg-gradient-retreat-sky relative overflow-hidden"
+            className="scene scene-retreat bg-gradient-retreat-sky relative overflow-hidden desktop:overflow-visible"
             aria-label="The Retreat"
             data-testid="scene-retreat"
         >
@@ -94,7 +101,7 @@ export const Scene7Camp = () => {
                 />
             </div>
 
-            <div className="relative z-20 flex h-full flex-col px-4 pt-4 pb-16 sm:px-6 sm:pt-8 sm:pb-16 md:px-10 md:pt-12 md:pb-6 lg:px-16 lg:pb-8">
+            <div className="relative z-20 flex min-h-full flex-col px-4 pt-4 pb-16 sm:px-6 sm:pt-8 sm:pb-16 md:px-10 md:pt-12 md:pb-6 desktop:min-h-[100vh] desktop:px-16 desktop:pb-10 desktop:pt-10">
                 <div
                     ref={headlineRef}
                     className="grid grid-cols-1 items-start gap-3 lg:grid-cols-[1fr_auto] lg:gap-8"
@@ -126,7 +133,7 @@ export const Scene7Camp = () => {
                     {retreatGallery.map((item) => (
                         <article
                             key={item.title}
-                            className="retreat-gallery-card group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 sm:aspect-[4/5]"
+                            className="retreat-gallery-card group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 sm:aspect-[4/5] desktop:aspect-[4/5] desktop:max-h-[42vh]"
                             role="listitem"
                             data-testid={`retreat-gallery-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
                         >

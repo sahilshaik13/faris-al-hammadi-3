@@ -76,7 +76,7 @@ export const Scene2Duality = () => {
     return (
         <section
             ref={sectionRef}
-            className="scene scene-fit bg-background"
+            className="scene scene-pinned bg-background"
             aria-label="The Duality"
             data-testid="scene-duality"
         >

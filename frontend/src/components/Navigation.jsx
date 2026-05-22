@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
+import useNavAutoHide from '@/hooks/useNavAutoHide';
 
 export const Navigation = ({ activeScene = 1, onNavigate }) => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const navVisible = useNavAutoHide();
 
     useEffect(() => {
         setScrolled(activeScene !== 1);
     }, [activeScene]);
+
+    useEffect(() => {
+        if (!navVisible) setMobileOpen(false);
+    }, [navVisible]);
 
     const links = [
         { label: 'About', target: 2 },
@@ -19,12 +24,14 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
 
     return (
         <header
-            className={`fixed top-0 left-0 right-0 z-[1000] pt-[env(safe-area-inset-top)] transition-[background-color,backdrop-filter] duration-500 ease-cinematic
+            className={`fixed top-0 left-0 right-0 z-[1000] pt-[env(safe-area-inset-top)] will-change-transform transition-[transform,background-color,backdrop-filter] duration-300 ease-cinematic
+                ${navVisible ? 'translate-y-0' : '-translate-y-full pointer-events-none'}
                 ${
                     scrolled
                         ? 'bg-[hsl(0_0%_3%/0.88)] backdrop-blur-sm'
                         : 'bg-[hsl(0_0%_0%/0.35)] backdrop-blur-sm'
                 }`}
+            aria-hidden={!navVisible}
         >
             <div className="flex items-center justify-between px-4 sm:px-6 md:px-10 lg:px-14 py-3 sm:py-4 md:py-5">
                 <button

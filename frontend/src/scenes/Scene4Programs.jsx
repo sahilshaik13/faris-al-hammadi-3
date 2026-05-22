@@ -3,13 +3,21 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Placeholder from '@/components/Placeholder';
 import { programs } from '@/lib/data';
+import { getViewportHeight } from '@/lib/stableViewport';
+import useBreakpoint from '@/hooks/useBreakpoint';
+import { isMobile } from '@/lib/breakpoints';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const HOLD_VH = { mobile: 0.06, tablet: 0.08, desktop: 0.08 };
+const BUFFER_VH = { mobile: 0.14, tablet: 0.1, desktop: 0.1 };
 
 export const Scene4Programs = () => {
     const sectionRef = useRef(null);
     const trackRef = useRef(null);
     const progressFillRef = useRef(null);
+    const timelineRef = useRef(null);
+    const bp = useBreakpoint();
 
     const activePrograms = programs.filter((p) => !p.comingSoon);
     const activeCount = activePrograms.length;
@@ -17,107 +25,166 @@ export const Scene4Programs = () => {
     const countWord = wordMap[activeCount] || activeCount;
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
-            const track = trackRef.current;
-            const section = sectionRef.current;
-            const fill = progressFillRef.current;
-            if (!track || !section) return;
+        const section = sectionRef.current;
+        const track = trackRef.current;
+        const fill = progressFillRef.current;
+        if (!section || !track) return;
 
-            const getDistance = () => {
-                const cards = track.querySelectorAll('[data-program-card]');
-                const lastCard = cards[cards.length - 1];
-                if (!lastCard) return 0;
+        const getRightPadding = () => {
+            const vw = window.innerWidth;
+            if (vw <= 767) return 16;
+            if (vw >= 1024) return 56;
+            if (vw >= 768) return 40;
+            return 20;
+        };
 
-                const vw = window.innerWidth;
-                const rightPadding = vw >= 1024 ? 56 : vw >= 768 ? 40 : 20;
-                const lastRightWithinTrack = lastCard.offsetLeft + lastCard.offsetWidth;
-                const visibleRightTarget = vw - rightPadding;
-                return Math.max(0, lastRightWithinTrack - visibleRightTarget);
-            };
+        const getDistance = () => {
+            void track.offsetWidth;
 
-            const getHold = () => Math.round(window.innerHeight * 0.08);
-            const getEndBuffer = () => Math.round(window.innerHeight * 0.1);
+            const cards = track.querySelectorAll('[data-program-card]');
+            const lastCard = cards[cards.length - 1];
+            const vw = window.innerWidth;
+            const rightPadding = getRightPadding();
+            const visibleRight = vw - rightPadding;
 
-            const updateFill = (horizontal) => {
-                if (fill) fill.style.width = `${(horizontal * 100).toFixed(2)}%`;
-            };
+            if (lastCard) {
+                const fromOffsets = lastCard.offsetLeft + lastCard.offsetWidth - visibleRight;
+                if (fromOffsets > 8) return Math.round(fromOffsets);
+            }
 
-            const snapTrackEnd = () => {
-                const dist = getDistance();
-                gsap.set(track, { x: -dist, force3D: true });
-                updateFill(1);
-            };
+            const trackWidth = track.scrollWidth;
+            if (trackWidth > vw) {
+                return Math.round(trackWidth - visibleRight);
+            }
 
-            const resetTrack = () => {
-                gsap.set(track, { x: 0, force3D: true });
-                updateFill(0);
-            };
+            return 0;
+        };
 
+        const getHold = () => Math.round(getViewportHeight() * HOLD_VH[bp]);
+        const getEndBuffer = () => Math.round(getViewportHeight() * BUFFER_VH[bp]);
+
+        const updateFill = (horizontal) => {
+            if (fill) fill.style.width = `${(horizontal * 100).toFixed(2)}%`;
+        };
+
+        const snapTrackEnd = () => {
+            const dist = getDistance();
+            gsap.set(track, { x: -dist, force3D: true });
+            updateFill(1);
+        };
+
+        const resetTrack = () => {
             gsap.set(track, { x: 0, force3D: true });
+            updateFill(0);
+        };
 
-            const buildTimeline = () => {
-                const dist = getDistance();
-                const hold = getHold();
-                const endBuffer = getEndBuffer();
-                const scrollDistance = hold + dist + endBuffer;
-                const total = scrollDistance || 1;
+        const killTimeline = () => {
+            if (timelineRef.current) {
+                timelineRef.current.scrollTrigger?.kill();
+                timelineRef.current.kill();
+                timelineRef.current = null;
+            }
+        };
 
-                const holdWeight = hold / total;
-                const scrollWeight = dist / total;
-                const bufferWeight = endBuffer / total;
+        let attempts = 0;
 
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: section,
-                        start: 'top top',
-                        end: () => `+=${Math.ceil(scrollDistance)}`,
-                        pin: true,
-                        pinSpacing: true,
-                        scrub: true,
-                        anticipatePin: 0,
-                        fastScrollEnd: true,
-                        invalidateOnRefresh: true,
-                        onRefresh: (self) => {
-                            if (self.progress >= 0.999) snapTrackEnd();
-                        },
-                        onUpdate: (self) => {
-                            const d = getDistance();
-                            const x = Math.abs(Number(gsap.getProperty(track, 'x')) || 0);
-                            updateFill(d > 0 ? Math.min(1, x / d) : 0);
-                        },
-                        onLeave: snapTrackEnd,
-                        onLeaveBack: resetTrack,
+        const buildTimeline = () => {
+            killTimeline();
+
+            const dist = getDistance();
+            const hold = getHold();
+            const endBuffer = getEndBuffer();
+            const scrollDistance = hold + dist + endBuffer;
+
+            if (dist < 1) return false;
+
+            const total = scrollDistance || 1;
+            const holdWeight = hold / total;
+            const scrollWeight = dist / total;
+            const bufferWeight = endBuffer / total;
+
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top top',
+                    end: () => `+=${Math.ceil(scrollDistance)}`,
+                    pin: true,
+                    pinSpacing: true,
+                    scrub: true,
+                    anticipatePin: 0,
+                    fastScrollEnd: true,
+                    invalidateOnRefresh: true,
+                    ...(isMobile() ? { pinType: 'transform' } : {}),
+                    onRefresh: (self) => {
+                        if (self.progress >= 0.999) snapTrackEnd();
                     },
-                });
+                    onUpdate: () => {
+                        const d = getDistance();
+                        const x = Math.abs(Number(gsap.getProperty(track, 'x')) || 0);
+                        updateFill(d > 0 ? Math.min(1, x / d) : 0);
+                    },
+                    onLeave: snapTrackEnd,
+                    onLeaveBack: resetTrack,
+                },
+            });
 
-                tl.to(track, { x: 0, duration: holdWeight, ease: 'none' })
-                    .to(track, { x: -dist, duration: scrollWeight, ease: 'none' })
-                    .to(track, { x: -dist, duration: bufferWeight, ease: 'none' });
+            tl.to(track, { x: 0, duration: holdWeight, ease: 'none' })
+                .to(track, { x: -dist, duration: scrollWeight, ease: 'none' })
+                .to(track, { x: -dist, duration: bufferWeight, ease: 'none' });
 
-                return tl;
-            };
+            timelineRef.current = tl;
+            return true;
+        };
 
-            buildTimeline();
+        const tryBuild = () => {
+            if (buildTimeline() || attempts > 24) {
+                ScrollTrigger.refresh();
+                return;
+            }
+            attempts += 1;
+            requestAnimationFrame(tryBuild);
+        };
+
+        const refresh = () => {
+            attempts = 0;
+            tryBuild();
+        };
+
+        const ctx = gsap.context(() => {
+            gsap.set(track, { x: 0, force3D: true });
+            tryBuild();
         }, sectionRef);
 
+        const resizeObserver = new ResizeObserver(() => refresh());
+        resizeObserver.observe(track);
+
+        window.addEventListener('app-vh-change', refresh);
+        window.addEventListener('resize', refresh);
+
         const refreshId = setTimeout(() => ScrollTrigger.refresh(), 500);
+        const refreshLate = setTimeout(() => ScrollTrigger.refresh(), 1400);
 
         return () => {
             clearTimeout(refreshId);
+            clearTimeout(refreshLate);
+            resizeObserver.disconnect();
+            window.removeEventListener('app-vh-change', refresh);
+            window.removeEventListener('resize', refresh);
+            killTimeline();
             ctx.revert();
         };
-    }, []);
+    }, [bp]);
 
     return (
         <section
             ref={sectionRef}
-            className="scene scene-fit relative z-[1] bg-background flex flex-col overflow-hidden"
+            className="scene scene-pinned relative z-[1] bg-background flex flex-col overflow-hidden"
             aria-label="The Programs"
             data-testid="scene-programs"
         >
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
 
-            <header className="relative z-30 px-4 sm:px-8 md:px-12 pt-20 sm:pt-16 md:pt-20 pb-1 md:pb-2">
+            <header className="relative z-30 shrink-0 px-4 sm:px-8 md:px-12 pt-20 sm:pt-16 md:pt-20 pb-1 md:pb-2">
                 <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
                     05 · The Programs
                 </div>
@@ -128,11 +195,11 @@ export const Scene4Programs = () => {
                 </h2>
             </header>
 
-            <div className="relative flex-1 min-h-0 w-full flex items-center overflow-x-hidden overflow-y-visible pt-3 sm:pt-4 pb-8">
+            <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden pt-2 sm:pt-4 pb-8">
                 <div
                     ref={trackRef}
                     data-track
-                    className="flex gap-3 sm:gap-5 md:gap-7 pl-[5vw] pr-[8vw] md:pr-[9vw] will-change-transform"
+                    className="flex gap-3 sm:gap-5 md:gap-7 pl-[5vw] pr-[6vw] sm:pr-[8vw] md:pr-[9vw] will-change-transform touch-pan-y"
                 >
                     {programs.map((p, i) => (
                         <ProgramCard key={p.id} p={p} index={i} />
@@ -153,7 +220,7 @@ const ProgramCard = ({ p, index }) => {
 
     return (
         <article
-            className={`relative shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw] aspect-[3/4] max-h-[50vh] sm:max-h-[52vh] md:max-h-[52vh] lg:max-h-[55vh] rounded-3xl overflow-hidden glass-card group ${
+            className={`relative shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw] aspect-[3/4] max-h-[46vh] sm:max-h-[52vh] md:max-h-[52vh] lg:max-h-[55vh] rounded-3xl overflow-hidden glass-card group ${
                 isSoon ? 'opacity-90' : ''
             }`}
             data-testid={`program-card-${p.id}`}

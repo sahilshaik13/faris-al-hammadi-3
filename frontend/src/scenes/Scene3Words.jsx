@@ -2,6 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { getViewportHeight } from '@/lib/stableViewport';
+import useBreakpoint from '@/hooks/useBreakpoint';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,14 +21,15 @@ const BUFFER_START = 0.9;
 const ATTR_START = 0.82;
 const ATTR_END = 0.88;
 const LINE_REVEAL_BLEND = 0.28;
-const PIN_SCROLL_VH = 75;
+const PIN_SCROLL_VH = { mobile: 75, tablet: 90, desktop: 100 };
 const totalLines = lines.length;
 const lineSegment = 1 / totalLines;
 
+/* Typography isolated per tier — no shared responsive soup */
 const sizeClass = {
-    sm: 'text-base sm:text-lg md:text-xl lg:text-2xl',
-    lg: 'text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl',
-    xl: 'text-[clamp(1.65rem,7.5vw,2.25rem)] sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl',
+    sm: 'text-base mobile:text-base tablet:text-lg desktop:text-xl',
+    lg: 'text-xl mobile:text-xl tablet:text-2xl desktop:text-3xl',
+    xl: 'text-[clamp(1.65rem,7.5vw,2.25rem)] mobile:text-[clamp(1.65rem,7.5vw,2.25rem)] tablet:text-3xl desktop:text-[3.25rem]',
 };
 
 const Line = ({ line, index, progress }) => {
@@ -40,7 +43,7 @@ const Line = ({ line, index, progress }) => {
         <motion.span
             style={{ opacity, y }}
             dir={line.kind === 'ar' ? 'rtl' : 'ltr'}
-            className={`block ${fontFamily} ${sizeClass[line.size]} ${line.color} font-bold leading-[0.95] max-lg:leading-[1] text-balance my-[2px] sm:my-1`}
+            className={`block ${fontFamily} ${sizeClass[line.size]} ${line.color} font-bold leading-[0.95] lg:leading-[0.92] text-balance my-[2px] sm:my-1 lg:my-0.5`}
             data-testid={`words-line-${index}`}
         >
             {line.text}
@@ -51,22 +54,26 @@ const Line = ({ line, index, progress }) => {
 export const Scene3Words = () => {
     const ref = useRef(null);
     const scrollYProgress = useMotionValue(0);
+    const bp = useBreakpoint();
+
+    const getPinScrollDistance = () => {
+        const vh = getViewportHeight();
+        return Math.round(vh * (PIN_SCROLL_VH[bp] / 100));
+    };
 
     useEffect(() => {
         const section = ref.current;
         if (!section) return;
 
-        const pinDistance = () => Math.round(window.innerHeight * (PIN_SCROLL_VH / 100));
-
         const ctx = gsap.context(() => {
             ScrollTrigger.create({
                 trigger: section,
                 start: 'top top',
-                end: () => `+=${pinDistance()}`,
+                end: () => `+=${getPinScrollDistance()}`,
                 pin: true,
                 pinSpacing: true,
-                scrub: true,
-                anticipatePin: 1,
+                scrub: 1,
+                anticipatePin: 0,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => scrollYProgress.set(self.progress),
             });
@@ -74,14 +81,18 @@ export const Scene3Words = () => {
 
         const refresh = () => ScrollTrigger.refresh();
         window.addEventListener('resize', refresh);
+        window.addEventListener('app-vh-change', refresh);
         const refreshId = setTimeout(refresh, 450);
+        const refreshLate = setTimeout(refresh, 1200);
 
         return () => {
             clearTimeout(refreshId);
+            clearTimeout(refreshLate);
             window.removeEventListener('resize', refresh);
+            window.removeEventListener('app-vh-change', refresh);
             ctx.revert();
         };
-    }, [scrollYProgress]);
+    }, [scrollYProgress, bp]);
 
     const linesProgress = useTransform(
         scrollYProgress,
@@ -101,11 +112,11 @@ export const Scene3Words = () => {
     return (
         <section
             ref={ref}
-            className="scene scene-fit bg-background relative z-[1]"
+            className="scene scene-pinned bg-background relative z-[1]"
             aria-label="The Words"
             data-testid="scene-words"
         >
-            <div className="h-full w-full overflow-hidden flex flex-col">
+            <div className="h-full w-full min-h-0 overflow-hidden flex flex-col">
                 <div className="absolute inset-0 pattern-islamic opacity-50 pointer-events-none" />
 
                 <motion.div style={{ opacity: glow }} className="absolute inset-0 pointer-events-none">
@@ -116,11 +127,11 @@ export const Scene3Words = () => {
                     04 · The Words
                 </div>
 
-                <div className="relative flex-1 w-full max-w-5xl mx-auto px-6 sm:px-12 flex items-center justify-center pt-16 sm:pt-20 md:pt-24">
-                    <div className="flex flex-col items-center justify-center text-center w-full relative">
+                <div className="relative flex-1 min-h-0 w-full max-w-5xl mx-auto px-6 flex items-center justify-center pt-16 mobile:pt-16 tablet:pt-20 tablet:px-10 desktop:pt-[5.5rem] desktop:px-12 desktop:pb-2">
+                    <div className="flex flex-col items-center justify-center text-center w-full max-h-full relative">
                         <motion.span
                             style={{ opacity: startQuoteOpacity }}
-                            className="absolute -top-10 sm:-top-16 md:-top-20 left-0 sm:left-4 font-display text-foreground/20 text-5xl sm:text-7xl md:text-8xl leading-none select-none pointer-events-none"
+                            className="absolute -top-8 sm:-top-12 lg:-top-14 left-0 sm:left-4 font-display text-foreground/20 text-5xl sm:text-6xl lg:text-7xl leading-none select-none pointer-events-none"
                             aria-hidden
                         >
                             “
@@ -132,7 +143,7 @@ export const Scene3Words = () => {
 
                         <motion.span
                             style={{ opacity: endQuoteOpacity }}
-                            className="absolute -bottom-8 sm:-bottom-12 right-0 sm:right-4 font-display text-foreground/20 text-5xl sm:text-7xl md:text-8xl leading-none select-none pointer-events-none"
+                            className="absolute -bottom-6 sm:-bottom-8 lg:-bottom-10 right-0 sm:right-4 font-display text-foreground/20 text-5xl sm:text-6xl lg:text-7xl leading-none select-none pointer-events-none"
                             aria-hidden
                         >
                             ”
@@ -140,7 +151,7 @@ export const Scene3Words = () => {
 
                         <motion.div
                             style={{ opacity: attrOpacity, y: attrY }}
-                            className="flex items-center gap-2 sm:gap-3 mt-6 sm:mt-10 font-display text-foreground/70"
+                            className="flex items-center gap-2 sm:gap-3 mt-5 sm:mt-8 lg:mt-6 font-display text-foreground/70"
                         >
                             <span className="block w-8 sm:w-10 h-px bg-gold/60" />
                             <span className="text-[0.58rem] sm:text-sm tracking-[0.16em] sm:tracking-[0.18em] uppercase">
@@ -151,7 +162,7 @@ export const Scene3Words = () => {
                     </div>
                 </div>
 
-                <div className="relative h-24 sm:h-32 w-full flex flex-col items-center justify-end pb-8 sm:pb-12 pointer-events-none shrink-0">
+                <div className="relative h-20 sm:h-24 lg:h-20 w-full flex flex-col items-center justify-end pb-6 sm:pb-8 lg:pb-6 pointer-events-none shrink-0">
                     <motion.div
                         style={{ opacity: hintOpacity }}
                         className="absolute top-0 left-1/2 -translate-x-1/2 flex items-center gap-2 font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 animate-drift z-10"

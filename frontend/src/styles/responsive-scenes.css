@@ -1,0 +1,74 @@
+/* =============================================================================
+   SCENE HEIGHTS — MOBILE / TABLET / DESKTOP (do not mix rules across tiers)
+   Mobile:  --app-vh (URL bar lock) + content-fit scenes
+   Tablet:  100vh full scenes
+   Desktop: 100vh full scenes
+============================================================================= */
+
+/* --- MOBILE (≤767px) --- */
+.scene {
+    height: var(--app-vh, 100vh);
+    min-height: var(--app-vh, 100vh);
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.scene.scene-pinned {
+    height: var(--app-vh, 100vh);
+    min-height: var(--app-vh, 100vh);
+    overflow: hidden;
+}
+
+.scene.scene-fit,
+.scene.scene-fit-all {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* --- TABLET (768px–1023px) --- */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .scene,
+    .scene.scene-pinned {
+        height: 100vh;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    .scene.scene-fit,
+    .scene.scene-fit-all {
+        height: 100vh;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+}
+
+/* --- DESKTOP (≥1024px) --- */
+@media (min-width: 1024px) {
+    .scene,
+    .scene.scene-pinned {
+        height: 100vh;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    .scene.scene-fit {
+        height: 100vh;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    .scene.scene-fit-all {
+        height: auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Retreat gallery needs more than one viewport on desktop */
+    .scene.scene-retreat {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+}

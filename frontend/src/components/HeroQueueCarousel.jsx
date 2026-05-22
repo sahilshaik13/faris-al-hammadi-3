@@ -3,49 +3,83 @@ import { motion } from 'framer-motion';
 import Placeholder from '@/components/Placeholder';
 import BorderGlow from '@/components/BorderGlow';
 import { programs } from '@/lib/data';
+import useBreakpoint from '@/hooks/useBreakpoint';
 
-/** Horizontal queue carousel — same logic as HeroSplit.jsx */
-export default function HeroQueueCarousel({ currentIndex, onSelect }) {
-    const [isMobile, setIsMobile] = useState(
-        typeof window !== 'undefined' ? window.innerWidth < 1024 : false,
-    );
+const TIER_CONFIG = {
+    mobile: {
+        trackH: 'h-[198px]',
+        cardMax: 168,
+        cardRatio: 0.48,
+        center: true,
+        gap: 14,
+        label: 'text-[0.5rem] tracking-[0.22em]',
+        arabic: 'text-xs mt-0.5',
+        title: 'text-sm leading-tight mt-0.5',
+        subtitle: 'text-xs',
+        pad: 'p-2.5',
+    },
+    tablet: {
+        trackH: 'h-[258px]',
+        cardMax: 188,
+        cardRatio: 0.46,
+        center: true,
+        gap: 16,
+        label: 'text-[0.52rem] tracking-[0.24em]',
+        arabic: 'text-xs mt-0.5',
+        title: 'text-[0.95rem] leading-tight mt-0.5',
+        subtitle: 'text-xs',
+        pad: 'p-3',
+    },
+    desktop: {
+        trackH: 'h-[360px]',
+        cardW: 242,
+        center: false,
+        gap: 20,
+        label: 'text-[0.6rem] tracking-[0.28em]',
+        arabic: 'text-sm mt-1',
+        title: 'text-base leading-tight mt-1',
+        subtitle: 'text-sm',
+        pad: 'p-4',
+    },
+};
+
+/** Horizontal queue carousel — layout math split by mobile / tablet / desktop tier. */
+export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierProp }) {
+    const bp = useBreakpoint();
+    const tier = tierProp || bp;
+    const cfg = TIER_CONFIG[tier] || TIER_CONFIG.desktop;
+
     const trackRef = useRef(null);
     const [centerOffset, setCenterOffset] = useState(0);
 
     useEffect(() => {
-        const checkMobile = () => setIsMobile(window.innerWidth < 1024);
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-        return () => window.removeEventListener('resize', checkMobile);
-    }, []);
-
-    useEffect(() => {
+        if (!cfg.center) {
+            setCenterOffset(0);
+            return;
+        }
         const updateCenter = () => {
-            if (!trackRef.current || !isMobile) {
-                setCenterOffset(0);
-                return;
-            }
-            const cardW = Math.min(trackRef.current.offsetWidth * 0.52, 242);
+            if (!trackRef.current) return;
+            const cardW = Math.min(trackRef.current.offsetWidth * cfg.cardRatio, cfg.cardMax);
             setCenterOffset(Math.max(0, (trackRef.current.offsetWidth - cardW) / 2));
         };
         updateCenter();
         window.addEventListener('resize', updateCenter);
         return () => window.removeEventListener('resize', updateCenter);
-    }, [isMobile]);
+    }, [cfg.center, cfg.cardMax, cfg.cardRatio, tier]);
 
     return (
-        <div className="relative w-full max-w-[100vw] px-4 sm:px-6 lg:px-8 pointer-events-auto">
-            <div
-                ref={trackRef}
-                className="relative h-[200px] sm:h-[280px] md:h-[360px] w-full overflow-visible"
-            >
+        <div
+            className={`relative w-full max-w-[100vw] pointer-events-auto ${
+                tier === 'mobile' ? 'px-3' : tier === 'tablet' ? 'px-5' : 'px-4 tablet:px-6 desktop:px-8'
+            }`}
+        >
+            <div ref={trackRef} className={`relative ${cfg.trackH} w-full overflow-visible`}>
                 {programs.map((program, i) => {
                     const containerW = trackRef.current?.offsetWidth || 375;
-                    const CARD_W = isMobile ? Math.min(containerW * 0.52, 210) : 242;
-                    const GAP = 20;
+                    const CARD_W = cfg.cardW ?? Math.min(containerW * cfg.cardRatio, cfg.cardMax);
+                    const GAP = cfg.gap ?? 20;
                     const STRIDE = CARD_W + GAP;
-                    const queuePos =
-                        (i - currentIndex + programs.length) % programs.length;
+                    const queuePos = (i - currentIndex + programs.length) % programs.length;
                     const isBehind = queuePos > Math.floor(programs.length / 2);
                     const baseX = isBehind ? -(CARD_W + GAP) : queuePos * STRIDE;
                     const translateX = baseX + centerOffset;
@@ -57,11 +91,7 @@ export default function HeroQueueCarousel({ currentIndex, onSelect }) {
                         <motion.div
                             key={program.id}
                             className="absolute top-0 left-0 cursor-pointer group"
-                            style={{
-                                width: CARD_W,
-                                height: '100%',
-                                willChange: 'transform, opacity',
-                            }}
+                            style={{ width: CARD_W, height: '100%', willChange: 'transform, opacity' }}
                             initial={false}
                             animate={{ x: translateX, opacity, zIndex }}
                             transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
@@ -92,14 +122,16 @@ export default function HeroQueueCarousel({ currentIndex, onSelect }) {
                                     eager={isActive}
                                     className="w-full h-full"
                                 />
-                                <div className="absolute inset-x-0 bottom-0 p-4 z-[5] bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none">
-                                    <p className="text-[0.6rem] tracking-[0.28em] text-sage uppercase font-display font-medium">
+                                <div
+                                    className={`absolute inset-x-0 bottom-0 z-[5] bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none ${cfg.pad}`}
+                                >
+                                    <p className={`text-sage uppercase font-display font-medium ${cfg.label}`}>
                                         {program.number}
                                     </p>
-                                    <p className="font-arabic text-gold text-sm mt-1">{program.arabic}</p>
-                                    <p className="font-display font-bold text-foreground text-base leading-tight mt-1">
+                                    <p className={`font-arabic text-gold ${cfg.arabic}`}>{program.arabic}</p>
+                                    <p className={`font-display font-bold text-foreground ${cfg.title}`}>
                                         {program.title}
-                                        <span className="block text-foreground/85 text-sm">
+                                        <span className={`block text-foreground/85 ${cfg.subtitle}`}>
                                             {program.subtitle}
                                         </span>
                                     </p>

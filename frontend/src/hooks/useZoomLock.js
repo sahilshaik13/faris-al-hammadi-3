@@ -9,6 +9,11 @@ import { useEffect } from 'react';
  */
 export default function useZoomLock() {
     useEffect(() => {
+        // Mobile/tablet: skip — resize from URL bar + transform breaks the reel layout.
+        const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        const narrow = window.matchMedia('(max-width: 1023px)').matches;
+        if (coarse || narrow) return undefined;
+
         // Capture the device pixel ratio at page load (= 100% zoom baseline).
         // On a Retina display this might be 2, on a standard display 1.
         const baseDPR = window.devicePixelRatio;
@@ -52,9 +57,10 @@ export default function useZoomLock() {
 
         mql.addEventListener('change', onZoomChange);
 
-        // Also listen for resize as a fallback
+        // Resize fallback for desktop window resize only (not mobile URL bar)
         let rafId;
         const onResize = () => {
+            if (window.innerWidth < 1024) return;
             cancelAnimationFrame(rafId);
             rafId = requestAnimationFrame(counterZoom);
         };

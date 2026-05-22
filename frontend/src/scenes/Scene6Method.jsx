@@ -6,7 +6,7 @@ import { methodSteps } from '@/lib/data';
 export const Scene6Method = () => {
     return (
         <section
-            className="scene scene-fit relative bg-background grid grid-cols-[60%_40%] gap-3"
+            className="scene relative bg-background grid grid-cols-[55%_45%] max-lg:grid-cols-1"
             aria-label="The Method"
             data-testid="scene-method"
         >
@@ -27,11 +27,6 @@ export const Scene6Method = () => {
                     </div>
                 </div>
             </div>
-
-            <div
-                className="absolute left-[60%] top-0 bottom-0 w-px z-20 bg-gradient-seam pointer-events-none"
-                aria-hidden
-            />
 
             <div className="relative h-full min-w-0 px-3 sm:px-4 md:px-6 lg:px-10 flex flex-col pt-20 pb-3 sm:pt-20 sm:pb-4 md:py-6 lg:py-10 lg:pt-20 lg:pb-10">
                 <div className="shrink-0 mb-2 sm:mb-3">

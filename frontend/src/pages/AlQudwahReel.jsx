@@ -2,7 +2,12 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from '@studio-freight/lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { configureScrollTriggers, getLenisOptions, prefersReducedMotion } from '@/lib/scrollConfig';
+import {
+    bindLenisToScrollTrigger,
+    configureScrollTriggers,
+    getLenisOptions,
+    prefersReducedMotion,
+} from '@/lib/scrollConfig';
 
 import Navigation from '@/components/Navigation';
 import SceneIndicator from '@/components/SceneIndicator';
@@ -28,20 +33,18 @@ export default function AlQudwahReel() {
         configureScrollTriggers(ScrollTrigger);
 
         const lenis = new Lenis(getLenisOptions());
-
-        lenis.on('scroll', ScrollTrigger.update);
-
-        const raf = (time) => lenis.raf(time * 1000);
-        gsap.ticker.add(raf);
-        gsap.ticker.lagSmoothing(0);
-        gsap.ticker.fps(60);
+        const raf = bindLenisToScrollTrigger(lenis, ScrollTrigger);
 
         window.__lenis = lenis;
 
         const refreshSoon = setTimeout(() => ScrollTrigger.refresh(), 100);
         const refreshLater = setTimeout(() => ScrollTrigger.refresh(), 800);
 
+        const onVhChange = () => ScrollTrigger.refresh();
+        window.addEventListener('app-vh-change', onVhChange);
+
         return () => {
+            window.removeEventListener('app-vh-change', onVhChange);
             clearTimeout(refreshSoon);
             clearTimeout(refreshLater);
             gsap.ticker.remove(raf);
@@ -72,7 +75,8 @@ export default function AlQudwahReel() {
     }, []);
 
     const scrollToScene = useCallback((id) => {
-        const target = sectionRefs.current[id - 1];
+        const slot = sectionRefs.current[id - 1];
+        const target = slot?.querySelector('section') ?? slot;
         if (!target) return;
         const lenis = window.__lenis;
         if (lenis) {

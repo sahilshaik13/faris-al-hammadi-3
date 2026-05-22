@@ -4,6 +4,11 @@ module.exports = {
     content: ['./src/**/*.{js,jsx,ts,tsx}', './public/index.html'],
     theme: {
         extend: {
+            screens: {
+                mobile: { max: '767px' },
+                tablet: { min: '768px', max: '1023px' },
+                desktop: { min: '1024px' },
+            },
             fontFamily: {
                 display: ['Space Grotesk', 'Inter', 'sans-serif'],
                 bebas: ['"Bebas Neue"', 'sans-serif'],
