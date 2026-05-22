@@ -32,6 +32,7 @@
     "@radix-ui/react-toggle-group": "^1.1.7",
     "@radix-ui/react-tooltip": "^1.2.4",
     "@studio-freight/lenis": "^1.0.42",
+    "@supabase/supabase-js": "^2.106.1",
     "axios": "^1.8.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -61,7 +62,9 @@
     "start": "craco start",
     "build": "craco build",
     "test": "craco test",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package",
+    "upload:images": "node scripts/upload-images-to-supabase.mjs",
+    "sync:images": "node scripts/sync-images-to-supabase.mjs"
   },
   "browserslist": {
     "production": [

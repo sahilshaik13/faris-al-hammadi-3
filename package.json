@@ -1,0 +1,10 @@
+{
+  "name": "faris-al-hammadi",
+  "private": true,
+  "scripts": {
+    "start": "npm start --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "upload:images": "npm run upload:images --prefix frontend",
+    "sync:images": "npm run sync:images --prefix frontend"
+  }
+}
