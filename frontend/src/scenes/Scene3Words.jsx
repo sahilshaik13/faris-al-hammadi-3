@@ -56,14 +56,14 @@ export const Scene3Words = () => {
     const scrollYProgress = useMotionValue(0);
     const bp = useBreakpoint();
 
-    const getPinScrollDistance = () => {
-        const vh = getViewportHeight();
-        return Math.round(vh * (PIN_SCROLL_VH[bp] / 100));
-    };
-
     useEffect(() => {
         const section = ref.current;
         if (!section) return;
+
+        const getPinScrollDistance = () => {
+            const vh = getViewportHeight();
+            return Math.round(vh * (PIN_SCROLL_VH[bp] / 100));
+        };
 
         const ctx = gsap.context(() => {
             ScrollTrigger.create({
