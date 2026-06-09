@@ -1,39 +1,37 @@
 // ------------------------------------------------------------------
-// Image asset registry — PRD labels → Supabase Storage (faris-al-hammadi)
+// Image asset registry — PRD labels → local /public/images assets
 // ------------------------------------------------------------------
 
-import { getStoragePublicUrl, isSupabaseStorageConfigured } from '@/lib/supabaseStorage';
-
-/** Object paths inside bucket `faris-al-hammadi`. */
-export const storagePaths = {
-    farisThobe: 'faris-thobe-portrait.png',
-    quranReading: 'quran-reading.png',
-    deadlift: 'deadlift.png',
-    kettlebell: 'kettlebell.png',
-    retreatDusk: 'retreat-at-dusk.jpg',
-    retreatProgram: 'retreat.jpg',
-    rowingOutdoor: 'rowing-outdoor.jpg',
-    doorwayHorizon: 'doorway-horizon.jpg',
-    midRepFocus: 'mid-rep-focus.jpg',
-    characterBuilding: 'character_building.jpg',
-    lifeSkills: 'Life_Skills.jpg',
-    privateConsult: 'private-consult.avif',
+/** Filenames in frontend/public/images/ (local SVG exports) */
+export const imageFiles = {
+    farisThobe: 'faris-thobe-portrait.svg',
+    quranReading: 'quran-reading.svg',
+    deadlift: 'deadlift.svg',
+    kettlebell: 'kettlebell.svg',
+    retreatDusk: 'retreat-at-dusk.svg',
+    retreatProgram: 'retreat.svg',
+    rowingOutdoor: 'retreat.svg',
+    doorwayHorizon: 'doorway-horizon.svg',
+    midRepFocus: 'mid-rep-focus.svg',
+    characterBuilding: 'character-building.svg',
+    lifeSkills: 'life-skills.svg',
+    privateConsult: 'private-consult.svg',
 };
 
-const resolveAsset = (storagePath) => getStoragePublicUrl(storagePath);
+const local = (file) => `${process.env.PUBLIC_URL || ''}/images/${file}`;
 
-const FARIS_THOBE = resolveAsset(storagePaths.farisThobe);
-const QURAN_READING = resolveAsset(storagePaths.quranReading);
-const DEADLIFT = resolveAsset(storagePaths.deadlift);
-const KETTLEBELL = resolveAsset(storagePaths.kettlebell);
-const RETREAT_NIGHT = resolveAsset(storagePaths.retreatDusk);
-const RETREAT_PROGRAM = resolveAsset(storagePaths.retreatProgram);
-const ROWING_OUTDOOR = resolveAsset(storagePaths.rowingOutdoor);
-const DOORWAY_HORIZON = resolveAsset(storagePaths.doorwayHorizon);
-const MID_REP_FOCUS = resolveAsset(storagePaths.midRepFocus);
-const CHARACTER_BUILDING = resolveAsset(storagePaths.characterBuilding);
-const LIFE_SKILLS = resolveAsset(storagePaths.lifeSkills);
-const PRIVATE_CONSULT = resolveAsset(storagePaths.privateConsult);
+const FARIS_THOBE = local(imageFiles.farisThobe);
+const QURAN_READING = local(imageFiles.quranReading);
+const DEADLIFT = local(imageFiles.deadlift);
+const KETTLEBELL = local(imageFiles.kettlebell);
+const RETREAT_NIGHT = local(imageFiles.retreatDusk);
+const RETREAT_PROGRAM = local(imageFiles.retreatProgram);
+const ROWING_OUTDOOR = local(imageFiles.rowingOutdoor);
+const DOORWAY_HORIZON = local(imageFiles.doorwayHorizon);
+const MID_REP_FOCUS = local(imageFiles.midRepFocus);
+const CHARACTER_BUILDING = local(imageFiles.characterBuilding);
+const LIFE_SKILLS = local(imageFiles.lifeSkills);
+const PRIVATE_CONSULT = local(imageFiles.privateConsult);
 
 export const criticalImageAssets = [
     FARIS_THOBE,
@@ -46,7 +44,7 @@ export const criticalImageAssets = [
     MID_REP_FOCUS,
     CHARACTER_BUILDING,
     LIFE_SKILLS,
-].filter(Boolean);
+];
 
 /**
  * Map of PRD image labels / asset keys → image URL (or null for gradient-only).
@@ -73,5 +71,3 @@ export const imageMap = {
 
 /** Get an image URL for a given PRD label, or null if no real image is mapped. */
 export const getImageForLabel = (label) => imageMap[label] ?? null;
-
-export { isSupabaseStorageConfigured };

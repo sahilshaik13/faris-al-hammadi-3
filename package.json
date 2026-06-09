@@ -5,6 +5,7 @@
     "start": "npm start --prefix frontend",
     "build": "npm run build --prefix frontend",
     "upload:images": "npm run upload:images --prefix frontend",
-    "sync:images": "npm run sync:images --prefix frontend"
+    "sync:images": "npm run sync:images --prefix frontend",
+    "download:images": "npm run download:images --prefix frontend"
   }
 }

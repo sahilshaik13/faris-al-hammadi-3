@@ -56,11 +56,15 @@ console.log(`Uploading to bucket "${bucket}"…`);
 for (const file of files) {
     const filePath = path.join(imagesDir, file);
     const body = fs.readFileSync(filePath);
-    const contentType = file.endsWith('.png')
-        ? 'image/png'
-        : file.endsWith('.webp')
-          ? 'image/webp'
-          : 'image/jpeg';
+    const contentType = file.endsWith('.svg')
+        ? 'image/svg+xml'
+        : file.endsWith('.png')
+          ? 'image/png'
+          : file.endsWith('.webp')
+            ? 'image/webp'
+            : file.endsWith('.avif')
+              ? 'image/avif'
+              : 'image/jpeg';
 
     const { error } = await supabase.storage.from(bucket).upload(file, body, {
         upsert: true,

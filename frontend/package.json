@@ -64,7 +64,8 @@
     "test": "craco test",
     "postinstall": "patch-package",
     "upload:images": "node scripts/upload-images-to-supabase.mjs",
-    "sync:images": "node scripts/sync-images-to-supabase.mjs"
+    "sync:images": "node scripts/sync-images-to-supabase.mjs",
+    "download:images": "node scripts/download-images-from-supabase.mjs"
   },
   "browserslist": {
     "production": [
