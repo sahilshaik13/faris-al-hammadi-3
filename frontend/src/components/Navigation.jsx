@@ -16,7 +16,6 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
     }, [navVisible]);
 
     const links = [
-        { label: 'About', target: 2 },
         { label: 'Retreat', target: 3 },
         { label: 'Programs', target: 5 },
         { label: 'Contact', target: 9 },
