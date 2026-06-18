@@ -123,6 +123,7 @@ export const Scene1Hero = ({ onCTA }) => {
             </AnimatePresence>
 
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
+            <div className="absolute inset-0 pointer-events-none hero-desktop-curve-shade" aria-hidden />
 
             <MobileOnly>
                 <HeroLayoutMobile {...layoutPropsCompact} />
