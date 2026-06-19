@@ -18,6 +18,7 @@ export const Placeholder = ({
     showGrain = true,
     overlay = 0.3,
     objectPosition = 'center',
+    alt = '',
     eager = false,
     children,
 }) => {
@@ -28,7 +29,7 @@ export const Placeholder = ({
             <div className={`placeholder-image is-real ${className}`}>
                 <img
                     src={realImage}
-                    alt={label}
+                    alt={alt || label}
                     loading={eager ? 'eager' : 'lazy'}
                     decoding="async"
                     fetchPriority={eager ? 'high' : 'auto'}

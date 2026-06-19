@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import useNavAutoHide from '@/hooks/useNavAutoHide';
+import { CALENDLY_URL } from '@/lib/data';
 
 export const Navigation = ({ activeScene = 1, onNavigate }) => {
     const [scrolled, setScrolled] = useState(false);
@@ -17,8 +18,8 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
 
     const links = [
         { label: 'Retreat', target: 3 },
-        { label: 'Programs', target: 5 },
-        { label: 'Contact', target: 9 },
+        { label: 'Classes', target: 5 },
+        { label: 'Contact', target: 8 },
     ];
 
     return (
@@ -64,7 +65,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
 
                 <div className="flex items-center gap-3">
                     <a
-                        href="#calendly-placeholder"
+                        href={CALENDLY_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hidden lg:inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm"
@@ -97,7 +98,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                             </button>
                         ))}
                         <a
-                            href="#calendly-placeholder"
+                            href={CALENDLY_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power mt-2 self-start text-sm"

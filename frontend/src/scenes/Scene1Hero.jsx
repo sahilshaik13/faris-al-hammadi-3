@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Placeholder from '@/components/Placeholder';
-import { programs } from '@/lib/data';
+import { classes, heroBackgroundOrder, CALENDLY_URL } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { MobileOnly, TabletOnly, DesktopOnly } from '@/components/Responsive';
 import HeroLayoutMobile from '@/components/hero/HeroLayoutMobile';
@@ -13,8 +13,9 @@ const HERO_NAV_INACTIVITY_MS = 3000;
 
 export const Scene1Hero = ({ onCTA }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
-    const total = programs.length;
-    const current = programs[currentIndex];
+    const total = classes.length;
+    const current = classes[currentIndex];
+    const currentBackground = classes[heroBackgroundOrder[currentIndex] ?? currentIndex];
     const autoplayRef = useRef(null);
     const resumeTimeoutRef = useRef(null);
 
@@ -61,36 +62,24 @@ export const Scene1Hero = ({ onCTA }) => {
     const prev = () => onManualCarouselNav((p) => (p - 1 + total) % total);
     const selectSlide = (index) => onManualCarouselNav(() => index);
 
-    const heroCtaCompact = (
+    const heroCtas = (
         <>
             <a
-                href="#calendly-placeholder"
+                href={CALENDLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium btn-power"
+                className="hero-cta-btn btn-power inline-flex"
                 data-testid="hero-cta-book-now"
             >
                 Book Now
             </a>
-            <Button variant="ghost" onClick={onCTA} data-testid="hero-cta-walk" className="btn-glass">
-                Browse Programs
-            </Button>
-        </>
-    );
-
-    const heroCtaDesktop = (
-        <>
-            <a
-                href="#calendly-placeholder"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 px-4 py-1.5 items-center justify-center whitespace-nowrap rounded-md font-medium btn-power text-xs sm:text-sm"
-                data-testid="hero-cta-book-now"
+            <Button
+                variant="ghost"
+                onClick={onCTA}
+                data-testid="hero-cta-walk"
+                className="hero-cta-btn btn-glass !h-auto"
             >
-                Book Now
-            </a>
-            <Button variant="ghost" onClick={onCTA} data-testid="hero-cta-walk" className="btn-glass text-xs sm:text-sm h-9 px-4">
-                Browse Programs
+                Browse Classes
             </Button>
         </>
     );
@@ -101,23 +90,28 @@ export const Scene1Hero = ({ onCTA }) => {
         onPrev: prev,
         onNext: next,
         total,
+        ctaButtons: heroCtas,
     };
 
-    const layoutPropsCompact = { ...baseLayoutProps, ctaButtons: heroCtaCompact };
-    const layoutPropsDesktop = { ...baseLayoutProps, ctaButtons: heroCtaDesktop };
+    const layoutProps = { ...baseLayoutProps };
 
     return (
         <section className="scene bg-background" aria-label="Hero" data-testid="scene-hero">
             <AnimatePresence mode="sync">
                 <motion.div
-                    key={current.id}
+                    key={currentBackground.id}
                     initial={{ opacity: 0, scale: 1.05 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 1.02 }}
                     transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0"
                 >
-                    <Placeholder tone={current.tone} label={current.imageLabel} overlay={0.65} eager />
+                    <Placeholder
+                        tone={currentBackground.tone}
+                        label={currentBackground.imageLabel}
+                        overlay={0.65}
+                        eager
+                    />
                     <div className="absolute inset-0 pointer-events-none hero-bg-vignette" aria-hidden />
                 </motion.div>
             </AnimatePresence>
@@ -126,13 +120,13 @@ export const Scene1Hero = ({ onCTA }) => {
             <div className="absolute inset-0 pointer-events-none hero-desktop-curve-shade" aria-hidden />
 
             <MobileOnly>
-                <HeroLayoutMobile {...layoutPropsCompact} />
+                <HeroLayoutMobile {...layoutProps} />
             </MobileOnly>
             <TabletOnly>
-                <HeroLayoutTablet {...layoutPropsCompact} />
+                <HeroLayoutTablet {...layoutProps} />
             </TabletOnly>
             <DesktopOnly>
-                <HeroLayoutDesktop {...layoutPropsDesktop} />
+                <HeroLayoutDesktop {...layoutProps} />
             </DesktopOnly>
 
             <div className="hidden sm:flex absolute bottom-2 left-1/2 -translate-x-1/2 z-20 items-center gap-2 font-display text-[0.55rem] tracking-[0.4em] uppercase text-foreground/40 animate-drift">

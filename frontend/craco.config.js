@@ -7,10 +7,12 @@ function migrateDevServerMiddleware(devServerConfig) {
     const onAfter = devServerConfig.onAfterSetupMiddleware;
     if (!onBefore && !onAfter) return devServerConfig;
 
+    const previousSetup = devServerConfig.setupMiddlewares;
     devServerConfig.setupMiddlewares = (middlewares, devServer) => {
         if (onBefore) onBefore(devServer);
+        const result = previousSetup ? previousSetup(middlewares, devServer) : middlewares;
         if (onAfter) onAfter(devServer);
-        return middlewares;
+        return result;
     };
     delete devServerConfig.onBeforeSetupMiddleware;
     delete devServerConfig.onAfterSetupMiddleware;
@@ -46,5 +48,21 @@ module.exports = {
             return webpackConfig;
         },
     },
-    devServer: (devServerConfig) => migrateDevServerMiddleware(devServerConfig),
+    devServer: (devServerConfig) => {
+        const migrated = migrateDevServerMiddleware(devServerConfig);
+        const previousSetup = migrated.setupMiddlewares;
+
+        migrated.setupMiddlewares = (middlewares, devServer) => {
+            const result = previousSetup ? previousSetup(middlewares, devServer) : middlewares;
+            const lmsHandler = require('./api/lms-courses');
+
+            devServer.app.get('/api/lms-courses', (req, res) => {
+                void lmsHandler(req, res);
+            });
+
+            return result;
+        };
+
+        return migrated;
+    },
 };

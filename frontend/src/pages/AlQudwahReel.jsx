@@ -15,11 +15,10 @@ import SceneIndicator from '@/components/SceneIndicator';
 import Scene1Hero from '@/scenes/Scene1Hero';
 import Scene2Duality from '@/scenes/Scene2Duality';
 import Scene3Words from '@/scenes/Scene3Words';
-import Scene4Programs from '@/scenes/Scene4Programs';
+import Scene4Classes from '@/scenes/Scene4Classes';
 import Scene6Method from '@/scenes/Scene6Method';
 import Scene7Camp from '@/scenes/Scene7Camp';
 import Scene8Voices from '@/scenes/Scene8Voices';
-import Scene9BuildTheMan from '@/scenes/Scene9BuildTheMan';
 import Scene10Footer from '@/scenes/Scene10Footer';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -112,7 +111,7 @@ export default function AlQudwahReel() {
                     <Scene3Words />
                 </div>
                 <div ref={setRef(4)} data-scene="5">
-                    <Scene4Programs />
+                    <Scene4Classes />
                 </div>
                 <div ref={setRef(5)} data-scene="6">
                     <Scene6Method />
@@ -121,9 +120,6 @@ export default function AlQudwahReel() {
                     <Scene8Voices />
                 </div>
                 <div ref={setRef(7)} data-scene="8">
-                    <Scene9BuildTheMan />
-                </div>
-                <div ref={setRef(8)} data-scene="9">
                     <Scene10Footer onNavigate={scrollToScene} />
                 </div>
             </main>

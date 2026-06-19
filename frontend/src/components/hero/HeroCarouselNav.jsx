@@ -27,7 +27,7 @@ export default function HeroCarouselNav({
                         compact ? 'text-[0.48rem] mb-0.5' : 'text-[0.55rem] mb-1'
                     }`}
                 >
-                    Program
+                    Class
                 </div>
                 <div
                     className={`font-display text-foreground font-bold leading-none ${
@@ -41,10 +41,10 @@ export default function HeroCarouselNav({
                 </div>
             </div>
             <div className={`flex justify-center ${compact ? 'gap-1' : 'gap-1.5'}`}>
-                <button type="button" onClick={onPrev} data-testid="hero-prev" className={btnClass} aria-label="Previous program">
+                <button type="button" onClick={onPrev} data-testid="hero-prev" className={btnClass} aria-label="Previous class">
                     <ChevronLeft size={iconSize} />
                 </button>
-                <button type="button" onClick={onNext} data-testid="hero-next" className={btnClass} aria-label="Next program">
+                <button type="button" onClick={onNext} data-testid="hero-next" className={btnClass} aria-label="Next class">
                     <ChevronRight size={iconSize} />
                 </button>
             </div>

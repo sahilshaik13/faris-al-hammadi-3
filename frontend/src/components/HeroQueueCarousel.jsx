@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import Placeholder from '@/components/Placeholder';
 import BorderGlow from '@/components/BorderGlow';
-import { programs } from '@/lib/data';
+import { classes } from '@/lib/data';
 import useBreakpoint from '@/hooks/useBreakpoint';
 
 const TIER_CONFIG = {
@@ -74,13 +74,13 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
             }`}
         >
             <div ref={trackRef} className={`relative ${cfg.trackH} w-full overflow-visible`}>
-                {programs.map((program, i) => {
+                {classes.map((item, i) => {
                     const containerW = trackRef.current?.offsetWidth || 375;
                     const CARD_W = cfg.cardW ?? Math.min(containerW * cfg.cardRatio, cfg.cardMax);
                     const GAP = cfg.gap ?? 20;
                     const STRIDE = CARD_W + GAP;
-                    const queuePos = (i - currentIndex + programs.length) % programs.length;
-                    const isBehind = queuePos > Math.floor(programs.length / 2);
+                    const queuePos = (i - currentIndex + classes.length) % classes.length;
+                    const isBehind = queuePos > Math.floor(classes.length / 2);
                     const baseX = isBehind ? -(CARD_W + GAP) : queuePos * STRIDE;
                     const translateX = baseX + centerOffset;
                     const isActive = queuePos === 0;
@@ -89,15 +89,15 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
 
                     return (
                         <motion.div
-                            key={program.id}
+                            key={item.id}
                             className="absolute top-0 left-0 cursor-pointer group"
                             style={{ width: CARD_W, height: '100%', willChange: 'transform, opacity' }}
                             initial={false}
                             animate={{ x: translateX, opacity, zIndex }}
                             transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
                             onClick={() => onSelect(i)}
-                            data-testid={`hero-card-${program.id}`}
-                            aria-label={`${program.title} ${program.subtitle}`}
+                            data-testid={`hero-card-${item.id}`}
+                            aria-label={`${item.title} ${item.subtitle}`}
                             role="button"
                             tabIndex={0}
                             onKeyDown={(e) => {
@@ -116,8 +116,8 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
                                 colors={['#10b981', '#047857', '#064e3b']}
                             >
                                 <Placeholder
-                                    tone={program.tone}
-                                    label={program.imageLabel}
+                                    tone={item.tone}
+                                    label={item.imageLabel}
                                     overlay={isActive ? 0.2 : 0.45}
                                     eager={isActive}
                                     className="w-full h-full"
@@ -126,13 +126,13 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
                                     className={`absolute inset-x-0 bottom-0 z-[5] bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none ${cfg.pad}`}
                                 >
                                     <p className={`text-sage uppercase font-display font-medium ${cfg.label}`}>
-                                        {program.number}
+                                        {item.number}
                                     </p>
-                                    <p className={`font-arabic text-gold ${cfg.arabic}`}>{program.arabic}</p>
+                                    <p className={`font-arabic text-gold ${cfg.arabic}`}>{item.arabic}</p>
                                     <p className={`font-display font-bold text-foreground ${cfg.title}`}>
-                                        {program.title}
+                                        {item.title}
                                         <span className={`block text-foreground/85 ${cfg.subtitle}`}>
-                                            {program.subtitle}
+                                            {item.subtitle}
                                         </span>
                                     </p>
                                 </div>

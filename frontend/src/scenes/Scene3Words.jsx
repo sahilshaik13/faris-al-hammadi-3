@@ -16,12 +16,12 @@ const lines = [
     { text: 'more than he fears failure.', kind: 'en', size: 'lg', color: 'text-foreground' },
 ];
 
-const LINES_COMPLETE_AT = 0.9;
-const BUFFER_START = 0.9;
-const ATTR_START = 0.82;
-const ATTR_END = 0.88;
-const LINE_REVEAL_BLEND = 0.28;
-const PIN_SCROLL_VH = { mobile: 75, tablet: 90, desktop: 100 };
+const LINES_COMPLETE_AT = 0.88;
+const BUFFER_START = 0.88;
+const ATTR_START = 0.76;
+const ATTR_END = 0.84;
+const LINE_REVEAL_BLEND = 0.32;
+const PIN_SCROLL_VH = { mobile: 28, tablet: 32, desktop: 36 };
 const totalLines = lines.length;
 const lineSegment = 1 / totalLines;
 
@@ -72,7 +72,7 @@ export const Scene3Words = () => {
                 end: () => `+=${getPinScrollDistance()}`,
                 pin: true,
                 pinSpacing: true,
-                scrub: 1,
+                scrub: 0.45,
                 anticipatePin: 0,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => scrollYProgress.set(self.progress),
@@ -106,8 +106,8 @@ export const Scene3Words = () => {
     const attrY = useTransform(scrollYProgress, [ATTR_START, ATTR_END], [12, 0]);
     const fillWidth = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
     const startQuoteOpacity = useTransform(scrollYProgress, [0, 0.04], [0, 0.3]);
-    const endQuoteOpacity = useTransform(scrollYProgress, [0.72, BUFFER_START], [0, 0.3]);
-    const hintOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
+    const endQuoteOpacity = useTransform(scrollYProgress, [0.68, BUFFER_START], [0, 0.3]);
+    const hintOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
 
     return (
         <section

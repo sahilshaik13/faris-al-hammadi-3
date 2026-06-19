@@ -173,7 +173,7 @@
    Scene heights: see styles/responsive-scenes.css (mobile / tablet / desktop)
 ------------------------------------------------------------------ */
 .scene-tall {
-    /* Used for pinned scenes — Words, Programs, etc. Height set per-scene.
+    /* Used for pinned scenes — Words, Classes, etc. Height set per-scene.
        NOTE: do NOT set overflow:hidden here — that creates a scroll container
        which prevents `position: sticky` children from sticking to the viewport. */
     width: 100%;
@@ -319,18 +319,132 @@ html.lenis body {
     }
     .retreat-gallery-card {
         isolation: isolate;
-        transition: border-color 0.35s var(--ease-cinematic),
-            transform 0.35s var(--ease-cinematic);
     }
-    .retreat-gallery-card:focus-within,
-    .retreat-gallery-card:hover {
-        border-color: hsl(var(--primary) / 0.45);
+    .retreat-gallery-card.border-glow-card {
+        transition: transform 0.35s var(--ease-cinematic);
+    }
+    .retreat-gallery-card.border-glow-card:hover {
         transform: translateY(-2px);
     }
     .retreat-gallery-card .placeholder-image .ph-label {
         font-size: 0.55rem;
         opacity: 0.85;
     }
+.retreat-gallery-carousel {
+    display: grid;
+    grid-auto-columns: minmax(13.5rem, 15.5rem);
+    grid-template-rows: repeat(3, minmax(6.25rem, 1fr));
+    grid-auto-flow: column dense;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 1.25rem 0.75rem 0.5rem;
+    scroll-snap-type: x mandatory;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.retreat-gallery-carousel::-webkit-scrollbar {
+    display: none;
+}
+.retreat-carousel-slide {
+    min-height: 11rem;
+}
+.retreat-carousel-slide:nth-child(3n + 2) {
+    grid-column: span 2;
+}
+.retreat-carousel-slide:nth-child(4n + 1) {
+    scroll-snap-align: center;
+}
+.retreat-carousel-slide:nth-child(1),
+.retreat-carousel-slide:nth-child(6),
+.retreat-carousel-slide:nth-child(13) {
+    grid-row: span 2;
+}
+
+@media (max-width: 767px) {
+    .scene.scene-retreat .retreat-gallery-carousel {
+        display: grid;
+        width: 100%;
+        max-width: 100%;
+        flex: 1;
+        min-height: clamp(22rem, 58vh, 34rem);
+        height: 100%;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1.15fr 0.92fr 0.92fr;
+        grid-auto-columns: unset;
+        grid-auto-flow: row;
+        gap: 0.625rem;
+        overflow: visible;
+        padding: 0.75rem 0 0.5rem;
+        scroll-snap-type: none;
+    }
+
+    .scene.scene-retreat .retreat-carousel-slide {
+        min-height: 0;
+    }
+
+    .scene.scene-retreat .retreat-carousel-slide:nth-child(3n + 2),
+    .scene.scene-retreat .retreat-carousel-slide:nth-child(4n + 1),
+    .scene.scene-retreat .retreat-carousel-slide:nth-child(6),
+    .scene.scene-retreat .retreat-carousel-slide:nth-child(13) {
+        grid-column: auto;
+        grid-row: auto;
+        scroll-snap-align: unset;
+    }
+
+    .scene.scene-retreat .retreat-carousel-slide:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    .scene.scene-retreat .retreat-carousel-slide:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .scene.scene-retreat .retreat-carousel-slide:nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .scene.scene-retreat .retreat-carousel-slide:nth-child(4) {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        min-height: 0;
+    }
+
+    .scene.scene-retreat .retreat-gallery-card.border-glow-card {
+        border-radius: 0.875rem;
+    }
+}
+
+@media (min-width: 640px) {
+    .retreat-gallery-carousel {
+        gap: 0.9rem;
+        grid-auto-columns: minmax(15rem, 17rem);
+    }
+}
+@media (min-width: 1024px) {
+    .retreat-gallery-carousel {
+        grid-auto-columns: minmax(18.5rem, 21.5rem);
+        grid-template-rows: repeat(3, minmax(10.5rem, 13rem));
+        gap: 1.5rem;
+        height: min(72vh, 46rem);
+        max-height: none;
+        overflow: visible;
+        margin-inline: auto;
+        width: max-content;
+        padding: 2rem;
+    }
+
+    .retreat-carousel-slide {
+        min-height: 0;
+    }
+
+    .retreat-gallery-card .placeholder-image .ph-label {
+        font-size: 0.7rem;
+    }
+}
     .glass-strong {
         background: hsl(var(--glass-strong));
         backdrop-filter: blur(18px);
@@ -450,6 +564,97 @@ html.lenis body {
     width: min(64%, 8.5rem);
 }
 
+.hero-cta-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: min(100%, 24rem);
+}
+
+.hero-cta-row--start {
+    justify-content: flex-start;
+    max-width: none;
+}
+
+.hero-cta-row--center {
+    justify-content: center;
+    margin-inline: auto;
+}
+
+.hero-cta-row > a,
+.hero-cta-row > button,
+.hero-cta-row .hero-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    min-height: 3.25rem;
+    padding: 0.9rem 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-sizing: border-box;
+    border-radius: 9999px;
+}
+
+.hero-cta-row > .btn-power,
+.hero-cta-row > .btn-glass {
+    padding: 0.9rem 1.15rem;
+}
+
+@media (min-width: 640px) {
+    .hero-cta-row {
+        gap: 0.875rem;
+        max-width: min(100%, 26rem);
+    }
+
+    .hero-cta-row > a,
+    .hero-cta-row > button,
+    .hero-cta-row .hero-cta-btn {
+        min-height: 3.5rem;
+        padding: 1rem 1.5rem;
+        font-size: 0.9375rem;
+    }
+
+    .hero-cta-row > .btn-power,
+    .hero-cta-row > .btn-glass {
+        padding: 1rem 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-cta-row--start {
+        gap: 1rem;
+    }
+
+    .hero-cta-row--start > a,
+    .hero-cta-row--start > button,
+    .hero-cta-row--start .hero-cta-btn {
+        flex: 0 0 auto;
+        min-height: 3.875rem;
+        min-width: 12.75rem;
+        padding: 1.05rem 2.35rem;
+        font-size: 1rem;
+    }
+
+    .hero-cta-row--start > .btn-power,
+    .hero-cta-row--start > .btn-glass {
+        padding: 1.05rem 2.35rem;
+    }
+
+    .hero-cta-row--start > .btn-power {
+        box-shadow: var(--shadow-glow);
+    }
+}
+
 .hero-mobile-cta-row {
     display: flex;
     flex-direction: row;
@@ -474,7 +679,7 @@ html.lenis body {
     justify-content: center;
 }
 
-/* Mobile + tablet hero — tighter CTAs (desktop uses inline sizes in HeroLayoutDesktop) */
+/* Legacy compact row — prefer .hero-cta-row */
 .hero-mobile-cta-row--compact {
     gap: 0.35rem;
     max-width: min(100%, 16.5rem);
@@ -487,6 +692,237 @@ html.lenis body {
     font-size: 0.625rem;
     letter-spacing: 0.03em;
     border-radius: 0.4rem;
+}
+
+.hero-passage-stack {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-passage-stack > :not(.hero-passage-shade) {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-passage-shade {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 0;
+    background:
+        radial-gradient(
+            ellipse 90% 72% at 50% 50%,
+            hsl(0 0% 0% / 0.84) 0%,
+            hsl(0 0% 0% / 0.52) 42%,
+            hsl(0 0% 0% / 0.18) 72%,
+            transparent 100%
+        );
+    -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        hsl(0 0% 0% / 0.45) 10%,
+        hsl(0 0% 0%) 24%,
+        hsl(0 0% 0%) 76%,
+        hsl(0 0% 0% / 0.45) 90%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        hsl(0 0% 0% / 0.45) 10%,
+        hsl(0 0% 0%) 24%,
+        hsl(0 0% 0%) 76%,
+        hsl(0 0% 0% / 0.45) 90%,
+        transparent 100%
+    );
+    box-shadow: none;
+}
+
+/* Mobile — soft centered gradient (no hard panel edges) */
+.hero-passage-column--compact .hero-passage-shade {
+    top: -5.5rem;
+    bottom: -5.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(145vw, 30rem);
+    min-height: 30rem;
+    background:
+        radial-gradient(
+            ellipse 82% 58% at 50% 50%,
+            hsl(0 0% 0% / 0.9) 0%,
+            hsl(0 0% 0% / 0.58) 38%,
+            hsl(0 0% 0% / 0.22) 62%,
+            transparent 92%
+        );
+    -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        hsl(0 0% 0% / 0.3) 6%,
+        hsl(0 0% 0% / 0.72) 16%,
+        hsl(0 0% 0%) 28%,
+        hsl(0 0% 0%) 72%,
+        hsl(0 0% 0% / 0.72) 84%,
+        hsl(0 0% 0% / 0.3) 94%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        hsl(0 0% 0% / 0.3) 6%,
+        hsl(0 0% 0% / 0.72) 16%,
+        hsl(0 0% 0%) 28%,
+        hsl(0 0% 0%) 72%,
+        hsl(0 0% 0% / 0.72) 84%,
+        hsl(0 0% 0% / 0.3) 94%,
+        transparent 100%
+    );
+}
+
+/* Tablet + desktop — soft left-weighted gradient */
+.hero-passage-column:not(.hero-passage-column--compact) .hero-passage-shade {
+    top: -3rem;
+    bottom: -3rem;
+    left: -2.75rem;
+    right: -2.25rem;
+    width: auto;
+    min-width: 18rem;
+    max-width: 28rem;
+    background:
+        radial-gradient(
+            ellipse 105% 72% at 28% 50%,
+            hsl(0 0% 0% / 0.82) 0%,
+            hsl(0 0% 0% / 0.5) 40%,
+            hsl(0 0% 0% / 0.16) 68%,
+            transparent 100%
+        );
+    -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        hsl(0 0% 0% / 0.4) 8%,
+        hsl(0 0% 0%) 20%,
+        hsl(0 0% 0%) 80%,
+        hsl(0 0% 0% / 0.4) 92%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        hsl(0 0% 0% / 0.4) 8%,
+        hsl(0 0% 0%) 20%,
+        hsl(0 0% 0%) 80%,
+        hsl(0 0% 0% / 0.4) 92%,
+        transparent 100%
+    );
+}
+
+@media (min-width: 1024px) {
+    .hero-passage-column:not(.hero-passage-column--compact) .hero-passage-shade {
+        top: -3.5rem;
+        bottom: -3.5rem;
+        left: -3rem;
+        right: -2.5rem;
+        max-width: 32rem;
+        min-height: 26rem;
+    }
+}
+
+.hero-passage-column {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    width: min(100%, 46%);
+    max-width: 36rem;
+    padding-left: clamp(1rem, 4vw, 4rem);
+    padding-right: 1rem;
+}
+
+/* Classes — keep pinned heading text stable during horizontal scrub */
+.classes-section-header {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.hero-passage-column--compact {
+    top: 4.25rem;
+    bottom: 11rem;
+    left: 0;
+    right: 0;
+    height: auto;
+    width: 100%;
+    max-width: none;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+}
+
+.hero-cta-row--mobile {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.625rem;
+    max-width: min(100%, 18rem);
+    margin-inline: auto;
+}
+
+.hero-cta-row--mobile > a,
+.hero-cta-row--mobile > button,
+.hero-cta-row--mobile .hero-cta-btn {
+    flex: none;
+    width: 100%;
+    min-height: 3.625rem;
+    padding: 1.05rem 1.35rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+.hero-cta-row--mobile > .btn-power,
+.hero-cta-row--mobile > .btn-glass {
+    padding: 1.05rem 1.35rem;
+}
+
+.hero-cta-row--mobile > .btn-power {
+    box-shadow: var(--shadow-glow);
+}
+
+.hero-passage-column--tablet {
+    position: relative;
+    inset: auto;
+    top: auto;
+    bottom: auto;
+    height: auto;
+    width: 100%;
+    max-width: none;
+    padding-left: clamp(1.25rem, 5vw, 2.5rem);
+    padding-right: 1rem;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+
+.hero-headline-door {
+    position: relative;
+    width: 100%;
+}
+
+/* Headline door — no bottom fade; sill must meet the title baseline */
+.hero-headline-door .hero-door-frame {
+    mask-image: none;
+    -webkit-mask-image: none;
+}
+
+@media (max-width: 767px) {
+    .hero-headline-door .hero-door-frame--mobile {
+        left: 50%;
+        bottom: 0;
+        transform: translate(-50%, 0.65rem);
+    }
 }
 
 .hero-door-frame {

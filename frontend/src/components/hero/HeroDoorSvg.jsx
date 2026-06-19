@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 export default function HeroDoorSvg({ className = '' }) {
     return (
         <motion.div className={className} aria-hidden>
-            <svg viewBox="0 0 320 500" className="h-full w-full" fill="none" preserveAspectRatio="xMidYMin meet">
+            <svg viewBox="0 0 320 480" className="h-full w-full" fill="none" preserveAspectRatio="xMidYMax meet">
                 <defs>
                     <linearGradient id="heroDoorGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="hsl(146 50% 36% / 0.18)" />

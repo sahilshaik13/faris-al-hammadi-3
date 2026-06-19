@@ -27,6 +27,15 @@
     overflow: hidden;
 }
 
+/* Retreat — content taller than one screen; avoid clipping gallery on small viewports */
+@media (max-width: 767px) {
+    .scene.scene-retreat {
+        height: auto;
+        min-height: var(--app-vh, 100vh);
+        overflow: visible;
+    }
+}
+
 /* --- TABLET (768px–1023px) --- */
 @media (min-width: 768px) and (max-width: 1023px) {
     .scene,

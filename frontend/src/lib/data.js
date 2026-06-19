@@ -3,7 +3,9 @@
 // Real images are deferred — placeholders are scene-tagged.
 // ------------------------------------------------------------------
 
-export const programs = [
+export const CALENDLY_URL = 'https://calendly.com/continuumlabsai/one-on-one-consult';
+
+export const classes = [
     {
         id: 1,
         number: '01 / 05',
@@ -67,11 +69,14 @@ export const programs = [
             'Advanced tactical and spiritual leadership class coming next quarter.',
         tags: ['Coming Soon'],
         tone: 'tone-outdoor',
-        imageLabel: 'retreat_program',
+        imageLabel: 'retreat_class',
         accent: 'sage',
         comingSoon: true,
     },
 ];
+
+/** Hero fullscreen background — independent from the active carousel card image. */
+export const heroBackgroundOrder = [2, 4, 0, 1, 3];
 
 export const methodSteps = [
     {
@@ -100,33 +105,42 @@ export const methodSteps = [
     },
 ];
 
+export const retreatSection = {
+    badge: 'Beyond the Screen',
+    title: 'RETREAT',
+    titleAccent: 'WITH FARIS.',
+    arabic: 'خلوة مع فارس',
+    description:
+        'Leave the noise behind. Four days of archery, camping, training, and horsemanship — built to forge discipline, brotherhood, and a man who leads by example.',
+};
+
 export const retreatGallery = [
     {
-        title: 'Leadership',
-        subtitle: 'Navigate challenges with clarity and conviction',
-        imageLabel: 'Image 15 — Quran reading',
-        tone: 'tone-scholar',
+        title: 'Archery',
+        subtitle: 'Steady aim. Calm mind. Conviction under pressure.',
+        imageLabel: 'retreat_archery',
+        alt: 'Archery at the Al-Qudwah retreat',
         objectPosition: 'center',
     },
     {
-        title: 'Self-Reliance',
-        subtitle: 'Build unshakeable confidence from within',
-        imageLabel: 'Image 14 — Thobe portrait',
-        tone: 'tone-scholar',
-        objectPosition: 'center 20%',
+        title: 'Camping',
+        subtitle: 'Brotherhood under the open sky — unplugged and intentional.',
+        imageLabel: 'retreat_camping',
+        alt: 'Camping at the Al-Qudwah retreat',
+        objectPosition: 'center',
     },
     {
-        title: 'Brotherhood',
-        subtitle: 'Form bonds that last a lifetime',
-        imageLabel: 'Image 13 — Retreat at dusk (sky)',
-        tone: 'tone-outdoor',
-        objectPosition: 'center 65%',
+        title: 'Strength Training',
+        subtitle: 'Build the body that carries your values into every arena.',
+        imageLabel: 'retreat_gym',
+        alt: 'Strength training at the Al-Qudwah retreat',
+        objectPosition: 'center',
     },
     {
-        title: 'Values in Action',
-        subtitle: 'Live your beliefs, not just preach them',
-        imageLabel: 'Image 13 — Rowing → outdoor',
-        tone: 'tone-outdoor',
+        title: 'Horsemanship',
+        subtitle: 'Lead with control, mercy, and confidence.',
+        imageLabel: 'retreat_horse',
+        alt: 'Horsemanship at the Al-Qudwah retreat',
         objectPosition: 'center',
     },
 ];
@@ -182,9 +196,8 @@ export const sceneList = [
     { id: 2, name: 'The Duality' },
     { id: 3, name: 'The Retreat' },
     { id: 4, name: 'The Words' },
-    { id: 5, name: 'The Programs' },
+    { id: 5, name: 'The Classes' },
     { id: 6, name: 'The Method' },
     { id: 7, name: 'The Voices' },
-    { id: 8, name: 'Build the Man' },
-    { id: 9, name: 'Connect' },
+    { id: 8, name: 'Connect' },
 ];
