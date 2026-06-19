@@ -60,7 +60,7 @@ module.exports = async function handler(req, res) {
 
     try {
         const courses = await loadWebsiteCourses(getLmsApiBase());
-        res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
+        res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
         return res.status(200).json(courses);
     } catch (err) {
         const message = err instanceof Error ? err.message : 'Failed to load courses';

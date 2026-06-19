@@ -4,8 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Placeholder from '@/components/Placeholder';
 import {
     countToWord,
-    fetchWebsiteCourses,
     getCourseGuestUrl,
+    getWebsiteCoursesSnapshot,
+    loadWebsiteCourses,
     splitCourseTitle,
 } from '@/lib/lmsCourses';
 import { getViewportHeight } from '@/lib/stableViewport';
@@ -23,8 +24,9 @@ export const Scene4Classes = () => {
     const timelineRef = useRef(null);
     const bp = useBreakpoint();
 
-    const [courses, setCourses] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const initialCourses = getWebsiteCoursesSnapshot() ?? [];
+    const [courses, setCourses] = useState(initialCourses);
+    const [loading, setLoading] = useState(initialCourses.length === 0);
     const [fetchError, setFetchError] = useState('');
 
     const activeCount = courses.length;
@@ -33,22 +35,25 @@ export const Scene4Classes = () => {
     useEffect(() => {
         let cancelled = false;
 
-        fetchWebsiteCourses()
-            .then((items) => {
+        const hydrate = async () => {
+            try {
+                const items = await loadWebsiteCourses({
+                    silent: initialCourses.length > 0,
+                });
                 if (!cancelled) {
                     setCourses(items);
                     setFetchError('');
                 }
-            })
-            .catch((err) => {
-                if (!cancelled) {
-                    setCourses([]);
+            } catch (err) {
+                if (!cancelled && courses.length === 0) {
                     setFetchError(err instanceof Error ? err.message : 'Could not load courses');
                 }
-            })
-            .finally(() => {
+            } finally {
                 if (!cancelled) setLoading(false);
-            });
+            }
+        };
+
+        void hydrate();
 
         return () => {
             cancelled = true;

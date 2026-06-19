@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { criticalImageAssets } from '@/lib/images';
+import { preloadWebsiteCourses } from '@/lib/website-courses';
 
 const WARM_KEY = 'alq_assets_warmed_v1';
 
@@ -18,7 +19,6 @@ export const useStartupPreload = () => {
         let cancelled = false;
 
         const run = async () => {
-            // FIX: Use sessionStorage instead of localStorage for security
             const wasWarmed = sessionStorage.getItem(WARM_KEY) === '1';
             const minDelay = wasWarmed ? 240 : 700;
             const delayPromise = new Promise((r) => setTimeout(r, minDelay));
@@ -32,8 +32,10 @@ export const useStartupPreload = () => {
             );
 
             const fontReady = document.fonts?.ready ?? Promise.resolve();
+            const coursesPreload = preloadWebsiteCourses().catch(() => []);
 
-            await Promise.all([delayPromise, imagePreload, fontReady]);
+            await Promise.all([delayPromise, imagePreload, fontReady, coursesPreload]);
+
             criticalImageAssets.forEach((src) =>
                 window.__alqRuntimeCache.images.add(src),
             );
