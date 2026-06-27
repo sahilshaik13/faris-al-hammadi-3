@@ -1,9 +1,14 @@
 import { DEFAULT_CACHE_TTL_MS, readLocalCache, writeLocalCache } from '@/lib/local-cache';
+import {
+    applyWebsiteCourseThumbnails,
+    getCourseThumbnailPoolSnapshot,
+    loadCourseThumbnailPool,
+} from '@/lib/course-thumbnails';
 
 const CACHE_KEY = 'alq:website-courses';
 const STATIC_COURSES_URL = '/courses.json';
 
-/** @typedef {{ id: string, title: string, thumbnail_url?: string | null }} WebsiteCourse */
+/** @typedef {{ id: string, title: string, display_thumbnail_url?: string | null }} WebsiteCourse */
 
 /** @param {unknown[]} published */
 export function pickWebsiteCourses(published) {
@@ -43,6 +48,12 @@ async function parseJsonResponse(response) {
     return JSON.parse(text);
 }
 
+function withDisplayThumbnails(courses) {
+    const pool = getCourseThumbnailPoolSnapshot();
+    if (!pool?.length) return courses;
+    return applyWebsiteCourseThumbnails(courses, pool);
+}
+
 /** @returns {WebsiteCourse[] | null} */
 export function getWebsiteCoursesSnapshot() {
     if (window.__alqRuntimeCache?.courses?.length) {
@@ -51,8 +62,9 @@ export function getWebsiteCoursesSnapshot() {
 
     const cached = readLocalCache(CACHE_KEY, DEFAULT_CACHE_TTL_MS);
     if (cached?.data?.length) {
-        setRuntimeCourses(cached.data);
-        return cached.data;
+        const decorated = withDisplayThumbnails(cached.data);
+        setRuntimeCourses(decorated);
+        return decorated;
     }
 
     return null;
@@ -114,7 +126,7 @@ const preloadImage = (src) =>
 
 /** @param {WebsiteCourse[]} courses */
 async function preloadCourseThumbnails(courses) {
-    const urls = courses.map((course) => course.thumbnail_url).filter(Boolean);
+    const urls = courses.map((course) => course.display_thumbnail_url).filter(Boolean);
     if (!urls.length) return;
 
     window.__alqRuntimeCache = window.__alqRuntimeCache ?? { images: new Set() };
@@ -129,6 +141,11 @@ async function preloadCourseThumbnails(courses) {
     );
 }
 
+async function decorateCourses(courses) {
+    const pool = await loadCourseThumbnailPool();
+    return applyWebsiteCourseThumbnails(courses, pool);
+}
+
 /**
  * Load website courses: static CDN first, then API revalidation.
  * @param {{ silent?: boolean }} [options]
@@ -139,29 +156,30 @@ export async function loadWebsiteCourses(options = {}) {
     const cached = readWebsiteCoursesCache();
 
     if (cached && !silent) {
-        setRuntimeCourses(cached.data);
+        setRuntimeCourses(withDisplayThumbnails(cached.data));
     }
 
     // 1. Try static CDN snapshot (instant, no serverless)
     try {
         const staticCourses = await fetchFromStatic();
         if (staticCourses.length > 0) {
+            const decorated = await decorateCourses(staticCourses);
             writeLocalCache(CACHE_KEY, staticCourses);
-            setRuntimeCourses(staticCourses);
+            setRuntimeCourses(decorated);
 
             // Revalidate in background without blocking UI
             if (!silent) {
                 void fetchFromProxy()
-                    .then((fresh) => {
+                    .then(async (fresh) => {
                         if (fresh.length > 0) {
                             writeLocalCache(CACHE_KEY, fresh);
-                            setRuntimeCourses(fresh);
+                            setRuntimeCourses(await decorateCourses(fresh));
                         }
                     })
                     .catch(() => undefined);
             }
 
-            return staticCourses;
+            return decorated;
         }
     } catch (_) {
         // Fall through to proxy
@@ -170,13 +188,15 @@ export async function loadWebsiteCourses(options = {}) {
     // 2. Fallback to API proxy
     try {
         const courses = await fetchFromProxy();
+        const decorated = await decorateCourses(courses);
         writeLocalCache(CACHE_KEY, courses);
-        setRuntimeCourses(courses);
-        return courses;
+        setRuntimeCourses(decorated);
+        return decorated;
     } catch (err) {
         if (cached?.data?.length) {
-            setRuntimeCourses(cached.data);
-            return cached.data;
+            const decorated = withDisplayThumbnails(cached.data);
+            setRuntimeCourses(decorated);
+            return decorated;
         }
         throw err;
     }
@@ -184,6 +204,8 @@ export async function loadWebsiteCourses(options = {}) {
 
 /** Preload during the startup loading screen. */
 export async function preloadWebsiteCourses() {
+    await loadCourseThumbnailPool();
+
     const cached = readWebsiteCoursesCache();
 
     if (cached && !cached.stale) {

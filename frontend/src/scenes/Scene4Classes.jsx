@@ -291,7 +291,7 @@ const ClassCard = ({ course, index }) => {
     const cardNum = String(index + 1).padStart(2, '0');
     const { primary, secondary } = splitCourseTitle(course.title);
     const href = getCourseGuestUrl(course.id);
-    const hasThumbnail = Boolean(course.thumbnail_url);
+    const hasThumbnail = Boolean(course.display_thumbnail_url);
 
     return (
         <a
@@ -307,7 +307,7 @@ const ClassCard = ({ course, index }) => {
                 {hasThumbnail ? (
                     <>
                         <img
-                            src={course.thumbnail_url}
+                            src={course.display_thumbnail_url}
                             alt=""
                             loading="lazy"
                             decoding="async"

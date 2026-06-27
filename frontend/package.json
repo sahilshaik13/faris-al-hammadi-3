@@ -60,7 +60,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "prebuild": "node scripts/fetch-courses.mjs",
+    "prebuild": "node scripts/fetch-courses.mjs && node scripts/fetch-thumbnail-pool.mjs",
     "build": "craco build",
     "test": "craco test",
     "postinstall": "patch-package",
