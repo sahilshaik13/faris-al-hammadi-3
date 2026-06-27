@@ -5,7 +5,7 @@ const { fetchCourseThumbnailPool } = require('./supabase-thumbnails');
 
 let snapshot;
 try {
-    snapshot = require('./course-thumbnails-pool.json');
+    snapshot = require('./course-thumbnails-snapshot.json');
 } catch (_) {
     snapshot = [];
 }

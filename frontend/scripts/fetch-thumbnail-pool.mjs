@@ -12,7 +12,7 @@ const root = join(__dirname, '..');
 function readExistingPool() {
     const paths = [
         join(root, 'public', 'course-thumbnails-pool.json'),
-        join(root, 'api', 'course-thumbnails-pool.json'),
+        join(root, 'api', 'course-thumbnails-snapshot.json'),
     ];
     for (const p of paths) {
         if (!existsSync(p)) continue;
@@ -43,7 +43,7 @@ async function main() {
 
     const payload = JSON.stringify(pool, null, 2);
     writeFileSync(join(root, 'public', 'course-thumbnails-pool.json'), payload);
-    writeFileSync(join(root, 'api', 'course-thumbnails-pool.json'), payload);
+    writeFileSync(join(root, 'api', 'course-thumbnails-snapshot.json'), payload);
     console.log(`[fetch-thumbnail-pool] Wrote course-thumbnails-pool.json (${source})`);
 }
 
