@@ -1,6 +1,7 @@
 import { DEFAULT_CACHE_TTL_MS, readLocalCache, writeLocalCache } from '@/lib/local-cache';
 
 const CACHE_KEY = 'alq:website-courses';
+const STATIC_COURSES_URL = '/courses.json';
 
 /** @typedef {{ id: string, title: string, thumbnail_url?: string | null }} WebsiteCourse */
 
@@ -24,6 +25,24 @@ function setRuntimeCourses(courses) {
     window.__alqRuntimeCache.courses = courses;
 }
 
+function parseCoursePayload(data) {
+    if (Array.isArray(data)) {
+        return data;
+    }
+    if (data?.courses && Array.isArray(data.courses)) {
+        return data.courses;
+    }
+    return [];
+}
+
+async function parseJsonResponse(response) {
+    const text = await response.text();
+    if (!text || text.trimStart().startsWith('<')) {
+        throw new Error('Received HTML instead of course data');
+    }
+    return JSON.parse(text);
+}
+
 /** @returns {WebsiteCourse[] | null} */
 export function getWebsiteCoursesSnapshot() {
     if (window.__alqRuntimeCache?.courses?.length) {
@@ -43,37 +62,41 @@ export function readWebsiteCoursesCache() {
     return readLocalCache(CACHE_KEY, DEFAULT_CACHE_TTL_MS);
 }
 
-async function fetchFromProxy() {
-    const response = await fetch('/api/lms-courses', {
-        method: 'GET',
+/** Load from static CDN snapshot (baked at build time). */
+async function fetchFromStatic() {
+    const response = await fetch(STATIC_COURSES_URL, {
         headers: { Accept: 'application/json' },
     });
 
     if (!response.ok) {
-        throw new Error(`Failed to load courses (${response.status})`);
+        throw new Error(`Static courses unavailable (${response.status})`);
     }
 
-    const text = await response.text();
+    const data = await parseJsonResponse(response);
+    return parseCoursePayload(data);
+}
 
-    // Guard against HTML responses (e.g. from misconfigured SPA fallback)
-    if (!text || text.trimStart().startsWith('<')) {
-        throw new Error('Received HTML instead of course data');
+/** Background revalidation via serverless proxy. */
+async function fetchFromProxy() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+
+    try {
+        const response = await fetch('/api/lms-courses', {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+            signal: controller.signal,
+        });
+
+        if (!response.ok) {
+            throw new Error(`Failed to load courses (${response.status})`);
+        }
+
+        const data = await parseJsonResponse(response);
+        return parseCoursePayload(data);
+    } finally {
+        clearTimeout(timer);
     }
-
-    const data = JSON.parse(text);
-    if (Array.isArray(data)) {
-        return data;
-    }
-
-    if (data && data.courses && Array.isArray(data.courses)) {
-        return data.courses;
-    }
-
-    if (data?.error) {
-        throw new Error(String(data.error));
-    }
-
-    return [];
 }
 
 const preloadImage = (src) =>
@@ -107,7 +130,7 @@ async function preloadCourseThumbnails(courses) {
 }
 
 /**
- * Load website courses through the same-origin proxy (never calls the LMS API from the browser).
+ * Load website courses: static CDN first, then API revalidation.
  * @param {{ silent?: boolean }} [options]
  * @returns {Promise<WebsiteCourse[]>}
  */
@@ -119,6 +142,32 @@ export async function loadWebsiteCourses(options = {}) {
         setRuntimeCourses(cached.data);
     }
 
+    // 1. Try static CDN snapshot (instant, no serverless)
+    try {
+        const staticCourses = await fetchFromStatic();
+        if (staticCourses.length > 0) {
+            writeLocalCache(CACHE_KEY, staticCourses);
+            setRuntimeCourses(staticCourses);
+
+            // Revalidate in background without blocking UI
+            if (!silent) {
+                void fetchFromProxy()
+                    .then((fresh) => {
+                        if (fresh.length > 0) {
+                            writeLocalCache(CACHE_KEY, fresh);
+                            setRuntimeCourses(fresh);
+                        }
+                    })
+                    .catch(() => undefined);
+            }
+
+            return staticCourses;
+        }
+    } catch (_) {
+        // Fall through to proxy
+    }
+
+    // 2. Fallback to API proxy
     try {
         const courses = await fetchFromProxy();
         writeLocalCache(CACHE_KEY, courses);
