@@ -195,6 +195,21 @@ html.lenis body {
     overflow: hidden;
 }
 
+/* GPU acceleration for scroll-driven animations */
+.scene-pinned,
+.pin-spacer,
+[style*="translate"] {
+    will-change: transform;
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.scene {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
 /* Hero background vignette — gradient only (no live backdrop-filter) */
 .hero-bg-vignette {
     background: linear-gradient(

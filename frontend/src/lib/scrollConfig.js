@@ -24,15 +24,14 @@ export function getLenisOptions() {
         };
     }
     return {
-        lerp: mobile ? 0.1 : 0.14,
-        duration: mobile ? 0.75 : 0.85,
+        lerp: mobile ? 0.12 : 0.1,
+        duration: mobile ? 1.0 : 1.2,
         smoothWheel: true,
         smoothTouch: false,
-        /* Mobile: route touch through Lenis so ScrollTrigger pin/scrub stays in sync */
         syncTouch: mobile,
-        syncTouchLerp: 0.075,
-        wheelMultiplier: 1,
-        touchMultiplier: mobile ? 1 : 1.2,
+        syncTouchLerp: 0.065,
+        wheelMultiplier: mobile ? 1 : 1,
+        touchMultiplier: mobile ? 1.8 : 1.2,
     };
 }
 
@@ -57,6 +56,5 @@ export function bindLenisToScrollTrigger(lenis, ScrollTrigger) {
     const raf = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
-    gsap.ticker.fps(60);
     return raf;
 }
