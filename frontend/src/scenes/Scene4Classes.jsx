@@ -34,18 +34,19 @@ export const Scene4Classes = () => {
 
     useEffect(() => {
         let cancelled = false;
+        const hadCachedCourses = (getWebsiteCoursesSnapshot() ?? []).length > 0;
 
         const hydrate = async () => {
             try {
                 const items = await loadWebsiteCourses({
-                    silent: initialCourses.length > 0,
+                    silent: hadCachedCourses,
                 });
                 if (!cancelled) {
                     setCourses(items);
                     setFetchError('');
                 }
             } catch (err) {
-                if (!cancelled && courses.length === 0) {
+                if (!cancelled && !hadCachedCourses) {
                     setFetchError(err instanceof Error ? err.message : 'Could not load courses');
                 }
             } finally {
