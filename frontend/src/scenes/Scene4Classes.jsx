@@ -59,7 +59,7 @@ export const Scene4Classes = () => {
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         const section = sectionRef.current;
