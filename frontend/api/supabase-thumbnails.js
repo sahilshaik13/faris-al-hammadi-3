@@ -1,16 +1,13 @@
-import { readFileSync } from 'fs';
-import { dirname, join } from 'path';
-import { fileURLToPath } from 'url';
-import { createClient } from '@supabase/supabase-js';
+const { readFileSync, existsSync } = require('fs');
+const { join } = require('path');
+const { createClient } = require('@supabase/supabase-js');
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = join(__dirname, '..');
-
-export const COURSE_THUMBNAILS_BUCKET = 'course-thumbnails';
+const COURSE_THUMBNAILS_BUCKET = 'course-thumbnails';
 const IMAGE_EXT = /\.(jpg|jpeg|png|webp|gif|svg)$/i;
 
-function loadEnv() {
-    const envPath = join(root, '.env');
+function loadEnvFile() {
+    const envPath = join(__dirname, '..', '.env');
+    if (!existsSync(envPath)) return {};
     try {
         return Object.fromEntries(
             readFileSync(envPath, 'utf8')
@@ -34,19 +31,22 @@ function loadEnv() {
     }
 }
 
-export function getSupabaseConfig() {
-    const env = { ...loadEnv(), ...process.env };
-    const url = env.REACT_APP_SUPABASE_URL || env.SUPABASE_URL;
-    const key = env.SUPABASE_SERVICE_ROLE_KEY || env.REACT_APP_SUPABASE_ANON_KEY;
+function getSupabaseConfig() {
+    const env = { ...loadEnvFile(), ...process.env };
+    const url = env.SUPABASE_URL || env.REACT_APP_SUPABASE_URL;
+    const key =
+        env.SUPABASE_SERVICE_ROLE_KEY ||
+        env.SUPABASE_SERVICE_KEY ||
+        env.REACT_APP_SUPABASE_ANON_KEY;
     return { url, key };
 }
 
-export function getCourseThumbnailPublicUrl(supabaseUrl, objectPath) {
+function getCourseThumbnailPublicUrl(supabaseUrl, objectPath) {
     const path = objectPath.replace(/^\//, '');
     return `${supabaseUrl.replace(/\/$/, '')}/storage/v1/object/public/${COURSE_THUMBNAILS_BUCKET}/${path}`;
 }
 
-export async function listCourseThumbnailPaths(supabase, prefix = '') {
+async function listCourseThumbnailPaths(supabase, prefix = '') {
     const { data, error } = await supabase.storage
         .from(COURSE_THUMBNAILS_BUCKET)
         .list(prefix, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
@@ -71,7 +71,7 @@ export async function listCourseThumbnailPaths(supabase, prefix = '') {
     return paths;
 }
 
-export async function fetchCourseThumbnailPool() {
+async function fetchCourseThumbnailPool() {
     const { url, key } = getSupabaseConfig();
     if (!url || !key) {
         throw new Error('Missing Supabase credentials');
@@ -83,3 +83,9 @@ export async function fetchCourseThumbnailPool() {
 
     return paths.map((path) => getCourseThumbnailPublicUrl(url, path));
 }
+
+module.exports = {
+    COURSE_THUMBNAILS_BUCKET,
+    getSupabaseConfig,
+    fetchCourseThumbnailPool,
+};

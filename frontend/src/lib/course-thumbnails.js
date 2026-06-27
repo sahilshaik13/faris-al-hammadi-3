@@ -1,9 +1,7 @@
-import { supabase, isSupabaseStorageConfigured } from '@/lib/supabaseStorage';
-
 const POOL_CACHE_KEY = 'alq:course-thumbnail-pool';
-const POOL_URL = '/course-thumbnails-pool.json';
+const STATIC_POOL_URL = '/course-thumbnails-pool.json';
+const API_POOL_URL = '/api/course-thumbnails-pool';
 const POOL_TTL_MS = 24 * 60 * 60 * 1000;
-const IMAGE_EXT = /\.(jpg|jpeg|png|webp|gif|svg)$/i;
 
 let memoryPool = null;
 let loadPromise = null;
@@ -32,44 +30,46 @@ function writeCachedPool(urls) {
     }
 }
 
-async function listImagesRecursive(prefix = '') {
-    if (!supabase) return [];
-
-    const { data, error } = await supabase.storage
-        .from('course-thumbnails')
-        .list(prefix, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
-
-    if (error) throw error;
-
-    const urls = [];
-    const base = process.env.REACT_APP_SUPABASE_URL?.replace(/\/$/, '');
-
-    for (const item of data || []) {
-        const path = prefix ? `${prefix}/${item.name}` : item.name;
-        const isFolder = item.id == null && !IMAGE_EXT.test(item.name);
-
-        if (isFolder) {
-            urls.push(...(await listImagesRecursive(path)));
-        } else if (IMAGE_EXT.test(item.name) && base) {
-            urls.push(`${base}/storage/v1/object/public/course-thumbnails/${path}`);
-        }
+async function parsePoolResponse(response) {
+    const text = await response.text();
+    if (!text || text.trimStart().startsWith('<')) {
+        throw new Error('Received HTML instead of thumbnail pool');
     }
 
-    return urls;
+    const data = JSON.parse(text);
+    if (Array.isArray(data)) {
+        return data.filter(Boolean);
+    }
+    if (Array.isArray(data?.urls)) {
+        return data.urls.filter(Boolean);
+    }
+    return [];
 }
 
 async function fetchStaticPool() {
-    const response = await fetch(POOL_URL, { headers: { Accept: 'application/json' } });
+    const response = await fetch(STATIC_POOL_URL, { headers: { Accept: 'application/json' } });
     if (!response.ok) {
-        throw new Error(`Thumbnail pool unavailable (${response.status})`);
+        throw new Error(`Static pool unavailable (${response.status})`);
     }
+    return parsePoolResponse(response);
+}
 
-    const data = await response.json();
-    if (!Array.isArray(data)) {
-        throw new Error('Invalid thumbnail pool payload');
+async function fetchApiPool() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+
+    try {
+        const response = await fetch(API_POOL_URL, {
+            headers: { Accept: 'application/json' },
+            signal: controller.signal,
+        });
+        if (!response.ok) {
+            throw new Error(`API pool unavailable (${response.status})`);
+        }
+        return parsePoolResponse(response);
+    } finally {
+        clearTimeout(timer);
     }
-
-    return data.filter(Boolean);
 }
 
 async function loadPoolInternal() {
@@ -89,18 +89,15 @@ async function loadPoolInternal() {
         /* fall through */
     }
 
-    if (isSupabaseStorageConfigured && supabase) {
-        try {
-            const livePool = await listImagesRecursive();
-            livePool.sort((a, b) => a.localeCompare(b));
-            if (livePool.length > 0) {
-                memoryPool = livePool;
-                writeCachedPool(livePool);
-                return livePool;
-            }
-        } catch {
-            /* fall through */
+    try {
+        const apiPool = await fetchApiPool();
+        if (apiPool.length > 0) {
+            memoryPool = apiPool;
+            writeCachedPool(apiPool);
+            return apiPool;
         }
+    } catch {
+        /* fall through */
     }
 
     if (memoryPool?.length) {
@@ -134,7 +131,7 @@ export function getCourseThumbnailPoolSnapshot() {
 
 /**
  * Pick a thumbnail URL from the pool in cycle order.
- * @param {number} index - position in the course list (0-based)
+ * @param {number} index
  * @param {string[]} [pool]
  */
 export function getCycledCourseThumbnail(index, pool = memoryPool) {

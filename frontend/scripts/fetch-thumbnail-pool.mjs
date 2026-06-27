@@ -1,10 +1,10 @@
-/**
- * Pre-build: list course-thumbnails bucket and write static pool for the website.
- */
+import { createRequire } from 'module';
 import { writeFileSync, readFileSync, existsSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
-import { fetchCourseThumbnailPool } from './supabase-thumbnails.mjs';
+
+const require = createRequire(import.meta.url);
+const { fetchCourseThumbnailPool } = require('../api/supabase-thumbnails.js');
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');

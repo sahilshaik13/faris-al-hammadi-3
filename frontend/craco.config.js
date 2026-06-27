@@ -60,6 +60,11 @@ module.exports = {
                 void lmsHandler(req, res);
             });
 
+            const thumbnailsHandler = require('./api/course-thumbnails-pool');
+            devServer.app.get('/api/course-thumbnails-pool', (req, res) => {
+                void thumbnailsHandler(req, res);
+            });
+
             return result;
         };
 
