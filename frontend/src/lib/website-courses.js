@@ -47,20 +47,26 @@ async function fetchFromProxy() {
     const response = await fetch('/api/lms-courses', {
         method: 'GET',
         headers: { Accept: 'application/json' },
-        cache: 'no-store',
     });
 
     if (!response.ok) {
         throw new Error(`Failed to load courses (${response.status})`);
     }
 
-    const data = await response.json();
+    const text = await response.text();
+
+    // Guard against HTML responses (e.g. from misconfigured SPA fallback)
+    if (!text || text.trimStart().startsWith('<')) {
+        throw new Error('Received HTML instead of course data');
+    }
+
+    const data = JSON.parse(text);
     if (Array.isArray(data)) {
         return data;
     }
 
-    if (data && Array.isArray(data.error)) {
-        throw new Error(data.error.join(', '));
+    if (data && data.courses && Array.isArray(data.courses)) {
+        return data.courses;
     }
 
     if (data?.error) {
