@@ -21,7 +21,7 @@ const BUFFER_START = 0.88;
 const ATTR_START = 0.76;
 const ATTR_END = 0.84;
 const LINE_REVEAL_BLEND = 0.32;
-const PIN_SCROLL_VH = { mobile: 28, tablet: 32, desktop: 36 };
+const PIN_SCROLL_VH = { mobile: 280, tablet: 300, desktop: 300 };
 const totalLines = lines.length;
 const lineSegment = 1 / totalLines;
 
