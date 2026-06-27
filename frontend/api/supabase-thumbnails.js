@@ -56,16 +56,25 @@ async function listCourseThumbnailPaths(supabase, prefix = '') {
     }
 
     const paths = [];
+    const folders = [];
+    const files = [];
 
     for (const item of data || []) {
-        const path = prefix ? `${prefix}/${item.name}` : item.name;
         const isFolder = item.id == null && !IMAGE_EXT.test(item.name);
+        if (isFolder) folders.push(item);
+        else if (IMAGE_EXT.test(item.name)) files.push(item);
+    }
 
-        if (isFolder) {
-            paths.push(...(await listCourseThumbnailPaths(supabase, path)));
-        } else if (IMAGE_EXT.test(item.name)) {
-            paths.push(path);
-        }
+    for (const item of files) {
+        paths.push(prefix ? `${prefix}/${item.name}` : item.name);
+    }
+
+    folders.sort((a, b) => a.name.localeCompare(b.name));
+    const foldersToScan = prefix === '' ? folders.slice(1) : folders;
+
+    for (const item of foldersToScan) {
+        const path = prefix ? `${prefix}/${item.name}` : item.name;
+        paths.push(...(await listCourseThumbnailPaths(supabase, path)));
     }
 
     return paths;
