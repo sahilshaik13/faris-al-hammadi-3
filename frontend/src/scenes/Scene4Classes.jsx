@@ -36,8 +36,13 @@ export const Scene4Classes = () => {
     useEffect(() => {
         const snapshot = getWebsiteCoursesSnapshot() ?? [];
         if (snapshot.length > 0) {
+            setCourses(snapshot);
             setLoading(false);
-            void loadWebsiteCourses({ silent: true }).catch(() => undefined);
+            void loadWebsiteCourses({ silent: true })
+                .then((items) => {
+                    if (items.length > 0) setCourses(items);
+                })
+                .catch(() => undefined);
             return undefined;
         }
 
@@ -193,8 +198,12 @@ export const Scene4Classes = () => {
         };
 
         const tryBuild = () => {
-            if (buildTimeline() || attempts > 24) {
-                scheduleScrollTriggerRefresh(250);
+            if (buildTimeline()) {
+                ScrollTrigger.refresh();
+                return;
+            }
+            if (attempts > 24) {
+                scheduleScrollTriggerRefresh(0);
                 return;
             }
             attempts += 1;
@@ -222,7 +231,13 @@ export const Scene4Classes = () => {
         window.addEventListener('app-vh-change', scheduleRefresh);
         window.addEventListener('resize', scheduleRefresh);
 
+        // Cards/images may layout after first paint — retry pin timeline setup.
+        const rebuildSoon = setTimeout(refresh, 500);
+        const rebuildLater = setTimeout(refresh, 1400);
+
         return () => {
+            clearTimeout(rebuildSoon);
+            clearTimeout(rebuildLater);
             if (refreshTimer) clearTimeout(refreshTimer);
             resizeObserver.disconnect();
             window.removeEventListener('app-vh-change', scheduleRefresh);
