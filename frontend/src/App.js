@@ -2,7 +2,7 @@ import "@/App.css";
 import "@/index.css";
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 import AlQudwahReel from "@/pages/AlQudwahReel";
 import { Toaster } from "@/components/ui/sonner";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -13,12 +13,7 @@ function App() {
 
     useEffect(() => {
         if (!ready) return;
-        const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-        const t = setTimeout(() => ScrollTrigger.refresh(), 600);
-        return () => {
-            cancelAnimationFrame(id);
-            clearTimeout(t);
-        };
+        scheduleScrollTriggerRefresh(120);
     }, [ready]);
 
     return (

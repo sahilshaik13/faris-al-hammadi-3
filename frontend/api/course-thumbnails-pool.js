@@ -7,10 +7,14 @@ let snapshot;
 try {
     snapshot = require('./course-thumbnails-snapshot.json');
 } catch (_) {
-    snapshot = [];
+    snapshot = {};
 }
 
 const CACHE_HEADERS = 'public, s-maxage=86400, stale-while-revalidate=604800';
+
+function hasPoolEntries(pool) {
+    return pool && typeof pool === 'object' && !Array.isArray(pool) && Object.keys(pool).length > 0;
+}
 
 module.exports = async function handler(req, res) {
     if (req.method !== 'GET') {
@@ -19,7 +23,7 @@ module.exports = async function handler(req, res) {
 
     try {
         const pool = await fetchCourseThumbnailPool();
-        if (pool.length > 0) {
+        if (hasPoolEntries(pool)) {
             res.setHeader('Cache-Control', CACHE_HEADERS);
             res.setHeader('Content-Type', 'application/json');
             res.setHeader('X-Thumbnail-Source', 'supabase');
@@ -29,12 +33,12 @@ module.exports = async function handler(req, res) {
         /* fall through to bundled snapshot */
     }
 
-    if (Array.isArray(snapshot) && snapshot.length > 0) {
+    if (hasPoolEntries(snapshot)) {
         res.setHeader('Cache-Control', CACHE_HEADERS);
         res.setHeader('Content-Type', 'application/json');
         res.setHeader('X-Thumbnail-Source', 'snapshot');
         return res.status(200).json(snapshot);
     }
 
-    return res.status(502).json({ error: 'No thumbnails available', urls: [] });
+    return res.status(502).json({ error: 'No thumbnails available', pool: {} });
 };

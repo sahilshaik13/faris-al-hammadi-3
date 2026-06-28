@@ -8,6 +8,7 @@ import {
     getLenisOptions,
     prefersReducedMotion,
 } from '@/lib/scrollConfig';
+import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 
 import Navigation from '@/components/Navigation';
 import SceneIndicator from '@/components/SceneIndicator';
@@ -36,16 +37,13 @@ export default function AlQudwahReel() {
 
         window.__lenis = lenis;
 
-        const refreshSoon = setTimeout(() => ScrollTrigger.refresh(), 100);
-        const refreshLater = setTimeout(() => ScrollTrigger.refresh(), 800);
+        scheduleScrollTriggerRefresh(200);
 
-        const onVhChange = () => ScrollTrigger.refresh();
+        const onVhChange = () => scheduleScrollTriggerRefresh(200);
         window.addEventListener('app-vh-change', onVhChange);
 
         return () => {
             window.removeEventListener('app-vh-change', onVhChange);
-            clearTimeout(refreshSoon);
-            clearTimeout(refreshLater);
             gsap.ticker.remove(raf);
             lenis.destroy();
             delete window.__lenis;

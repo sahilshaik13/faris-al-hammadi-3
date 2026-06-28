@@ -18,12 +18,14 @@ function readExistingPool() {
         if (!existsSync(p)) continue;
         try {
             const data = JSON.parse(readFileSync(p, 'utf8'));
-            if (Array.isArray(data) && data.length > 0) return data;
+            if (data && typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length > 0) {
+                return data;
+            }
         } catch {
             /* ignore */
         }
     }
-    return [];
+    return {};
 }
 
 async function main() {
@@ -32,12 +34,14 @@ async function main() {
 
     try {
         pool = await fetchCourseThumbnailPool();
-        console.log(`[fetch-thumbnail-pool] Found ${pool.length} image(s) in course-thumbnails`);
+        console.log(
+            `[fetch-thumbnail-pool] Found ${Object.keys(pool).length} image(s) in course-thumbnails/courses`,
+        );
     } catch (err) {
         pool = readExistingPool();
         source = 'snapshot';
         console.warn(
-            `[fetch-thumbnail-pool] Supabase unavailable (${err.message}), using existing pool (${pool.length} images)`,
+            `[fetch-thumbnail-pool] Supabase unavailable (${err.message}), using existing pool (${Object.keys(pool).length} images)`,
         );
     }
 

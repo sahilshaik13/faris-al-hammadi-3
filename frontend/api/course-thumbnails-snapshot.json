@@ -1,7 +1,5 @@
-[
-  "https://rwjpmdjlhiczrxbeaimr.supabase.co/storage/v1/object/public/course-thumbnails/6bf59d46-7036-4597-8574-eb5f2c30ee96/45ffc106-78fa-4d86-ac95-c4940f08e252.png",
-  "https://rwjpmdjlhiczrxbeaimr.supabase.co/storage/v1/object/public/course-thumbnails/6bf59d46-7036-4597-8574-eb5f2c30ee96/8a807d45-aaca-4de1-97a3-f68b0db60be4.png",
-  "https://rwjpmdjlhiczrxbeaimr.supabase.co/storage/v1/object/public/course-thumbnails/bb424c95-2ce8-4939-835a-fdfb7c7a11cc/c574a224-1be7-4d73-a333-e85a5ae2e4ae.png",
-  "https://rwjpmdjlhiczrxbeaimr.supabase.co/storage/v1/object/public/course-thumbnails/drafts/3b69d7ee-4964-4280-8ead-bd74112358db/b0e00fde-de8a-44a9-a095-d8d6aaacf967.png",
-  "https://rwjpmdjlhiczrxbeaimr.supabase.co/storage/v1/object/public/course-thumbnails/e258e032-b865-4764-a7be-debe7a9326fe/254852a9-92e1-4ef7-bf32-cfbee0233b8a.jpg"
-]
+{
+  "character-building": "https://rwjpmdjlhiczrxbeaimr.supabase.co/storage/v1/object/public/course-thumbnails/courses/character-building.png",
+  "life-skills": "https://rwjpmdjlhiczrxbeaimr.supabase.co/storage/v1/object/public/course-thumbnails/courses/life-skills.png",
+  "private-consult": "https://rwjpmdjlhiczrxbeaimr.supabase.co/storage/v1/object/public/course-thumbnails/courses/private-consult.png"
+}

@@ -1,11 +1,10 @@
-const { readFileSync, existsSync } = require('fs');
-const { join } = require('path');
-const { createClient } = require('@supabase/supabase-js');
-
 const COURSE_THUMBNAILS_BUCKET = 'course-thumbnails';
+const COURSES_FOLDER = 'courses';
 const IMAGE_EXT = /\.(jpg|jpeg|png|webp|gif|svg)$/i;
 
 function loadEnvFile() {
+    const { readFileSync, existsSync } = require('fs');
+    const { join } = require('path');
     const envPath = join(__dirname, '..', '.env');
     if (!existsSync(envPath)) return {};
     try {
@@ -46,55 +45,41 @@ function getCourseThumbnailPublicUrl(supabaseUrl, objectPath) {
     return `${supabaseUrl.replace(/\/$/, '')}/storage/v1/object/public/${COURSE_THUMBNAILS_BUCKET}/${path}`;
 }
 
-async function listCourseThumbnailPaths(supabase, prefix = '') {
-    const { data, error } = await supabase.storage
-        .from(COURSE_THUMBNAILS_BUCKET)
-        .list(prefix, { limit: 200, sortBy: { column: 'name', order: 'asc' } });
-
-    if (error) {
-        throw new Error(prefix ? `${prefix}: ${error.message}` : error.message);
-    }
-
-    const paths = [];
-    const folders = [];
-    const files = [];
-
-    for (const item of data || []) {
-        const isFolder = item.id == null && !IMAGE_EXT.test(item.name);
-        if (isFolder) folders.push(item);
-        else if (IMAGE_EXT.test(item.name)) files.push(item);
-    }
-
-    for (const item of files) {
-        paths.push(prefix ? `${prefix}/${item.name}` : item.name);
-    }
-
-    folders.sort((a, b) => a.name.localeCompare(b.name));
-    const foldersToScan = prefix === '' ? folders.slice(1) : folders;
-
-    for (const item of foldersToScan) {
-        const path = prefix ? `${prefix}/${item.name}` : item.name;
-        paths.push(...(await listCourseThumbnailPaths(supabase, path)));
-    }
-
-    return paths;
+function basenameFromFilename(name) {
+    return name.replace(/\.[^.]+$/i, '').toLowerCase();
 }
 
+/** @returns {Promise<Record<string, string>>} basename → public URL */
 async function fetchCourseThumbnailPool() {
     const { url, key } = getSupabaseConfig();
     if (!url || !key) {
         throw new Error('Missing Supabase credentials');
     }
 
+    const { createClient } = require('@supabase/supabase-js');
     const supabase = createClient(url, key);
-    const paths = await listCourseThumbnailPaths(supabase);
-    paths.sort((a, b) => a.localeCompare(b));
 
-    return paths.map((path) => getCourseThumbnailPublicUrl(url, path));
+    const { data, error } = await supabase.storage
+        .from(COURSE_THUMBNAILS_BUCKET)
+        .list(COURSES_FOLDER, { limit: 100, sortBy: { column: 'name', order: 'asc' } });
+
+    if (error) {
+        throw new Error(error.message);
+    }
+
+    const map = {};
+    for (const item of data || []) {
+        if (!IMAGE_EXT.test(item.name)) continue;
+        const keyName = basenameFromFilename(item.name);
+        map[keyName] = getCourseThumbnailPublicUrl(url, `${COURSES_FOLDER}/${item.name}`);
+    }
+
+    return map;
 }
 
 module.exports = {
     COURSE_THUMBNAILS_BUCKET,
+    COURSES_FOLDER,
     getSupabaseConfig,
     fetchCourseThumbnailPool,
 };

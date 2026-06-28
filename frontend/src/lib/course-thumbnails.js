@@ -3,27 +3,46 @@ const STATIC_POOL_URL = '/course-thumbnails-pool.json';
 const API_POOL_URL = '/api/course-thumbnails-pool';
 const POOL_TTL_MS = 24 * 60 * 60 * 1000;
 
+/** @type {Record<string, string> | null} */
 let memoryPool = null;
 let loadPromise = null;
+
+export function titleToThumbnailBasename(title) {
+    if (!title || typeof title !== 'string') return '';
+    return title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+}
+
+function normalizePool(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        return {};
+    }
+    return Object.fromEntries(
+        Object.entries(data).filter(([key, url]) => key && typeof url === 'string' && url.trim()),
+    );
+}
 
 function readCachedPool() {
     try {
         const raw = localStorage.getItem(POOL_CACHE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.urls) || parsed.urls.length === 0) return null;
-        if (Date.now() - parsed.at > POOL_TTL_MS) return null;
-        return parsed.urls;
+        const pool = normalizePool(parsed.pool ?? parsed.urls ?? parsed);
+        if (Object.keys(pool).length === 0) return null;
+        if (Date.now() - (parsed.at ?? 0) > POOL_TTL_MS) return null;
+        return pool;
     } catch {
         return null;
     }
 }
 
-function writeCachedPool(urls) {
+function writeCachedPool(pool) {
     try {
         localStorage.setItem(
             POOL_CACHE_KEY,
-            JSON.stringify({ at: Date.now(), urls }),
+            JSON.stringify({ at: Date.now(), pool }),
         );
     } catch {
         /* ignore quota errors */
@@ -35,15 +54,7 @@ async function parsePoolResponse(response) {
     if (!text || text.trimStart().startsWith('<')) {
         throw new Error('Received HTML instead of thumbnail pool');
     }
-
-    const data = JSON.parse(text);
-    if (Array.isArray(data)) {
-        return data.filter(Boolean);
-    }
-    if (Array.isArray(data?.urls)) {
-        return data.urls.filter(Boolean);
-    }
-    return [];
+    return normalizePool(JSON.parse(text));
 }
 
 async function fetchStaticPool() {
@@ -72,15 +83,40 @@ async function fetchApiPool() {
     }
 }
 
+async function revalidatePoolInBackground() {
+    try {
+        const staticPool = await fetchStaticPool();
+        if (Object.keys(staticPool).length > 0) {
+            memoryPool = staticPool;
+            writeCachedPool(staticPool);
+            return;
+        }
+    } catch {
+        /* fall through */
+    }
+
+    try {
+        const apiPool = await fetchApiPool();
+        if (Object.keys(apiPool).length > 0) {
+            memoryPool = apiPool;
+            writeCachedPool(apiPool);
+        }
+    } catch {
+        /* ignore */
+    }
+}
+
 async function loadPoolInternal() {
     const cached = readCachedPool();
-    if (cached?.length) {
+    if (cached && Object.keys(cached).length > 0) {
         memoryPool = cached;
+        void revalidatePoolInBackground();
+        return cached;
     }
 
     try {
         const staticPool = await fetchStaticPool();
-        if (staticPool.length > 0) {
+        if (Object.keys(staticPool).length > 0) {
             memoryPool = staticPool;
             writeCachedPool(staticPool);
             return staticPool;
@@ -91,7 +127,7 @@ async function loadPoolInternal() {
 
     try {
         const apiPool = await fetchApiPool();
-        if (apiPool.length > 0) {
+        if (Object.keys(apiPool).length > 0) {
             memoryPool = apiPool;
             writeCachedPool(apiPool);
             return apiPool;
@@ -100,17 +136,13 @@ async function loadPoolInternal() {
         /* fall through */
     }
 
-    if (memoryPool?.length) {
-        return memoryPool;
-    }
-
-    memoryPool = [];
+    memoryPool = memoryPool ?? {};
     return memoryPool;
 }
 
-/** @returns {Promise<string[]>} */
+/** @returns {Promise<Record<string, string>>} */
 export function loadCourseThumbnailPool() {
-    if (memoryPool?.length) {
+    if (memoryPool && Object.keys(memoryPool).length > 0) {
         return Promise.resolve(memoryPool);
     }
 
@@ -123,32 +155,32 @@ export function loadCourseThumbnailPool() {
     return loadPromise;
 }
 
-/** @returns {string[] | null} */
+/** @returns {Record<string, string> | null} */
 export function getCourseThumbnailPoolSnapshot() {
-    if (memoryPool?.length) return memoryPool;
+    if (memoryPool && Object.keys(memoryPool).length > 0) return memoryPool;
     return readCachedPool();
 }
 
 /**
- * Pick a thumbnail URL from the pool in cycle order.
- * @param {number} index
- * @param {string[]} [pool]
+ * Resolve thumbnail URL for a course title from the courses/ bucket map.
+ * @param {string} title
+ * @param {Record<string, string>} [pool]
  */
-export function getCycledCourseThumbnail(index, pool = memoryPool) {
-    if (!pool?.length) return null;
-    const safeIndex = Number.isFinite(index) && index >= 0 ? index : 0;
-    return pool[safeIndex % pool.length];
+export function getCourseThumbnailForTitle(title, pool = memoryPool) {
+    if (!pool) return null;
+    const key = titleToThumbnailBasename(title);
+    return (key && pool[key]) || null;
 }
 
 /**
- * Attach website-only display thumbnails (Supabase pool, not LMS).
+ * Attach display thumbnails matched by course title (courses/ folder in bucket).
  * @param {Array<{id: string, title: string}>} courses
- * @param {string[]} pool
+ * @param {Record<string, string>} pool
  */
 export function applyWebsiteCourseThumbnails(courses, pool) {
     if (!Array.isArray(courses)) return [];
-    return courses.map((course, index) => ({
+    return courses.map((course) => ({
         ...course,
-        display_thumbnail_url: getCycledCourseThumbnail(index, pool),
+        display_thumbnail_url: getCourseThumbnailForTitle(course.title, pool),
     }));
 }

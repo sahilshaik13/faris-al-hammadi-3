@@ -9,6 +9,7 @@ import {
     loadWebsiteCourses,
     splitCourseTitle,
 } from '@/lib/lmsCourses';
+import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 import { getViewportHeight } from '@/lib/stableViewport';
 import useBreakpoint from '@/hooks/useBreakpoint';
 
@@ -33,20 +34,24 @@ export const Scene4Classes = () => {
     const countWord = countToWord(activeCount);
 
     useEffect(() => {
+        const snapshot = getWebsiteCoursesSnapshot() ?? [];
+        if (snapshot.length > 0) {
+            setLoading(false);
+            void loadWebsiteCourses({ silent: true }).catch(() => undefined);
+            return undefined;
+        }
+
         let cancelled = false;
-        const hadCachedCourses = (getWebsiteCoursesSnapshot() ?? []).length > 0;
 
         const hydrate = async () => {
             try {
-                const items = await loadWebsiteCourses({
-                    silent: hadCachedCourses,
-                });
+                const items = await loadWebsiteCourses();
                 if (!cancelled) {
                     setCourses(items);
                     setFetchError('');
                 }
             } catch (err) {
-                if (!cancelled && !hadCachedCourses) {
+                if (!cancelled) {
                     setFetchError(err instanceof Error ? err.message : 'Could not load courses');
                 }
             } finally {
@@ -189,7 +194,7 @@ export const Scene4Classes = () => {
 
         const tryBuild = () => {
             if (buildTimeline() || attempts > 24) {
-                ScrollTrigger.refresh();
+                scheduleScrollTriggerRefresh(250);
                 return;
             }
             attempts += 1;
@@ -217,12 +222,7 @@ export const Scene4Classes = () => {
         window.addEventListener('app-vh-change', scheduleRefresh);
         window.addEventListener('resize', scheduleRefresh);
 
-        const refreshId = setTimeout(() => ScrollTrigger.refresh(), 500);
-        const refreshLate = setTimeout(() => ScrollTrigger.refresh(), 1400);
-
         return () => {
-            clearTimeout(refreshId);
-            clearTimeout(refreshLate);
             if (refreshTimer) clearTimeout(refreshTimer);
             resizeObserver.disconnect();
             window.removeEventListener('app-vh-change', scheduleRefresh);
