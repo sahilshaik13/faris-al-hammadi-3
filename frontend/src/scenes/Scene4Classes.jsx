@@ -1,7 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Placeholder from '@/components/Placeholder';
+import { withComingSoonThumbnails } from '@/lib/comingSoonCourses';
+import {
+    applyWebsiteCourseThumbnails,
+    getCourseThumbnailPoolSnapshot,
+    loadCourseThumbnailPool,
+} from '@/lib/course-thumbnails';
 import {
     countToWord,
     getCourseGuestUrl,
@@ -9,14 +15,16 @@ import {
     loadWebsiteCourses,
     splitCourseTitle,
 } from '@/lib/lmsCourses';
+import { HORIZONTAL_PIN_SCRUB } from '@/lib/scrollConfig';
 import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 import { getViewportHeight } from '@/lib/stableViewport';
 import useBreakpoint from '@/hooks/useBreakpoint';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HOLD_VH = { mobile: 0.06, tablet: 0.08, desktop: 0.08 };
-const BUFFER_VH = { mobile: 0.14, tablet: 0.1, desktop: 0.1 };
+const HOLD_VH = { mobile: 0.03, tablet: 0.04, desktop: 0.04 };
+/** Less scroll input for the same horizontal travel — keeps handoff to Path tighter. */
+const SCROLL_DISTANCE_RATIO = 0.55;
 
 export const Scene4Classes = () => {
     const sectionRef = useRef(null);
@@ -29,9 +37,27 @@ export const Scene4Classes = () => {
     const [courses, setCourses] = useState(initialCourses);
     const [loading, setLoading] = useState(initialCourses.length === 0);
     const [fetchError, setFetchError] = useState('');
+    const [thumbnailPool, setThumbnailPool] = useState(() => getCourseThumbnailPoolSnapshot() ?? {});
+
+    const comingSoon = useMemo(
+        () => withComingSoonThumbnails(thumbnailPool),
+        [thumbnailPool],
+    );
+    const displayCourses = useMemo(() => {
+        const live = applyWebsiteCourseThumbnails(courses, thumbnailPool);
+        return [...live, ...comingSoon];
+    }, [courses, comingSoon, thumbnailPool]);
 
     const activeCount = courses.length;
     const countWord = countToWord(activeCount);
+
+    useEffect(() => {
+        void loadCourseThumbnailPool()
+            .then((pool) => {
+                if (pool && Object.keys(pool).length > 0) setThumbnailPool(pool);
+            })
+            .catch(() => undefined);
+    }, []);
 
     useEffect(() => {
         const snapshot = getWebsiteCoursesSnapshot() ?? [];
@@ -85,37 +111,30 @@ export const Scene4Classes = () => {
             return 20;
         };
 
-        const getDistance = () => {
+        let cachedPinDistance = 0;
+
+        const measureDistance = () => {
+            gsap.set(track, { x: 0, force3D: true });
             void track.offsetWidth;
 
             const cards = track.querySelectorAll('[data-class-card]');
             const lastCard = cards[cards.length - 1];
-            const vw = window.innerWidth;
-            const rightPadding = getRightPadding();
-            const visibleRight = vw - rightPadding;
+            if (!lastCard) return 0;
 
-            if (lastCard) {
-                const fromOffsets = lastCard.offsetLeft + lastCard.offsetWidth - visibleRight;
-                if (fromOffsets > 8) return Math.round(fromOffsets);
-            }
+            const visibleRight = window.innerWidth - getRightPadding();
+            const lastRight = lastCard.getBoundingClientRect().right;
 
-            const trackWidth = track.scrollWidth;
-            if (trackWidth > vw) {
-                return Math.round(trackWidth - visibleRight);
-            }
-
-            return 0;
+            return Math.max(0, Math.round(lastRight - visibleRight));
         };
 
         const getHold = () => Math.round(getViewportHeight() * HOLD_VH[bp]);
-        const getEndBuffer = () => Math.round(getViewportHeight() * BUFFER_VH[bp]);
 
         const updateFill = (horizontal) => {
             if (fill) fill.style.width = `${(horizontal * 100).toFixed(2)}%`;
         };
 
         const snapTrackEnd = () => {
-            const dist = getDistance();
+            const dist = measureDistance();
             gsap.set(track, { x: -dist, force3D: true });
             updateFill(1);
         };
@@ -127,7 +146,7 @@ export const Scene4Classes = () => {
 
         const killTimeline = () => {
             if (timelineRef.current) {
-                timelineRef.current.scrollTrigger?.kill();
+                timelineRef.current.scrollTrigger?.kill(true);
                 timelineRef.current.kill();
                 timelineRef.current = null;
             }
@@ -139,29 +158,33 @@ export const Scene4Classes = () => {
         const buildTimeline = () => {
             killTimeline();
 
-            const dist = getDistance();
+            const dist = measureDistance();
             const hold = getHold();
-            const endBuffer = getEndBuffer();
-            const scrollDistance = hold + dist + endBuffer;
+            const scrollTravel = Math.round(dist * SCROLL_DISTANCE_RATIO);
+            const pinScrollDistance = Math.max(1, hold + scrollTravel);
 
-            if (dist < 1) return false;
+            if (dist < 1) {
+                cachedPinDistance = 0;
+                return false;
+            }
 
-            const total = scrollDistance || 1;
+            cachedPinDistance = pinScrollDistance;
+
+            const total = pinScrollDistance;
             const holdWeight = hold / total;
-            const scrollWeight = dist / total;
-            const bufferWeight = endBuffer / total;
+            const scrollWeight = scrollTravel / total;
 
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: section,
                     start: 'top top',
-                    end: () => `+=${Math.ceil(scrollDistance)}`,
+                    end: `+=${pinScrollDistance}`,
                     pin: true,
                     pinSpacing: true,
-                    pinType: 'fixed',
-                    scrub: true,
+                    pinType: 'transform',
+                    scrub: HORIZONTAL_PIN_SCRUB,
                     anticipatePin: 0,
-                    fastScrollEnd: true,
+                    preventOverlaps: false,
                     invalidateOnRefresh: true,
                     onRefresh: (self) => {
                         if (self.progress >= 0.999) snapTrackEnd();
@@ -177,8 +200,8 @@ export const Scene4Classes = () => {
                             );
                         }
                         updateFill(horizontal);
+                        if (horizontal >= 0.999) snapTrackEnd();
                     },
-                    onLeave: snapTrackEnd,
                     onLeaveBack: resetTrack,
                 },
             });
@@ -190,8 +213,7 @@ export const Scene4Classes = () => {
                     ease: 'none',
                     force3D: true,
                     roundProps: 'x',
-                })
-                .to(track, { x: -dist, duration: bufferWeight, ease: 'none', force3D: true });
+                });
 
             timelineRef.current = tl;
             return true;
@@ -199,7 +221,6 @@ export const Scene4Classes = () => {
 
         const tryBuild = () => {
             if (buildTimeline()) {
-                ScrollTrigger.refresh();
                 return;
             }
             if (attempts > 24) {
@@ -212,12 +233,16 @@ export const Scene4Classes = () => {
 
         const refresh = () => {
             attempts = 0;
+            cachedPinDistance = 0;
             tryBuild();
         };
 
         const scheduleRefresh = () => {
             if (refreshTimer) clearTimeout(refreshTimer);
-            refreshTimer = setTimeout(refresh, 200);
+            refreshTimer = setTimeout(() => {
+                refresh();
+                scheduleScrollTriggerRefresh(120);
+            }, 200);
         };
 
         const ctx = gsap.context(() => {
@@ -245,7 +270,7 @@ export const Scene4Classes = () => {
             killTimeline();
             ctx.revert();
         };
-    }, [bp, loading, courses.length]);
+    }, [bp, loading, displayCourses.length]);
 
     return (
         <section
@@ -257,12 +282,9 @@ export const Scene4Classes = () => {
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
 
             <header className="classes-section-header relative z-30 shrink-0 px-4 sm:px-8 md:px-12 pt-20 sm:pt-16 md:pt-20 pb-1 md:pb-2">
-                <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
-                    05 · The Classes
-                </div>
-                <div className="font-arabic text-gold text-base sm:text-lg mt-1">الفصول</div>
+                <div className="font-arabic text-gold text-base sm:text-lg">الفصول</div>
                 <h2 className="font-display font-bold text-foreground text-balance text-[clamp(1.75rem,6vw,2.5rem)] sm:text-3xl md:text-3xl lg:text-5xl xl:text-6xl leading-[0.88] mt-0.5 sm:mt-1">
-                    {loading ? 'Loading paths.' : `${countWord} paths.`}
+                    {loading ? 'Loading ways to grow.' : `${countWord} Ways to Grow`}
                     <span className="block text-foreground/55 font-light">One direction.</span>
                 </h2>
             </header>
@@ -288,7 +310,7 @@ export const Scene4Classes = () => {
                         data-track
                         className="flex gap-3 sm:gap-5 md:gap-7 pl-[5vw] pr-[6vw] sm:pr-[8vw] md:pr-[9vw] touch-pan-y"
                     >
-                        {courses.map((course, i) => (
+                        {displayCourses.map((course, i) => (
                             <ClassCard key={course.id} course={course} index={i} />
                         ))}
                     </div>
@@ -305,19 +327,18 @@ export const Scene4Classes = () => {
 const ClassCard = ({ course, index }) => {
     const cardNum = String(index + 1).padStart(2, '0');
     const { primary, secondary } = splitCourseTitle(course.title);
-    const href = getCourseGuestUrl(course.id);
+    const isComingSoon = Boolean(course.comingSoon);
+    const href = isComingSoon ? undefined : getCourseGuestUrl(course.id);
     const hasThumbnail = Boolean(course.display_thumbnail_url);
 
-    return (
-        <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw] aspect-[3/4] max-h-[46vh] sm:max-h-[52vh] md:max-h-[52vh] lg:max-h-[55vh] rounded-3xl overflow-hidden glass-card group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-            data-testid={`class-card-${course.id}`}
-            data-class-card
-            aria-label={`Open ${course.title} in the learning platform`}
-        >
+    const cardClassName =
+        'relative shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw] aspect-[3/4] max-h-[46vh] sm:max-h-[52vh] md:max-h-[52vh] lg:max-h-[55vh] rounded-3xl overflow-hidden glass-card block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ' +
+        (isComingSoon
+            ? 'opacity-55 grayscale cursor-default pointer-events-none select-none'
+            : 'group');
+
+    const cardBody = (
+        <>
             <div className="absolute inset-0">
                 {hasThumbnail ? (
                     <>
@@ -335,12 +356,19 @@ const ClassCard = ({ course, index }) => {
                         />
                     </>
                 ) : (
-                    <Placeholder tone="tone-scholar" label={course.title} overlay={0.22} />
+                    <Placeholder
+                        tone="tone-scholar"
+                        label={isComingSoon ? 'Coming Soon' : course.title}
+                        overlay={0.22}
+                    />
                 )}
             </div>
 
             <div
-                className="absolute z-[4] pointer-events-none select-none font-display font-bold leading-[0.82] drop-shadow-[0_4px_28px_hsl(0_0%_0%_/_0.55)] right-0 bottom-[-0.06em] sm:right-1 md:right-2 md:bottom-[-0.1em] text-foreground/[0.32] group-hover:text-foreground/[0.42] transition-colors duration-700"
+                className={
+                    'absolute z-[4] pointer-events-none select-none font-display font-bold leading-[0.82] drop-shadow-[0_4px_28px_hsl(0_0%_0%_/_0.55)] right-0 bottom-[-0.06em] sm:right-1 md:right-2 md:bottom-[-0.1em] text-foreground/[0.32] transition-colors duration-700 ' +
+                    (isComingSoon ? '' : 'group-hover:text-foreground/[0.42]')
+                }
                 style={{ fontSize: 'clamp(5.5rem, 22vw, 11rem)' }}
                 aria-hidden
             >
@@ -349,14 +377,52 @@ const ClassCard = ({ course, index }) => {
 
             <div className="absolute inset-0 z-[5] flex flex-col justify-end p-5 sm:p-6 md:p-7 bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none">
                 <h3 className="font-display font-bold text-foreground text-xl sm:text-2xl lg:text-3xl leading-[0.92] uppercase mt-2">
-                    {primary}
-                    {secondary ? (
-                        <span className="block text-foreground/85">{secondary}</span>
-                    ) : null}
+                    {isComingSoon ? (
+                        'Coming Soon'
+                    ) : (
+                        <>
+                            {primary}
+                            {secondary ? (
+                                <span className="block text-foreground/85">{secondary}</span>
+                            ) : null}
+                        </>
+                    )}
                 </h3>
             </div>
 
-            <div className="absolute inset-0 ring-1 ring-inset ring-[hsl(0_0%_100%/0.06)] group-hover:ring-primary/40 transition-all duration-700 ease-cinematic rounded-3xl pointer-events-none" />
+            <div
+                className={
+                    'absolute inset-0 ring-1 ring-inset ring-[hsl(0_0%_100%/0.06)] transition-all duration-700 ease-cinematic rounded-3xl pointer-events-none ' +
+                    (isComingSoon ? '' : 'group-hover:ring-primary/40')
+                }
+            />
+        </>
+    );
+
+    if (isComingSoon) {
+        return (
+            <div
+                className={cardClassName}
+                data-testid={`class-card-${course.id}`}
+                data-class-card
+                aria-label="Coming soon"
+            >
+                {cardBody}
+            </div>
+        );
+    }
+
+    return (
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cardClassName}
+            data-testid={`class-card-${course.id}`}
+            data-class-card
+            aria-label={`Open ${course.title} in the learning platform`}
+        >
+            {cardBody}
         </a>
     );
 };

@@ -1,7 +1,16 @@
+import staticThumbnailPool from './course-thumbnails-pool.snapshot.json';
+
 const POOL_CACHE_KEY = 'alq:course-thumbnail-pool';
 const STATIC_POOL_URL = '/course-thumbnails-pool.json';
 const API_POOL_URL = '/api/course-thumbnails-pool';
 const POOL_TTL_MS = 24 * 60 * 60 * 1000;
+
+/** PRD / data.js imageLabel values → courses/ bucket basename */
+export const IMAGE_LABEL_TO_THUMBNAIL_KEY = {
+    character_building: 'character-building',
+    Life_Skills: 'life-skills',
+    private_consult: 'private-consult',
+};
 
 /** @type {Record<string, string> | null} */
 let memoryPool = null;
@@ -158,7 +167,41 @@ export function loadCourseThumbnailPool() {
 /** @returns {Record<string, string> | null} */
 export function getCourseThumbnailPoolSnapshot() {
     if (memoryPool && Object.keys(memoryPool).length > 0) return memoryPool;
-    return readCachedPool();
+    const cached = readCachedPool();
+    if (cached && Object.keys(cached).length > 0) return cached;
+    const bootstrap = normalizePool(staticThumbnailPool);
+    return Object.keys(bootstrap).length > 0 ? bootstrap : null;
+}
+
+function resolvePool(pool) {
+    if (pool && Object.keys(pool).length > 0) return pool;
+    return getCourseThumbnailPoolSnapshot() ?? {};
+}
+
+/** @param {string} label data.js imageLabel or similar */
+export function imageLabelToThumbnailKey(label) {
+    if (!label || typeof label !== 'string') return '';
+    if (IMAGE_LABEL_TO_THUMBNAIL_KEY[label]) return IMAGE_LABEL_TO_THUMBNAIL_KEY[label];
+    return titleToThumbnailBasename(label.replace(/_/g, ' '));
+}
+
+/**
+ * @param {string} key courses/ bucket basename
+ * @param {Record<string, string>} [pool]
+ */
+export function getCourseThumbnailByKey(key, pool) {
+    const resolved = resolvePool(pool);
+    if (!key) return null;
+    return resolved[key] ?? null;
+}
+
+/**
+ * @param {string} label data.js imageLabel
+ * @param {Record<string, string>} [pool]
+ */
+export function getCourseThumbnailForImageLabel(label, pool) {
+    const key = imageLabelToThumbnailKey(label);
+    return getCourseThumbnailByKey(key, pool);
 }
 
 /**
@@ -166,10 +209,10 @@ export function getCourseThumbnailPoolSnapshot() {
  * @param {string} title
  * @param {Record<string, string>} [pool]
  */
-export function getCourseThumbnailForTitle(title, pool = memoryPool) {
-    if (!pool) return null;
+export function getCourseThumbnailForTitle(title, pool) {
+    const resolved = resolvePool(pool);
     const key = titleToThumbnailBasename(title);
-    return (key && pool[key]) || null;
+    return (key && resolved[key]) || null;
 }
 
 /**

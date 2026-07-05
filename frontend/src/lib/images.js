@@ -1,6 +1,9 @@
 // ------------------------------------------------------------------
-// Image asset registry — PRD labels → local /public/images assets
+// Image asset registry — PRD labels → bucket or local /public/images assets
 // ------------------------------------------------------------------
+
+import { getCourseThumbnailForImageLabel } from '@/lib/course-thumbnails';
+import staticThumbnailPool from './course-thumbnails-pool.snapshot.json';
 
 /** Filenames in frontend/public/images/ (local SVG exports) */
 export const imageFiles = {
@@ -24,6 +27,8 @@ export const imageFiles = {
 
 const local = (file) => `${process.env.PUBLIC_URL || ''}/images/${file}`;
 
+const bucket = (key) => staticThumbnailPool[key] ?? null;
+
 const FARIS_THOBE = local(imageFiles.farisThobe);
 const QURAN_READING = local(imageFiles.quranReading);
 const DEADLIFT = local(imageFiles.deadlift);
@@ -33,13 +38,16 @@ const RETREAT_CLASS = local(imageFiles.retreatClass);
 const ROWING_OUTDOOR = local(imageFiles.rowingOutdoor);
 const DOORWAY_HORIZON = local(imageFiles.doorwayHorizon);
 const MID_REP_FOCUS = local(imageFiles.midRepFocus);
-const CHARACTER_BUILDING = local(imageFiles.characterBuilding);
-const LIFE_SKILLS = local(imageFiles.lifeSkills);
-const PRIVATE_CONSULT = local(imageFiles.privateConsult);
+const CHARACTER_BUILDING = bucket('character-building');
+const LIFE_SKILLS = bucket('life-skills');
+const PRIVATE_CONSULT = bucket('private-consult');
 const RETREAT_ARCHERY = local(imageFiles.retreatArchery);
 const RETREAT_CAMPING = local(imageFiles.retreatCamping);
 const RETREAT_GYM = local(imageFiles.retreatGym);
 const RETREAT_HORSE = local(imageFiles.retreatHorse);
+const CARD_LOGO_1 = local('card/1.svg');
+const CARD_LOGO_2 = local('card/2.svg');
+const CARD_LOGO_3 = local('card/3.svg');
 
 export const criticalImageAssets = [
     FARIS_THOBE,
@@ -52,9 +60,13 @@ export const criticalImageAssets = [
     MID_REP_FOCUS,
     CHARACTER_BUILDING,
     LIFE_SKILLS,
+    PRIVATE_CONSULT,
+    CARD_LOGO_1,
+    CARD_LOGO_2,
+    CARD_LOGO_3,
     RETREAT_CAMPING,
     RETREAT_ARCHERY,
-];
+].filter(Boolean);
 
 /**
  * Map of PRD image labels / asset keys → image URL (or null for gradient-only).
@@ -84,4 +96,20 @@ export const imageMap = {
 };
 
 /** Get an image URL for a given PRD label, or null if no real image is mapped. */
-export const getImageForLabel = (label) => imageMap[label] ?? null;
+export const getImageForLabel = (label) => {
+    const fromBucket = getCourseThumbnailForImageLabel(label);
+    if (fromBucket) return fromBucket;
+    return imageMap[label] ?? null;
+};
+
+/** Square course logos for hero carousel cards (/public/images/card/). */
+export function getHeroCardLogoSrc(item) {
+    if (item?.cardLogo) {
+        const path = item.cardLogo.startsWith('/') ? item.cardLogo : `/images/${item.cardLogo}`;
+        return `${process.env.PUBLIC_URL || ''}${path}`;
+    }
+    if (item?.id != null) {
+        return `${process.env.PUBLIC_URL || ''}/images/card/${item.id}.svg`;
+    }
+    return null;
+}

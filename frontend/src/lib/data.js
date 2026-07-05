@@ -17,6 +17,7 @@ export const classes = [
         tags: ['Ages 14–25', 'In-Person'],
         tone: 'tone-scholar',
         imageLabel: 'character_building',
+        thumbnailKey: 'character-building',
         accent: 'sage',
         courseId: 'fc711240-d8ce-4067-bb71-5cbe0eb36f08',
     },
@@ -31,6 +32,7 @@ export const classes = [
         tags: ['Ages 14–25', 'Online / In-Person'],
         tone: 'tone-athlete',
         imageLabel: 'Life_Skills',
+        thumbnailKey: 'life-skills',
         accent: 'primary',
         courseId: '926b9737-400e-4827-9fee-7a6d18bb303b',
     },
@@ -45,36 +47,9 @@ export const classes = [
         tags: ['1-on-1', '60 minutes'],
         tone: 'tone-scholar',
         imageLabel: 'private_consult',
+        thumbnailKey: 'private-consult',
         accent: 'gold',
         courseId: '098dc476-5768-43a5-93b7-603bb79206ff',
-    },
-    {
-        id: 4,
-        number: '--',
-        arabic: 'قريباً',
-        title: 'DIGITAL',
-        subtitle: 'RETREAT',
-        description:
-            'A fully immersive digital experience designed for deep focus and personal growth.',
-        tags: ['Coming Soon'],
-        tone: 'tone-athlete',
-        imageLabel: 'Image 6 — Kettlebell squat',
-        accent: 'primary',
-        comingSoon: true,
-    },
-    {
-        id: 5,
-        number: '--',
-        arabic: 'قريباً',
-        title: 'MASTER',
-        subtitle: 'CLASS',
-        description:
-            'Advanced tactical and spiritual leadership class coming next quarter.',
-        tags: ['Coming Soon'],
-        tone: 'tone-outdoor',
-        imageLabel: 'retreat_class',
-        accent: 'sage',
-        comingSoon: true,
     },
 ];
 
@@ -83,38 +58,39 @@ export const heroClasses = classes.filter((c) => !c.comingSoon);
 
 export const methodSteps = [
     {
-        n: '01',
-        ar: 'التعرف على النفس',
+        n: 'Step 1',
+        ar: 'معرفة النفس',
         title: 'Know Yourself',
-        body: 'Understand your values, identity, and where you stand today.',
+        body: 'Understand your habits, struggles, strengths, and the kind of man you are becoming.',
     },
     {
-        n: '02',
+        n: 'Step 2',
         ar: 'بناء الأساس',
-        title: 'Build the Foundation',
-        body: 'Character, discipline, and the daily practices that create strength.',
+        title: 'Build Your Foundation',
+        body: 'Strengthen salah, routine, character, discipline, and your connection with Allah.',
     },
     {
-        n: '03',
-        ar: 'التطبيق الحقيقي',
-        title: 'Live It Publicly',
-        body: 'Walk the values in every arena — gym, home, school, street.',
+        n: 'Step 3',
+        ar: 'التطبيق العملي',
+        title: 'Train Through Action',
+        body: 'Apply what you learn in your body, decisions, friendships, family, and daily life.',
     },
     {
-        n: '04',
-        ar: 'القيادة',
-        title: 'Lead Others',
-        body: "Once you've walked the path, you become the proof for others.",
+        n: 'Step 4',
+        ar: 'القيادة بالقدوة',
+        title: 'Lead by Example',
+        body: 'Become someone others can trust, respect, and benefit from.',
     },
 ];
 
 export const retreatSection = {
-    badge: 'Beyond the Screen',
     title: 'RETREAT',
     titleAccent: 'WITH FARIS.',
     arabic: 'خلوة مع فارس',
     description:
         'Leave the noise behind. Four days of archery, camping, training, and horsemanship — built to forge discipline, brotherhood, and a man who leads by example.',
+    ctaLabel: 'Learn more about retreat',
+    ctaHref: '#',
 };
 
 export const retreatGallery = [

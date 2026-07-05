@@ -92,9 +92,6 @@ export const Scene8Voices = () => {
 
             <div className="relative z-10 flex flex-col shrink-0 pt-[2.6rem] sm:pt-12 md:pt-[3.3rem]">
                 <header className="shrink-0 text-center px-4 pb-0 sm:pb-1 max-md:pb-0">
-                    <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40 mb-1">
-                        07 · The Voices
-                    </div>
                     <div className="font-arabic text-gold text-sm md:text-base">أصوات الحقيقة</div>
                     <h2 className="font-display font-bold text-foreground text-sm sm:text-base md:text-lg leading-snug mt-0.5">
                         The proof is in the men.

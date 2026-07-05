@@ -22,11 +22,13 @@ const LeftPanel = ({ inView }) => (
             <div className="text-sage uppercase font-display font-medium tracking-[0.3em] text-[0.55rem] sm:text-[0.65rem] mb-1.5 sm:mb-2">
                 Discipline
             </div>
-            <div className="font-display font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-                5 DAYS / WEEK
+            <div className="font-display font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-5xl leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                Trains the body.
+                <br />
+                Builds the mind.
             </div>
             <div className="text-foreground/75 mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm">
-                No shortcuts. No excuses.
+                Guards the soul.
             </div>
         </div>
     </motion.div>
@@ -49,21 +51,22 @@ const RightPanel = ({ inView }) => (
             overlay={0.3}
         />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/65 to-transparent pointer-events-none z-[3]" />
-        <span className="hidden md:block absolute right-0 bottom-10 writing-vertical font-arabic font-bold text-3xl text-gold/30 z-[5] pointer-events-none">
-            القدوة
+        <span className="hidden md:block absolute right-1 bottom-10 writing-vertical font-display font-bold text-[0.7rem] tracking-[0.3em] text-gold/30 z-[5] pointer-events-none">
+            GUIDANCE
         </span>
-        <div
-            className="absolute bottom-5 sm:bottom-7 md:bottom-9 right-4 sm:right-5 md:right-6 left-3 sm:left-5 md:left-8 z-[6] text-right md:pr-5 lg:pr-6"
-            dir="rtl"
-        >
-            <div className="text-gold uppercase font-arabic font-bold tracking-[0.2em] text-[0.65rem] sm:text-xs md:text-sm mb-1 sm:mb-1.5">
-                القيم
+        <div className="absolute bottom-5 sm:bottom-7 md:bottom-9 right-5 sm:right-6 md:right-7 left-3 sm:left-5 md:left-8 z-[6] text-right">
+            <div className="text-gold uppercase font-display font-bold tracking-[0.2em] text-[0.65rem] sm:text-xs md:text-sm mb-1 sm:mb-1.5">
+                Guidance
             </div>
-            <div className="font-arabic font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-                ١٠+ سنوات
+            <div className="font-display font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-5xl leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                Islamic values
+                <br />
+                made clear,
             </div>
-            <div className="font-arabic text-gold/90 mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm">
-                القدوة في العمل لا في الكلام
+            <div className="text-gold/90 mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm leading-snug">
+                practical, and relevant
+                <br />
+                for young men.
             </div>
         </div>
     </motion.div>
@@ -102,19 +105,19 @@ export const Scene2Duality = () => {
                     animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                     transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 >
-                    <div className="font-display font-bold text-foreground leading-[0.85] text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
-                        SAME
-                        <span className="block">MAN.</span>
+                    <div className="font-display font-bold text-foreground leading-none text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
+                        One Man.
+                        <br />
+                        One Standard.
                     </div>
-                    <div className="font-display text-foreground/55 mt-3 sm:mt-4 text-[0.6rem] sm:text-xs tracking-[0.4em] uppercase">
-                        Athlete · Mentor · Believer
+                    <div className="font-display text-foreground/55 mt-3 sm:mt-4 text-xs sm:text-sm md:text-base leading-snug max-w-[min(100%,22rem)] sm:max-w-md mx-auto">
+                        The same values in the masjid, the gym,
+                        <br />
+                        the home, and the world.
                     </div>
                 </motion.div>
             </div>
 
-            <div className="absolute top-20 sm:top-24 left-1/2 -translate-x-1/2 z-20 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40">
-                02 · The Duality
-            </div>
         </section>
     );
 };

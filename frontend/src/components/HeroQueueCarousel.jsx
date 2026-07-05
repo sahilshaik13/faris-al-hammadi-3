@@ -11,21 +11,27 @@ const SIDE_ANGLE = 52;
 
 const TIER_CONFIG = {
     mobile: {
-        trackH: 'h-[300px]',
-        cardMax: 190,
-        cardRatio: 0.54,
-        arcRadius: 280,
+        layout: 'arc-flat',
+        trackH: 'h-[198px]',
+        cardMax: 168,
+        cardRatio: 0.48,
+        arcRadius: 210,
+        borderRadius: 16,
     },
     tablet: {
+        layout: 'arc',
         trackH: 'h-[360px]',
         cardMax: 248,
         cardRatio: 0.5,
         arcRadius: 360,
+        borderRadius: 24,
     },
     desktop: {
+        layout: 'arc',
         trackH: 'h-[420px]',
         cardW: 300,
         arcRadius: 500,
+        borderRadius: 24,
     },
 };
 
@@ -39,14 +45,28 @@ function getCardWidth(containerW, cfg) {
     return Math.min(ratioWidth, cfg.cardMax ?? ratioWidth);
 }
 
-/** Map slot (-1, 0, 1) to arc angle in degrees (90° = center, 65° / 115° = sides). */
+function getLinearLayout(slotPos, containerW, cardW, gap) {
+    const centerOffset = Math.max(0, (containerW - cardW) / 2);
+    const translateX = centerOffset + slotPos * (cardW + gap);
+    const isActive = slotPos === 0;
+
+    return {
+        x: translateX,
+        y: 0,
+        rotateZ: 0,
+        scale: 1,
+        opacity: isActive ? 1 : 0.55,
+        zIndex: 50 - Math.abs(slotPos),
+        isActive,
+    };
+}
+
 function getArcAngle(slotPos) {
     if (slotPos === 0) return CENTER_ANGLE;
     if (slotPos < 0) return SIDE_ANGLE;
     return 180 - SIDE_ANGLE;
 }
 
-/** 2D downward arc — circle center sits below the apex; side cards drop lower, not back. */
 function getArcLayout(slotPos, containerW, cardW, radius) {
     const angleDeg = getArcAngle(slotPos);
     const angleRad = (angleDeg * Math.PI) / 180;
@@ -69,7 +89,22 @@ function getArcLayout(slotPos, containerW, cardW, radius) {
     return { x, y, rotateZ, scale, opacity, zIndex, isActive };
 }
 
-/** Horizontal arc carousel — cards follow a downward 2D curve (90° center, 65° sides). */
+function getArcLayoutFlat(slotPos, containerW, cardW, radius) {
+    const arc = getArcLayout(slotPos, containerW, cardW, radius);
+    return { ...arc, y: 0 };
+}
+
+function getCardLayout(slotPos, containerW, cardW, cfg) {
+    if (cfg.layout === 'linear') {
+        return getLinearLayout(slotPos, containerW, cardW, cfg.gap ?? 14);
+    }
+    if (cfg.layout === 'arc-flat') {
+        return getArcLayoutFlat(slotPos, containerW, cardW, cfg.arcRadius ?? 300);
+    }
+    return getArcLayout(slotPos, containerW, cardW, cfg.arcRadius ?? 300);
+}
+
+/** Hero carousel — flat-bottom arc on mobile, full arc on tablet/desktop. */
 export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierProp }) {
     const bp = useBreakpoint();
     const tier = tierProp || bp;
@@ -92,12 +127,10 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
         return () => window.removeEventListener('resize', updateLayout);
     }, [tier]);
 
-    const radius = cfg.arcRadius ?? 300;
-
     return (
         <div
             className={`relative w-full max-w-[100vw] pointer-events-auto ${
-                tier === 'mobile' ? 'px-2' : tier === 'tablet' ? 'px-3' : 'px-2 xl:px-4'
+                tier === 'mobile' ? 'px-3' : tier === 'tablet' ? 'px-3' : 'px-2 xl:px-4'
             }`}
         >
             <div ref={trackRef} className={`relative ${cfg.trackH} w-full overflow-visible`}>
@@ -108,26 +141,33 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
                     const containerW = trackRef.current?.offsetWidth || 375;
                     const CARD_W = layout.cardW || getCardWidth(containerW, cfg);
 
-                    const { x, y, rotateZ, scale, opacity, zIndex, isActive } = getArcLayout(
+                    const { x, y, rotateZ, scale, opacity, zIndex, isActive } = getCardLayout(
                         slotPos,
                         containerW,
                         CARD_W,
-                        radius
+                        cfg
                     );
+
+                    const isFlatArc = cfg.layout === 'arc-flat';
 
                     return (
                         <motion.div
                             key={item.id}
-                            className="absolute left-0 top-0 cursor-pointer group"
+                            className={`absolute left-0 cursor-pointer group ${
+                                isFlatArc ? 'bottom-0' : 'top-0'
+                            }`}
                             style={{
                                 width: CARD_W,
                                 height: '100%',
                                 willChange: 'transform, opacity',
-                                transformOrigin: 'center center',
+                                transformOrigin: isFlatArc ? '50% 100%' : 'center center',
                             }}
                             initial={false}
                             animate={{ x, y, rotateZ, scale, opacity, zIndex }}
-                            transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
+                            transition={{
+                                duration: cfg.layout === 'linear' ? 0.38 : 0.45,
+                                ease: [0.4, 0, 0.2, 1],
+                            }}
                             onClick={() => onSelect(i)}
                             data-testid={`hero-card-${item.id}`}
                             aria-label={item.headline}
@@ -143,7 +183,7 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
                             <BorderGlow
                                 glowColor="146 50 36"
                                 backgroundColor="rgba(10,10,10,0.6)"
-                                borderRadius={24}
+                                borderRadius={cfg.borderRadius ?? 24}
                                 className="w-full h-full text-left"
                                 animated={false}
                                 colors={['#10b981', '#047857', '#064e3b']}

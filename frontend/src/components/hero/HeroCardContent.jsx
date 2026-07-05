@@ -1,40 +1,46 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { getCourseGuestUrl } from '@/lib/lmsCourses';
+import { getHeroCardLogoSrc } from '@/lib/images';
 
 const TIER_SIZES = {
     mobile: {
-        pad: 'p-3.5 pt-4',
-        logo: 'h-[5.5rem] w-[5.5rem]',
-        headline: 'text-[1.05rem]',
-        body: 'text-[0.8rem] line-clamp-3',
-        cta: 'text-[0.8rem]',
-        icon: 14,
+        pad: 'p-2.5 pt-2.5',
+        logoPad: 'pb-1.5',
+        logo: 'h-9 w-9',
+        headline: 'text-[0.8rem]',
+        divider: 'mb-1.5 mt-1 w-7',
+        body: 'text-[0.62rem] line-clamp-2',
+        cta: 'text-[0.62rem]',
+        ctaMt: 'mt-1.5',
+        icon: 10,
     },
     tablet: {
         pad: 'p-4 pt-5',
+        logoPad: 'pb-3',
         logo: 'h-[6.5rem] w-[6.5rem]',
         headline: 'text-lg',
+        divider: 'mb-3 mt-2.5 w-10',
         body: 'text-sm line-clamp-3',
         cta: 'text-sm',
+        ctaMt: 'mt-3.5',
         icon: 15,
     },
     desktop: {
         pad: 'p-5 pt-6',
+        logoPad: 'pb-3',
         logo: 'h-[7.5rem] w-[7.5rem]',
         headline: 'text-xl',
+        divider: 'mb-3 mt-2.5 w-10',
         body: 'text-base line-clamp-4',
         cta: 'text-base',
+        ctaMt: 'mt-3.5',
         icon: 16,
     },
 };
 
 function getCardLogoSrc(item) {
-    if (item.cardLogo) {
-        const path = item.cardLogo.startsWith('/') ? item.cardLogo : `/images/${item.cardLogo}`;
-        return `${process.env.PUBLIC_URL || ''}${path}`;
-    }
-    return `${process.env.PUBLIC_URL || ''}/images/card/${item.id}.svg`;
+    return getHeroCardLogoSrc(item) ?? `${process.env.PUBLIC_URL || ''}/images/card/1.svg`;
 }
 
 export default function HeroCardContent({ item, tier = 'desktop', isActive = true }) {
@@ -48,7 +54,7 @@ export default function HeroCardContent({ item, tier = 'desktop', isActive = tru
                 isActive ? '' : 'opacity-90'
             }`}
         >
-            <div className="flex shrink-0 justify-center pb-3">
+            <div className={`flex shrink-0 justify-center ${sizes.logoPad}`}>
                 <img
                     src={logoSrc}
                     alt=""
@@ -64,7 +70,7 @@ export default function HeroCardContent({ item, tier = 'desktop', isActive = tru
                 {item.headline}
             </h3>
 
-            <span className="mb-3 mt-2.5 block h-px w-10 shrink-0 bg-foreground/40" aria-hidden />
+            <span className={`block h-px shrink-0 bg-foreground/40 ${sizes.divider}`} aria-hidden />
 
             <p
                 className={`min-h-0 flex-1 text-left font-display leading-snug text-foreground/80 drop-shadow-[0_1px_10px_rgba(0,0,0,0.35)] ${sizes.body}`}
@@ -77,7 +83,7 @@ export default function HeroCardContent({ item, tier = 'desktop', isActive = tru
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className={`mt-3.5 inline-flex shrink-0 items-center gap-2 self-start font-display font-semibold text-foreground/90 transition-colors hover:text-foreground ${sizes.cta}`}
+                className={`${sizes.ctaMt} inline-flex shrink-0 items-center gap-2 self-start font-display font-semibold text-foreground/90 transition-colors hover:text-foreground ${sizes.cta}`}
             >
                 Learn More
                 <ArrowRight size={sizes.icon} aria-hidden />

@@ -46,8 +46,14 @@ async function main() {
     }
 
     const payload = JSON.stringify(pool, null, 2);
-    writeFileSync(join(root, 'public', 'course-thumbnails-pool.json'), payload);
-    writeFileSync(join(root, 'api', 'course-thumbnails-snapshot.json'), payload);
+    const outputs = [
+        join(root, 'public', 'course-thumbnails-pool.json'),
+        join(root, 'api', 'course-thumbnails-snapshot.json'),
+        join(root, 'src', 'lib', 'course-thumbnails-pool.snapshot.json'),
+    ];
+    for (const out of outputs) {
+        writeFileSync(out, payload);
+    }
     console.log(`[fetch-thumbnail-pool] Wrote course-thumbnails-pool.json (${source})`);
 }
 

@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { PINNED_SECTION_SCRUB } from '@/lib/scrollConfig';
 import { getViewportHeight } from '@/lib/stableViewport';
 import useBreakpoint from '@/hooks/useBreakpoint';
 
@@ -53,26 +54,31 @@ const Line = ({ line, index, progress }) => {
 
 export const Scene3Words = () => {
     const ref = useRef(null);
+    const scrollTriggerRef = useRef(null);
     const scrollYProgress = useMotionValue(0);
     const bp = useBreakpoint();
+    const bpRef = useRef(bp);
+    bpRef.current = bp;
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const section = ref.current;
         if (!section) return;
 
         const getPinScrollDistance = () => {
             const vh = getViewportHeight();
-            return Math.round(vh * (PIN_SCROLL_VH[bp] / 100));
+            const tier = bpRef.current;
+            return Math.round(vh * (PIN_SCROLL_VH[tier] / 100));
         };
 
         const ctx = gsap.context(() => {
-            ScrollTrigger.create({
+            scrollTriggerRef.current = ScrollTrigger.create({
                 trigger: section,
                 start: 'top top',
                 end: () => `+=${getPinScrollDistance()}`,
                 pin: true,
                 pinSpacing: true,
-                scrub: 0.45,
+                pinType: 'fixed',
+                scrub: PINNED_SECTION_SCRUB,
                 anticipatePin: 0,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => scrollYProgress.set(self.progress),
@@ -90,9 +96,11 @@ export const Scene3Words = () => {
             clearTimeout(refreshLate);
             window.removeEventListener('resize', refresh);
             window.removeEventListener('app-vh-change', refresh);
+            scrollTriggerRef.current?.kill(true);
+            scrollTriggerRef.current = null;
             ctx.revert();
         };
-    }, [scrollYProgress, bp]);
+    }, [scrollYProgress]);
 
     const linesProgress = useTransform(
         scrollYProgress,
@@ -122,10 +130,6 @@ export const Scene3Words = () => {
                 <motion.div style={{ opacity: glow }} className="absolute inset-0 pointer-events-none">
                     <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vmin] h-[80vmin] rounded-full bg-primary/45 blur-[140px] max-lg:perf-soft-blur" />
                 </motion.div>
-
-                <div className="absolute top-20 md:top-24 left-1/2 -translate-x-1/2 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45 z-10">
-                    04 · The Words
-                </div>
 
                 <div className="relative flex-1 min-h-0 w-full max-w-5xl mx-auto px-6 flex items-center justify-center pt-16 mobile:pt-16 tablet:pt-20 tablet:px-10 desktop:pt-[5.5rem] desktop:px-12 desktop:pb-2">
                     <div className="flex flex-col items-center justify-center text-center w-full max-h-full relative">

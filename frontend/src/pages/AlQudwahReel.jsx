@@ -11,7 +11,6 @@ import {
 import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 
 import Navigation from '@/components/Navigation';
-import SceneIndicator from '@/components/SceneIndicator';
 
 import Scene1Hero from '@/scenes/Scene1Hero';
 import Scene2Duality from '@/scenes/Scene2Duality';
@@ -93,7 +92,6 @@ export default function AlQudwahReel() {
     return (
         <div ref={wrapperRef} className="relative w-full bg-background text-foreground">
             <Navigation activeScene={activeScene} onNavigate={scrollToScene} />
-            <SceneIndicator activeScene={activeScene} onNavigate={scrollToScene} />
 
             <main data-testid="reel-main">
                 <div ref={setRef(0)} data-scene="1">
