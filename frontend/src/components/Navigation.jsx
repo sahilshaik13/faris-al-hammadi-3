@@ -68,9 +68,9 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                         href={CALENDLY_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hidden lg:inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm"
+                        className="hidden lg:inline-flex h-11 px-5 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm"
                     >
-                        Book Consultation
+                        Book private consultation
                     </a>
                     <button
                         onClick={() => setMobileOpen((v) => !v)}
@@ -101,9 +101,9 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                             href={CALENDLY_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-10 px-4 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power mt-2 self-start text-sm"
+                            className="inline-flex h-11 px-5 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power mt-2 self-start text-sm"
                         >
-                            Book Consultation
+                            Book private consultation
                         </a>
                     </nav>
                 </div>

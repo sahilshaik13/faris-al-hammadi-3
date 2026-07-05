@@ -14,7 +14,7 @@ const stagger = {
 };
 
 const HERO_SUBCOPY =
-    'One call with Faris. A clear plan for your body, character, and direction.';
+    'Al-Qudwah helps young Muslim men grow through private mentorship, practical courses, and retreats with Faris Al Hammadi';
 
 const COMPACT = {
     mobile: {
@@ -23,7 +23,7 @@ const COMPACT = {
         bodyWrap: 'items-center text-center mt-3',
         arabic: 'font-arabic text-gold text-xl mb-1.5 drop-shadow-[0_2px_12px_hsl(0_0%_0%_/_0.55)]',
         title: 'font-display font-bold text-foreground text-balance leading-[0.88] tracking-tight drop-shadow-[0_4px_24px_hsl(0_0%_0%_/_0.65)] text-[clamp(1.9rem,8.5vw,2.45rem)]',
-        body: 'text-foreground/85 leading-snug drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium max-w-[19rem] text-[0.95rem] text-center text-balance',
+        body: 'text-foreground/85 leading-snug drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium max-w-[min(100%,22rem)] text-[0.95rem] text-center text-balance',
     },
     tablet: {
         wrap: 'justify-end items-start px-0 pb-[5%] text-left',
@@ -31,14 +31,14 @@ const COMPACT = {
         bodyWrap: 'items-start text-left mt-3',
         arabic: 'font-arabic text-gold text-xl mb-1 drop-shadow-[0_2px_12px_hsl(0_0%_0%_/_0.55)]',
         title: 'font-display font-bold text-foreground text-balance leading-[0.88] tracking-tight drop-shadow-[0_4px_24px_hsl(0_0%_0%_/_0.65)] text-[clamp(1.65rem,5.5vw,2.35rem)]',
-        body: 'text-foreground/80 leading-snug drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium max-w-[18rem] text-sm text-left text-balance',
+        body: 'text-foreground/80 leading-snug drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium max-w-[24rem] text-sm text-left text-balance',
     },
     desktop: {
         headlineWrap: 'items-start text-left',
         bodyWrap: 'items-start text-left mt-3',
         arabic: 'font-arabic text-gold text-2xl mb-2 drop-shadow-[0_2px_12px_hsl(0_0%_0%_/_0.55)]',
         title: 'font-display font-bold text-foreground text-balance leading-[0.9] tracking-tight drop-shadow-[0_4px_24px_hsl(0_0%_0%_/_0.65)] text-6xl xl:text-[5rem]',
-        body: 'text-foreground/75 leading-relaxed drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium max-w-[20rem] text-lg text-balance',
+        body: 'text-foreground/75 leading-relaxed drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium max-w-[28rem] text-lg text-balance',
     },
 };
 
@@ -89,8 +89,7 @@ export default function HeroPassageCopy({ ctaButtons, align = 'center', variant,
                             }`
                         }
                     >
-                        Become the Man
-                        <span className="block text-foreground/80 font-light italic">They Need.</span>
+                        Become the Man Allah Created You to Be.
                     </motion.h1>
                 </>
             )}
@@ -100,7 +99,7 @@ export default function HeroPassageCopy({ ctaButtons, align = 'center', variant,
                     className={
                         compact?.body ??
                         `text-foreground/75 leading-relaxed drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium text-balance ${
-                            centered ? 'mt-1 max-w-[min(100%,17rem)] text-base' : 'max-w-[20rem] text-lg'
+                            centered ? 'mt-1 max-w-[min(100%,22rem)] text-base' : 'max-w-[28rem] text-lg'
                         }`
                     }
                 >

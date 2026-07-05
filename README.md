@@ -35,3 +35,43 @@ Manual test after deploy:
 ```bash
 curl -H "Authorization: Bearer YOUR_CRON_SECRET" https://YOUR_DOMAIN/api/cron/keep-alive
 ```
+
+## Hero card shader backgrounds
+
+The animated gradient backgrounds on the hero carousel cards live in:
+
+**`frontend/src/components/hero/HeroCardGradient.jsx`**
+
+That file uses [`@paper-design/shaders-react`](https://www.npmjs.com/package/@paper-design/shaders-react) (`MeshGradient`). Two constants control the look:
+
+### Colours (shared by all 3 cards)
+
+Edit `HERO_GRADIENT_COLORS` — an array of hex colours passed to `MeshGradient`:
+
+```js
+const HERO_GRADIENT_COLORS = ['#2e8a56', '#f5f5f5', '#9ec185', '#2e8a56'];
+```
+
+Change these values to try new palettes. All cards use the same colours; only motion differs per card.
+
+### Motion (one entry per card)
+
+Edit `HERO_GRADIENT_MOVEMENT` — an array of objects, index `0` / `1` / `2` maps to each hero card:
+
+| Prop | What it does |
+|------|----------------|
+| `speed` | Animation speed |
+| `distortion` | Mesh warp amount |
+| `swirl` | Swirl intensity |
+| `scale` | Pattern zoom |
+| `rotation` | Gradient rotation (degrees) |
+| `offsetX`, `offsetY` | Pan the pattern |
+| `frame` | Starting animation frame (offsets phase between cards) |
+
+### Other knobs in the same file
+
+- **Dark overlay** (active vs inactive card): the `div` after `MeshGradient` uses `0.12` / `0.38` opacity.
+- **Performance cap**: `maxPixelCount={90000}` on `MeshGradient` — lower if cards feel heavy on low-end devices.
+
+After saving, the dev server hot-reloads — refresh the hero section if the change does not appear immediately.
+

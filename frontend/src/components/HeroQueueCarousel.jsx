@@ -1,103 +1,136 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import Placeholder from '@/components/Placeholder';
 import BorderGlow from '@/components/BorderGlow';
-import { classes } from '@/lib/data';
+import HeroCardGradient from '@/components/hero/HeroCardGradient';
+import HeroCardContent from '@/components/hero/HeroCardContent';
+import { heroClasses } from '@/lib/data';
 import useBreakpoint from '@/hooks/useBreakpoint';
+
+const CENTER_ANGLE = 90;
+const SIDE_ANGLE = 52;
 
 const TIER_CONFIG = {
     mobile: {
-        trackH: 'h-[198px]',
-        cardMax: 168,
-        cardRatio: 0.48,
-        center: true,
-        gap: 14,
-        label: 'text-[0.5rem] tracking-[0.22em]',
-        arabic: 'text-xs mt-0.5',
-        title: 'text-sm leading-tight mt-0.5',
-        subtitle: 'text-xs',
-        pad: 'p-2.5',
+        trackH: 'h-[300px]',
+        cardMax: 190,
+        cardRatio: 0.54,
+        arcRadius: 280,
     },
     tablet: {
-        trackH: 'h-[258px]',
-        cardMax: 188,
-        cardRatio: 0.46,
-        center: true,
-        gap: 16,
-        label: 'text-[0.52rem] tracking-[0.24em]',
-        arabic: 'text-xs mt-0.5',
-        title: 'text-[0.95rem] leading-tight mt-0.5',
-        subtitle: 'text-xs',
-        pad: 'p-3',
+        trackH: 'h-[360px]',
+        cardMax: 248,
+        cardRatio: 0.5,
+        arcRadius: 360,
     },
     desktop: {
-        trackH: 'h-[360px]',
-        cardW: 242,
-        center: false,
-        gap: 20,
-        label: 'text-[0.6rem] tracking-[0.28em]',
-        arabic: 'text-sm mt-1',
-        title: 'text-base leading-tight mt-1',
-        subtitle: 'text-sm',
-        pad: 'p-4',
+        trackH: 'h-[420px]',
+        cardW: 300,
+        arcRadius: 500,
     },
 };
 
-/** Horizontal queue carousel — layout math split by mobile / tablet / desktop tier. */
+function getSlotPosition(queuePos, total) {
+    return queuePos > Math.floor(total / 2) ? queuePos - total : queuePos;
+}
+
+function getCardWidth(containerW, cfg) {
+    if (cfg.cardW) return cfg.cardW;
+    const ratioWidth = containerW * (cfg.cardRatio ?? 0.4);
+    return Math.min(ratioWidth, cfg.cardMax ?? ratioWidth);
+}
+
+/** Map slot (-1, 0, 1) to arc angle in degrees (90° = center, 65° / 115° = sides). */
+function getArcAngle(slotPos) {
+    if (slotPos === 0) return CENTER_ANGLE;
+    if (slotPos < 0) return SIDE_ANGLE;
+    return 180 - SIDE_ANGLE;
+}
+
+/** 2D downward arc — circle center sits below the apex; side cards drop lower, not back. */
+function getArcLayout(slotPos, containerW, cardW, radius) {
+    const angleDeg = getArcAngle(slotPos);
+    const angleRad = (angleDeg * Math.PI) / 180;
+    const cx = containerW / 2;
+    const circleCenterY = radius;
+
+    const centerX = cx + radius * Math.cos(angleRad);
+    const centerY = circleCenterY - radius * Math.sin(angleRad);
+
+    const x = centerX - cardW / 2;
+    const y = centerY;
+
+    const isActive = slotPos === 0;
+    const drop = centerY / radius;
+    const scale = isActive ? 1 : 0.9 - drop * 0.04;
+    const opacity = isActive ? 1 : 0.58 - drop * 0.08;
+    const zIndex = isActive ? 50 : 48 - Math.abs(slotPos);
+    const rotateZ = isActive ? 0 : (CENTER_ANGLE - angleDeg) * 0.35;
+
+    return { x, y, rotateZ, scale, opacity, zIndex, isActive };
+}
+
+/** Horizontal arc carousel — cards follow a downward 2D curve (90° center, 65° sides). */
 export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierProp }) {
     const bp = useBreakpoint();
     const tier = tierProp || bp;
     const cfg = TIER_CONFIG[tier] || TIER_CONFIG.desktop;
 
     const trackRef = useRef(null);
-    const [centerOffset, setCenterOffset] = useState(0);
+    const [layout, setLayout] = useState({ cardW: cfg.cardMax ?? cfg.cardW ?? 180 });
 
     useEffect(() => {
-        if (!cfg.center) {
-            setCenterOffset(0);
-            return;
-        }
-        const updateCenter = () => {
+        const tierCfg = TIER_CONFIG[tier] || TIER_CONFIG.desktop;
+
+        const updateLayout = () => {
             if (!trackRef.current) return;
-            const cardW = Math.min(trackRef.current.offsetWidth * cfg.cardRatio, cfg.cardMax);
-            setCenterOffset(Math.max(0, (trackRef.current.offsetWidth - cardW) / 2));
+            const containerW = trackRef.current.offsetWidth;
+            const cardW = getCardWidth(containerW, tierCfg);
+            setLayout({ cardW });
         };
-        updateCenter();
-        window.addEventListener('resize', updateCenter);
-        return () => window.removeEventListener('resize', updateCenter);
-    }, [cfg.center, cfg.cardMax, cfg.cardRatio, tier]);
+        updateLayout();
+        window.addEventListener('resize', updateLayout);
+        return () => window.removeEventListener('resize', updateLayout);
+    }, [tier]);
+
+    const radius = cfg.arcRadius ?? 300;
 
     return (
         <div
             className={`relative w-full max-w-[100vw] pointer-events-auto ${
-                tier === 'mobile' ? 'px-3' : tier === 'tablet' ? 'px-5' : 'px-4 tablet:px-6 desktop:px-8'
+                tier === 'mobile' ? 'px-2' : tier === 'tablet' ? 'px-3' : 'px-2 xl:px-4'
             }`}
         >
             <div ref={trackRef} className={`relative ${cfg.trackH} w-full overflow-visible`}>
-                {classes.map((item, i) => {
+                {heroClasses.map((item, i) => {
+                    const total = heroClasses.length;
+                    const queuePos = (i - currentIndex + total) % total;
+                    const slotPos = getSlotPosition(queuePos, total);
                     const containerW = trackRef.current?.offsetWidth || 375;
-                    const CARD_W = cfg.cardW ?? Math.min(containerW * cfg.cardRatio, cfg.cardMax);
-                    const GAP = cfg.gap ?? 20;
-                    const STRIDE = CARD_W + GAP;
-                    const queuePos = (i - currentIndex + classes.length) % classes.length;
-                    const isBehind = queuePos > Math.floor(classes.length / 2);
-                    const baseX = isBehind ? -(CARD_W + GAP) : queuePos * STRIDE;
-                    const translateX = baseX + centerOffset;
-                    const isActive = queuePos === 0;
-                    const opacity = isBehind ? 0 : queuePos > 2 ? 0 : isActive ? 1 : 0.55;
-                    const zIndex = 50 - queuePos;
+                    const CARD_W = layout.cardW || getCardWidth(containerW, cfg);
+
+                    const { x, y, rotateZ, scale, opacity, zIndex, isActive } = getArcLayout(
+                        slotPos,
+                        containerW,
+                        CARD_W,
+                        radius
+                    );
 
                     return (
                         <motion.div
                             key={item.id}
-                            className="absolute top-0 left-0 cursor-pointer group"
-                            style={{ width: CARD_W, height: '100%', willChange: 'transform, opacity' }}
+                            className="absolute left-0 top-0 cursor-pointer group"
+                            style={{
+                                width: CARD_W,
+                                height: '100%',
+                                willChange: 'transform, opacity',
+                                transformOrigin: 'center center',
+                            }}
                             initial={false}
-                            animate={{ x: translateX, opacity, zIndex }}
-                            transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
+                            animate={{ x, y, rotateZ, scale, opacity, zIndex }}
+                            transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
                             onClick={() => onSelect(i)}
                             data-testid={`hero-card-${item.id}`}
-                            aria-label={`${item.title} ${item.subtitle}`}
+                            aria-label={item.headline}
                             role="button"
                             tabIndex={0}
                             onKeyDown={(e) => {
@@ -110,32 +143,13 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
                             <BorderGlow
                                 glowColor="146 50 36"
                                 backgroundColor="rgba(10,10,10,0.6)"
-                                borderRadius={16}
+                                borderRadius={24}
                                 className="w-full h-full text-left"
                                 animated={false}
                                 colors={['#10b981', '#047857', '#064e3b']}
                             >
-                                <Placeholder
-                                    tone={item.tone}
-                                    label={item.imageLabel}
-                                    overlay={isActive ? 0.2 : 0.45}
-                                    eager={isActive}
-                                    className="w-full h-full"
-                                />
-                                <div
-                                    className={`absolute inset-x-0 bottom-0 z-[5] bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none ${cfg.pad}`}
-                                >
-                                    <p className={`text-sage uppercase font-display font-medium ${cfg.label}`}>
-                                        {item.number}
-                                    </p>
-                                    <p className={`font-arabic text-gold ${cfg.arabic}`}>{item.arabic}</p>
-                                    <p className={`font-display font-bold text-foreground ${cfg.title}`}>
-                                        {item.title}
-                                        <span className={`block text-foreground/85 ${cfg.subtitle}`}>
-                                            {item.subtitle}
-                                        </span>
-                                    </p>
-                                </div>
+                                <HeroCardGradient index={i} active={isActive} />
+                                <HeroCardContent item={item} tier={tier} isActive={isActive} />
                             </BorderGlow>
                         </motion.div>
                     );

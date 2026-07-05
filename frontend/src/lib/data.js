@@ -8,42 +8,45 @@ export const CALENDLY_URL = 'https://calendly.com/continuumlabsai/one-on-one-con
 export const classes = [
     {
         id: 1,
-        number: '01 / 05',
+        number: '01 / 03',
         arabic: 'بناء الشخصية',
-        title: 'CHARACTER',
-        subtitle: 'BUILDING',
-        description:
-            'Forge the inner man. Discipline, honour, faith — built daily through deliberate practice and brotherhood.',
+        headline: 'Faith',
+        title: 'FAITH',
+        subtitle: '',
+        description: 'Learn with clarity. Live with conviction.',
         tags: ['Ages 14–25', 'In-Person'],
         tone: 'tone-scholar',
         imageLabel: 'character_building',
         accent: 'sage',
+        courseId: 'fc711240-d8ce-4067-bb71-5cbe0eb36f08',
     },
     {
         id: 2,
-        number: '02 / 05',
+        number: '02 / 03',
         arabic: 'مهارات الحياة',
-        title: 'LIFE',
-        subtitle: 'SKILLS',
-        description:
-            'From kettlebell to conversation. The skills that turn a boy into a man capable of carrying weight in every arena.',
+        headline: 'Fitness',
+        title: 'FITNESS',
+        subtitle: '',
+        description: 'Strength in body. Discipline in life.',
         tags: ['Ages 14–25', 'Online / In-Person'],
         tone: 'tone-athlete',
         imageLabel: 'Life_Skills',
         accent: 'primary',
+        courseId: '926b9737-400e-4827-9fee-7a6d18bb303b',
     },
     {
         id: 3,
-        number: '03 / 05',
+        number: '03 / 03',
         arabic: 'استشارة شخصية',
-        title: 'PRIVATE',
-        subtitle: 'CONSULT',
-        description:
-            'A direct line to Faris. Build a 90-day map for body, character and direction — no script, no theatre.',
+        headline: 'Fulfillment',
+        title: 'FULFILLMENT',
+        subtitle: '',
+        description: 'Brotherhood in community. Purpose in direction.',
         tags: ['1-on-1', '60 minutes'],
         tone: 'tone-scholar',
         imageLabel: 'private_consult',
         accent: 'gold',
+        courseId: '098dc476-5768-43a5-93b7-603bb79206ff',
     },
     {
         id: 4,
@@ -75,8 +78,8 @@ export const classes = [
     },
 ];
 
-/** Hero fullscreen background — independent from the active carousel card image. */
-export const heroBackgroundOrder = [2, 4, 0, 1, 3];
+/** Hero carousel — active programs only (matches website courses / classes section). */
+export const heroClasses = classes.filter((c) => !c.comingSoon);
 
 export const methodSteps = [
     {

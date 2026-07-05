@@ -47,7 +47,7 @@ export default function HeroLayoutTablet({
             </div>
 
             <div className="flex flex-1 min-h-[220px] w-full flex-col items-center justify-center gap-1 pointer-events-none z-30">
-                <div className="pointer-events-auto z-20 flex w-full max-w-md flex-col items-center gap-1.5">
+                <div className="pointer-events-auto z-20 flex w-full max-w-2xl flex-col items-center gap-1.5">
                     <HeroQueueCarousel tier="tablet" currentIndex={currentIndex} onSelect={onSelectSlide} />
                     <HeroCarouselNav
                         className="flex"
