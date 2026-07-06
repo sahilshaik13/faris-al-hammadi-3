@@ -16,7 +16,7 @@ export const Scene10Footer = ({ onNavigate }) => {
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
             <div className="absolute -top-1/3 left-1/2 -translate-x-1/2 w-[60vmin] h-[60vmin] rounded-full bg-primary/8 blur-[140px] max-lg:perf-soft-blur pointer-events-none" aria-hidden />
 
-            <div className="flex flex-col justify-start px-5 md:px-12 pt-4 sm:pt-4 pb-2 md:pt-5 md:pb-2">
+            <div className="flex flex-col justify-start px-5 md:px-12 pt-3 sm:pt-3 pb-1 md:pt-4 md:pb-1">
                 <div className="border-t border-[hsl(0_0%_100%/0.06)] pt-3 sm:pt-4 md:pt-4 max-w-7xl mx-auto w-full">
                     <div className="grid grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_repeat(4,minmax(0,1fr))] gap-x-4 gap-y-6 sm:gap-x-6 sm:gap-y-7 lg:gap-x-8 lg:gap-y-6 items-start">
                         <motion.div

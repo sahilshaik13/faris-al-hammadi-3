@@ -81,3 +81,25 @@
         overflow: visible;
     }
 }
+
+/* --- SHORT DESKTOP (≥1024px wide, ≤800px tall — e.g. 1920×1080 @ 125% scaling) --- */
+@media (min-width: 1024px) and (max-height: 800px) {
+    .scene,
+    .scene.scene-pinned {
+        height: 100vh;
+        min-height: 100vh;
+        overflow: hidden;
+    }
+
+    .scene.scene-fit-all {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .scene.scene-retreat {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+}

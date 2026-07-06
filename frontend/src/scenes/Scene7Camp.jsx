@@ -90,7 +90,7 @@ export const Scene7Camp = () => {
     return (
         <section
             ref={sectionRef}
-            className="scene scene-retreat bg-gradient-retreat-sky relative overflow-visible desktop:overflow-visible"
+            className="scene scene-retreat relative overflow-visible bg-gradient-retreat-sky desktop:overflow-visible"
             aria-label="The Retreat"
             data-testid="scene-retreat"
         >
@@ -109,7 +109,7 @@ export const Scene7Camp = () => {
                 />
             </div>
 
-            <div className="relative z-20 flex min-h-[var(--app-vh,100vh)] flex-col px-3 pt-4 pb-10 sm:min-h-full sm:px-6 sm:pt-8 sm:pb-16 md:px-10 md:pt-12 md:pb-6 desktop:min-h-[100vh] desktop:px-5 desktop:pb-10 desktop:pt-10">
+            <div className="relative z-20 flex min-h-[var(--app-vh,100vh)] flex-col px-3 pt-4 pb-10 sm:min-h-full sm:px-6 sm:pt-8 sm:pb-16 md:px-10 md:pt-12 md:pb-6 desktop:min-h-[100vh] desktop:px-5 desktop:pb-6 desktop:pt-6">
                 <div
                     ref={headlineRef}
                     className="grid grid-cols-1 items-start gap-3 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-8"
@@ -137,7 +137,7 @@ export const Scene7Camp = () => {
                     </p>
                 </div>
 
-                <div className="flex min-h-0 w-full flex-1 flex-col justify-stretch overflow-visible pt-2 sm:pt-0 desktop:flex desktop:items-center desktop:justify-center desktop:py-4">
+                <div className="flex min-h-0 w-full flex-1 flex-col justify-stretch overflow-visible pt-2 sm:pt-0 desktop:flex desktop:items-center desktop:justify-center desktop:py-2">
                     <div
                         ref={cardsRef}
                         className="retreat-gallery-carousel retreat-carousel w-full flex-1 desktop:w-max desktop:max-w-full desktop:mx-auto desktop:flex-none"

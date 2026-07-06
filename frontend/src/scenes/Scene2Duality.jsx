@@ -7,7 +7,7 @@ const LeftPanel = ({ inView }) => (
         initial={{ x: '-100%' }}
         animate={inView ? { x: 0 } : { x: '-100%' }}
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden h-full w-full"
+        className="relative h-full min-h-full w-full overflow-hidden"
     >
         <Placeholder
             tone="tone-athlete"
@@ -43,7 +43,7 @@ const RightPanel = ({ inView }) => (
             delay: 0.08,
             ease: [0.22, 1, 0.36, 1],
         }}
-        className="relative overflow-hidden h-full w-full"
+        className="relative h-full min-h-full w-full overflow-hidden"
     >
         <Placeholder
             tone="tone-scholar"
@@ -74,16 +74,16 @@ const RightPanel = ({ inView }) => (
 
 export const Scene2Duality = () => {
     const sectionRef = useRef(null);
-    const inView = useInView(sectionRef, { amount: 0.35 });
+    const inView = useInView(sectionRef, { amount: 0.35, once: true });
 
     return (
         <section
             ref={sectionRef}
-            className="scene scene-pinned bg-background"
+            className="scene scene-pinned relative overflow-hidden bg-background"
             aria-label="The Duality"
             data-testid="scene-duality"
         >
-            <div className="grid grid-cols-2 h-full w-full">
+            <div className="absolute inset-0 grid grid-cols-2">
                 <LeftPanel inView={inView} />
                 <RightPanel inView={inView} />
             </div>

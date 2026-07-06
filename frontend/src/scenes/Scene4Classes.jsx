@@ -323,7 +323,7 @@ export const Scene4Classes = () => {
         >
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
 
-            <header className="classes-section-header relative z-30 shrink-0 px-4 sm:px-8 md:px-12 pt-20 sm:pt-16 md:pt-20 pb-1 md:pb-2">
+            <header className="classes-section-header relative z-30 shrink-0 px-4 sm:px-8 md:px-12 pt-20 sm:pt-16 md:pt-14 lg:pt-10 pb-1 md:pb-1">
                 <div className="font-arabic text-gold text-base sm:text-lg">الفصول</div>
                 <h2 className="font-display font-bold text-foreground text-balance text-[clamp(1.75rem,6vw,2.5rem)] sm:text-3xl md:text-3xl lg:text-5xl xl:text-6xl leading-[0.88] mt-0.5 sm:mt-1">
                     {loading ? 'Loading ways to grow.' : `${countWord} Ways to Grow`}
@@ -331,13 +331,13 @@ export const Scene4Classes = () => {
                 </h2>
             </header>
 
-            <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden pt-2 sm:pt-4 pb-8">
+            <div className="relative flex-1 min-h-0 w-full flex items-center overflow-hidden pt-1 sm:pt-2 pb-4 lg:pb-6">
                 {loading ? (
                     <div className="pl-[5vw] flex gap-3 sm:gap-5">
                         {[0, 1, 2].map((i) => (
                             <div
                                 key={i}
-                                className="shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] aspect-[3/4] max-h-[46vh] rounded-3xl bg-foreground/5 animate-pulse"
+                                className="shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] aspect-[3/4] max-h-[46vh] lg:max-h-[60vh] rounded-3xl bg-foreground/5 animate-pulse"
                                 aria-hidden
                             />
                         ))}
@@ -374,7 +374,7 @@ const ClassCard = ({ course, index }) => {
     const hasThumbnail = Boolean(course.display_thumbnail_url);
 
     const cardClassName =
-        'relative shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw] aspect-[3/4] max-h-[46vh] sm:max-h-[52vh] md:max-h-[52vh] lg:max-h-[55vh] rounded-3xl overflow-hidden glass-card block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ' +
+        'relative shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw] aspect-[3/4] max-h-[46vh] sm:max-h-[52vh] md:max-h-[52vh] lg:max-h-[68vh] rounded-3xl overflow-hidden glass-card block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ' +
         (isComingSoon
             ? 'opacity-55 grayscale cursor-default pointer-events-none select-none'
             : 'group');

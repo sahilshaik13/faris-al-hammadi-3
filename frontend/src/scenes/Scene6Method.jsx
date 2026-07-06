@@ -59,8 +59,8 @@ function buildSinTrackerPath(viewportWidth, viewportHeight) {
 
 const PIN_SCROLL_BUFFER_VH = 1.5;
 const totalSteps = methodSteps.length;
-const CARD_VIEWPORT_VH = { mobile: 48, tablet: 52, desktop: 54 };
-const CARD_HEIGHT_VH = { mobile: 24, tablet: 22, desktop: 21 };
+const CARD_VIEWPORT_VH = { mobile: 48, tablet: 52, desktop: 50 };
+const CARD_HEIGHT_VH = { mobile: 24, tablet: 22, desktop: 19 };
 const ADJACENT_PEEK_RATIO = 0.1;
 const CARD_EMPHASIS_BLEND = 0.14;
 
@@ -419,7 +419,7 @@ export const Scene6Method = () => {
                     <div className="absolute left-1/2 top-1/2 h-[80vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/45 blur-[140px] max-lg:perf-soft-blur" />
                 </div>
 
-                <div className="method-scene-shell relative z-10 flex min-h-0 flex-1 flex-col overflow-visible px-5 pb-6 pt-16 max-md:px-4 sm:px-8 sm:pt-20 lg:px-14 lg:py-12 lg:pt-20">
+                <div className="method-scene-shell relative z-10 flex min-h-0 flex-1 flex-col overflow-visible px-5 pb-6 pt-16 max-md:px-4 sm:px-8 sm:pt-20 lg:px-14 lg:py-8 lg:pt-12">
                     <div
                         ref={trackerOuterRef}
                         className="method-tracker-column pointer-events-none relative h-full w-full md:absolute md:inset-y-0 md:w-[5.5rem] lg:w-[6rem]"
@@ -468,7 +468,7 @@ export const Scene6Method = () => {
 
                     <header
                         ref={headerRef}
-                        className="method-scene-header mb-4 w-full shrink-0 sm:mb-6"
+                        className="method-scene-header mb-2 w-full shrink-0 sm:mb-4"
                     >
                         <h2 className="max-w-2xl text-left font-display text-[clamp(1.35rem,4.5vw,2rem)] font-bold leading-[0.95] text-foreground">
                             The Path to Becoming a Qudwah

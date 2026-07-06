@@ -517,7 +517,7 @@ html.lenis body {
         grid-auto-columns: minmax(22rem, min(36rem, 32vw));
         grid-template-rows: repeat(3, minmax(13rem, 16rem));
         gap: 1.5rem;
-        height: min(82vh, 56rem);
+        height: auto;
     }
 }
 
@@ -525,7 +525,7 @@ html.lenis body {
     .retreat-gallery-carousel {
         grid-auto-columns: minmax(24rem, min(40rem, 30vw));
         grid-template-rows: repeat(3, minmax(14rem, 17rem));
-        height: min(84vh, 60rem);
+        height: auto;
     }
 }
     .glass-strong {
@@ -957,6 +957,55 @@ html.lenis body {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     -webkit-font-smoothing: antialiased;
+}
+
+/* --- SHORT DESKTOP: 1920×1080 @ 125% scaling (≤800px viewport height) --- */
+@media (min-width: 1024px) and (max-height: 800px) {
+    /* Classes — reduce header top padding so cards have room */
+    .classes-section-header {
+        padding-top: 0.75rem;
+        padding-bottom: 0;
+    }
+
+    /* Retreat gallery — shorter rows but let it size naturally to prevent internal clipping */
+    .retreat-gallery-carousel {
+        grid-template-rows: repeat(3, minmax(8rem, 11.5rem));
+        height: auto;
+        gap: 0.875rem;
+    }
+
+    /* Method scene — reduce top padding to push content upward */
+    .method-scene-shell {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.25rem !important;
+    }
+
+    .method-scene-header {
+        margin-bottom: 0.25rem;
+    }
+
+    .method-step-card .rounded-2xl,
+    .method-step-card .sm\\:rounded-3xl {
+        padding: 0.75rem 1rem;
+    }
+
+    /* Method mentorship CTA — tighter */
+    .method-mentorship-cta {
+        min-height: 3rem;
+        padding: 0.75rem 1.75rem;
+        font-size: 0.9375rem;
+    }
+
+    /* Retreat headline & CTA — tighter spacing */
+    .retreat-cta-btn {
+        padding: 0.75rem 2rem;
+        font-size: 0.875rem;
+    }
+
+    /* Footer — tighter vertical spacing */
+    .scene.scene-fit-all .border-t {
+        padding-top: 0.5rem;
+    }
 }
 
 .hero-passage-column--compact {
