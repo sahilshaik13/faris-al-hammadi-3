@@ -75,7 +75,7 @@ function getCardStackLayout(bp) {
 const StepCard = forwardRef(({ step }, ref) => (
     <article
         ref={ref}
-        className="w-full max-w-md shrink-0 will-change-transform"
+        className="method-step-card w-full max-w-md shrink-0 will-change-transform"
         data-testid={`method-step-${step.n}`}
     >
         <div className="rounded-2xl border border-[hsl(0_0%_100%/0.08)] bg-[hsl(0_0%_100%/0.05)] p-5 shadow-[0_16px_48px_hsl(0_0%_0%/0.18)] sm:rounded-3xl sm:p-7 md:p-8">
@@ -384,7 +384,7 @@ export const Scene6Method = () => {
         window.addEventListener('app-vh-change', refresh);
         /* Run after Scene4's async course-load rebuilds (500ms/1400ms)
            plus their 120ms scheduled ScrollTrigger.refresh(). */
-        const refreshId = setTimeout(refresh, 800);
+        const refreshId = setTimeout(refresh, 1500);
         const refreshMid = setTimeout(refresh, 1800);
         const refreshLate = setTimeout(refresh, 3000);
 
@@ -419,64 +419,63 @@ export const Scene6Method = () => {
                     <div className="absolute left-1/2 top-1/2 h-[80vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/45 blur-[140px] max-lg:perf-soft-blur" />
                 </div>
 
-                {/* Tracker wave — sibling to content column, spans full section height. */}
-                <div
-                    ref={trackerOuterRef}
-                    className="method-tracker-column pointer-events-none absolute inset-y-0 z-[5] w-[5.5rem] sm:w-[6rem]"
-                    style={{
-                        right: `calc(50% + 14rem + ${TRACKER_CARD_GAP})`,
-                    }}
-                >
+                <div className="method-scene-shell relative z-10 flex min-h-0 flex-1 flex-col overflow-visible px-5 pb-6 pt-16 max-md:px-4 sm:px-8 sm:pt-20 lg:px-14 lg:py-12 lg:pt-20">
                     <div
-                        ref={trackerContainerRef}
-                        className="relative h-full min-h-full w-full"
-                        aria-hidden
+                        ref={trackerOuterRef}
+                        className="method-tracker-column pointer-events-none relative h-full w-full md:absolute md:inset-y-0 md:w-[5.5rem] lg:w-[6rem]"
+                        style={{
+                            right: `calc(50% + 14rem + ${TRACKER_CARD_GAP})`,
+                        }}
                     >
-                        <svg
-                            ref={trackerSvgRef}
-                            overflow="visible"
-                            className="pointer-events-none absolute inset-0 h-full w-full"
-                            preserveAspectRatio="xMidYMid meet"
+                        <div
+                            ref={trackerContainerRef}
+                            className="relative h-full min-h-full w-full"
+                            aria-hidden
                         >
-                            <g ref={trackerPathGroupRef}>
-                                <path
-                                    ref={trackerTrackRef}
-                                    fill="none"
+                            <svg
+                                ref={trackerSvgRef}
+                                overflow="visible"
+                                className="pointer-events-none absolute inset-0 h-full w-full"
+                                preserveAspectRatio="xMidYMid meet"
+                            >
+                                <g ref={trackerPathGroupRef}>
+                                    <path
+                                        ref={trackerTrackRef}
+                                        fill="none"
+                                        stroke="hsl(var(--primary))"
+                                        strokeOpacity="0.32"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                    <path
+                                        ref={trackerFillRef}
+                                        fill="none"
+                                        stroke="hsl(var(--primary))"
+                                        strokeOpacity="1"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                </g>
+                                <circle
+                                    ref={trackerDotRef}
+                                    fill="hsl(var(--gold))"
                                     stroke="hsl(var(--primary))"
-                                    strokeOpacity="0.32"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
+                                    data-testid="method-tracker-dot"
                                 />
-                                <path
-                                    ref={trackerFillRef}
-                                    fill="none"
-                                    stroke="hsl(var(--primary))"
-                                    strokeOpacity="1"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </g>
-                            <circle
-                                ref={trackerDotRef}
-                                fill="hsl(var(--gold))"
-                                stroke="hsl(var(--primary))"
-                                data-testid="method-tracker-dot"
-                            />
-                        </svg>
+                            </svg>
+                        </div>
                     </div>
-                </div>
 
-                <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-visible px-5 pb-6 pt-16 sm:px-8 sm:pt-20 lg:px-14 lg:py-12 lg:pt-20">
                     <header
                         ref={headerRef}
-                        className="relative z-20 mb-4 w-full shrink-0 sm:mb-6"
+                        className="method-scene-header mb-4 w-full shrink-0 sm:mb-6"
                     >
                         <h2 className="max-w-2xl text-left font-display text-[clamp(1.35rem,4.5vw,2rem)] font-bold leading-[0.95] text-foreground">
                             The Path to Becoming a Qudwah
                         </h2>
                     </header>
 
-                    <div className="relative flex min-h-0 flex-1 justify-center">
+                    <div className="method-scene-body flex min-h-0 flex-1 justify-center">
                         <div className="relative mx-auto flex w-full max-w-md min-h-0 flex-1 flex-col px-1">
                             <div className="relative min-h-0 flex-1">
                             <div

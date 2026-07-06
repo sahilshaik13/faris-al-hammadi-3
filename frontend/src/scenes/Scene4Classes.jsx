@@ -50,6 +50,10 @@ export const Scene4Classes = () => {
 
     const activeCount = courses.length;
     const countWord = countToWord(activeCount);
+    const thumbnailPoolKey = useMemo(
+        () => Object.keys(thumbnailPool).sort().join(','),
+        [thumbnailPool],
+    );
 
     useEffect(() => {
         void loadCourseThumbnailPool()
@@ -122,8 +126,12 @@ export const Scene4Classes = () => {
             if (!lastCard) return 0;
 
             const visibleRight = window.innerWidth - getRightPadding();
-            const lastRight = lastCard.getBoundingClientRect().right;
+            const trackLeft = track.getBoundingClientRect().left;
+            const fromOffsets =
+                lastCard.offsetLeft + lastCard.offsetWidth - (visibleRight - trackLeft);
+            if (fromOffsets > 8) return Math.round(fromOffsets);
 
+            const lastRight = lastCard.getBoundingClientRect().right;
             return Math.max(0, Math.round(lastRight - visibleRight));
         };
 
@@ -154,6 +162,33 @@ export const Scene4Classes = () => {
 
         let attempts = 0;
         let refreshTimer = null;
+        let imageRefreshBound = false;
+
+        const scheduleImageLoadRefresh = () => {
+            if (imageRefreshBound) return;
+
+            const images = track.querySelectorAll('img');
+            if (images.length === 0) return;
+
+            let pending = 0;
+            images.forEach((img) => {
+                if (img.complete) return;
+                pending += 1;
+            });
+            if (pending === 0) return;
+
+            imageRefreshBound = true;
+            const onImageSettled = () => {
+                pending -= 1;
+                if (pending <= 0) scheduleRefresh();
+            };
+
+            images.forEach((img) => {
+                if (img.complete) return;
+                img.addEventListener('load', onImageSettled, { once: true });
+                img.addEventListener('error', onImageSettled, { once: true });
+            });
+        };
 
         const buildTimeline = () => {
             killTimeline();
@@ -178,7 +213,7 @@ export const Scene4Classes = () => {
                 scrollTrigger: {
                     trigger: section,
                     start: 'top top',
-                    end: `+=${pinScrollDistance}`,
+                    end: () => `+=${cachedPinDistance}`,
                     pin: true,
                     pinSpacing: true,
                     pinType: 'transform',
@@ -221,6 +256,10 @@ export const Scene4Classes = () => {
 
         const tryBuild = () => {
             if (buildTimeline()) {
+                /* Re-sync downstream pinned scenes (Path) after pin distance is known. */
+                ScrollTrigger.refresh();
+                scheduleScrollTriggerRefresh(120);
+                scheduleImageLoadRefresh();
                 return;
             }
             if (attempts > 24) {
@@ -259,10 +298,13 @@ export const Scene4Classes = () => {
         // Cards/images may layout after first paint — retry pin timeline setup.
         const rebuildSoon = setTimeout(refresh, 500);
         const rebuildLater = setTimeout(refresh, 1400);
+        const rebuildMobile =
+            bp === 'mobile' ? setTimeout(refresh, 2800) : undefined;
 
         return () => {
             clearTimeout(rebuildSoon);
             clearTimeout(rebuildLater);
+            if (rebuildMobile) clearTimeout(rebuildMobile);
             if (refreshTimer) clearTimeout(refreshTimer);
             resizeObserver.disconnect();
             window.removeEventListener('app-vh-change', scheduleRefresh);
@@ -270,7 +312,7 @@ export const Scene4Classes = () => {
             killTimeline();
             ctx.revert();
         };
-    }, [bp, loading, displayCourses.length]);
+    }, [bp, loading, displayCourses.length, thumbnailPoolKey]);
 
     return (
         <section
