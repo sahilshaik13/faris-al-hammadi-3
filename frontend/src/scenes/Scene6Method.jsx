@@ -388,6 +388,7 @@ export const Scene6Method = () => {
             if (buildTimeline()) {
                 ScrollTrigger.refresh();
                 scheduleScrollTriggerRefresh(120);
+                window.dispatchEvent(new CustomEvent('scene-pin-ready', { detail: { scene: 'method' } }));
                 return;
             }
             if (attempts > 40) {

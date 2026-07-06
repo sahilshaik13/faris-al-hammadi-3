@@ -23,7 +23,7 @@ import Scene10Footer from '@/scenes/Scene10Footer';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function AlQudwahReel() {
+export default function AlQudwahReel({ appReady = false }) {
     const wrapperRef = useRef(null);
     const sectionRefs = useRef([]);
     const [activeScene, setActiveScene] = useState(1);
@@ -96,7 +96,7 @@ export default function AlQudwahReel() {
 
     return (
         <div ref={wrapperRef} className="relative w-full bg-background text-foreground">
-            <Navigation activeScene={activeScene} onNavigate={scrollToScene} />
+            {appReady ? <Navigation activeScene={activeScene} onNavigate={scrollToScene} /> : null}
 
             <main data-testid="reel-main">
                 <div ref={setRef(0)} data-scene="1">

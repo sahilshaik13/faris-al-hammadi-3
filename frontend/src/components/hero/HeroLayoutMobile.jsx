@@ -23,8 +23,8 @@ export default function HeroLayoutMobile({
                     <HeroPassageShade />
                     <HeroHeadlineDoor tier="mobile">
                         <HeroPassageCopy ctaButtons={ctaButtons} align="center" variant="mobile" part="headline" />
+                        <HeroPassageCopy ctaButtons={ctaButtons} align="center" variant="mobile" part="body" />
                     </HeroHeadlineDoor>
-                    <HeroPassageCopy ctaButtons={ctaButtons} align="center" variant="mobile" part="body" />
                     <motion.div
                         className="hero-threshold-sill hero-threshold-sill--compact my-2.5"
                         aria-hidden

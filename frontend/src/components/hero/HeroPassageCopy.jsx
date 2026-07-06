@@ -21,9 +21,9 @@ const COMPACT = {
         wrap: 'justify-end items-center px-1 pb-[4%] text-center',
         headlineWrap: 'items-center text-center',
         bodyWrap: 'items-center text-center mt-3',
-        arabic: 'font-arabic text-gold text-xl mb-1.5 drop-shadow-[0_2px_12px_hsl(0_0%_0%_/_0.55)]',
-        title: 'font-display font-bold text-foreground text-balance leading-[0.88] tracking-tight drop-shadow-[0_4px_24px_hsl(0_0%_0%_/_0.65)] text-[clamp(1.9rem,8.5vw,2.45rem)]',
-        body: 'text-foreground/85 leading-snug drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium max-w-[min(100%,22rem)] text-[0.95rem] text-center text-balance',
+        arabic: 'font-arabic text-gold text-xl mb-1.5 text-center w-full drop-shadow-[0_2px_12px_hsl(0_0%_0%_/_0.55)]',
+        title: 'font-display font-bold text-foreground text-balance text-center w-full leading-[0.88] tracking-tight drop-shadow-[0_4px_24px_hsl(0_0%_0%_/_0.65)] text-[clamp(1.9rem,8.5vw,2.45rem)]',
+        body: 'text-foreground/85 leading-snug drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium max-w-[min(100%,22rem)] mx-auto text-[0.95rem] text-center text-balance',
     },
     tablet: {
         wrap: 'justify-end items-start px-0 pb-[5%] text-left',

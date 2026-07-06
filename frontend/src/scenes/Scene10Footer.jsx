@@ -9,7 +9,7 @@ import { Instagram, Youtube, Mail, ArrowUpRight } from 'lucide-react';
 export const Scene10Footer = ({ onNavigate }) => {
     return (
         <section
-            className="scene scene-fit scene-fit-all relative bg-[#070707] flex flex-col"
+            className="scene scene-fit scene-fit-all relative bg-[#070707] flex flex-col pb-8 sm:pb-10 md:pb-12"
             aria-label="Footer"
             data-testid="scene-footer"
         >
@@ -75,7 +75,7 @@ export const Scene10Footer = ({ onNavigate }) => {
             </div>
 
             {/* Bottom — Brand mark + copyright */}
-            <div className="border-t border-[hsl(0_0%_100%/0.06)] px-5 md:px-12 py-2 sm:py-3 flex flex-col md:flex-row items-center justify-between gap-2 max-w-7xl mx-auto w-full">
+            <div className="border-t border-[hsl(0_0%_100%/0.06)] px-5 md:px-12 py-2 sm:py-3 pb-[max(2rem,env(safe-area-inset-bottom,0px))] sm:pb-[max(2.5rem,env(safe-area-inset-bottom,0px))] flex flex-col md:flex-row items-center justify-between gap-2 max-w-7xl mx-auto w-full">
                 <button
                     onClick={() => onNavigate?.(1)}
                     className="flex items-center gap-3 group"

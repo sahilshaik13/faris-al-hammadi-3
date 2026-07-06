@@ -24,28 +24,24 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
 
     return (
         <header
-            className={`fixed top-0 left-0 right-0 z-[1000] pt-[env(safe-area-inset-top,0px)] will-change-transform transition-[transform,background-color,backdrop-filter] duration-300 ease-cinematic
+            className={`site-nav-header fixed top-0 left-0 right-0 z-[1000] w-full max-w-full pt-[env(safe-area-inset-top,0px)] will-change-transform transition-[transform,background-color,backdrop-filter] duration-300 ease-cinematic
                 ${navVisible ? 'translate-y-0' : '-translate-y-full pointer-events-none'}
                 ${
                     scrolled
-                        ? 'bg-[hsl(0_0%_3%/0.88)] backdrop-blur-sm'
-                        : 'bg-[hsl(0_0%_0%/0.35)] backdrop-blur-sm'
+                        ? 'bg-[hsl(0_0%_3%/0.92)] backdrop-blur-md border-b border-[hsl(0_0%_100%/0.08)]'
+                        : 'bg-[hsl(0_0%_0%/0.55)] backdrop-blur-md border-b border-[hsl(0_0%_100%/0.12)]'
                 }`}
             aria-hidden={!navVisible}
         >
-            <div
-                className="site-nav-bar flex min-h-11 items-center justify-between gap-3 py-1.5
-                    pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1.25rem,env(safe-area-inset-right,0px))]
-                    sm:min-h-12 sm:py-2 sm:px-6 md:min-h-14 md:py-2.5 md:px-10 lg:px-14"
-            >
+            <div className="site-nav-bar">
                 <button
                     onClick={() => onNavigate?.(1)}
-                    className="site-nav-brand flex h-10 min-w-0 shrink-0 items-center gap-2.5 group"
+                    className="site-nav-brand flex h-10 w-fit max-w-full shrink-0 items-center gap-2 group"
                 >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-primary/15 transition-colors duration-300 group-hover:bg-primary/25">
+                    <span className="site-nav-brand-logo flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-primary/40 bg-primary/15 transition-colors duration-300 group-hover:bg-primary/25">
                         <span className="block h-2 w-2 rounded-full bg-primary shadow-glow" />
                     </span>
-                    <span className="font-display text-sm font-semibold leading-none tracking-wide text-foreground md:text-base">
+                    <span className="truncate font-display text-sm font-semibold leading-none tracking-wide text-foreground md:text-base">
                         Al-Qudwah
                     </span>
                     <span className="hidden sm:inline text-foreground/30 mx-1">|</span>
@@ -54,7 +50,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                     </span>
                 </button>
 
-                <nav className="hidden lg:flex items-center gap-8">
+                <nav className="site-nav-links items-center gap-8">
                     {links.map((l) => (
                         <button
                             key={l.label}
@@ -67,7 +63,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                     ))}
                 </nav>
 
-                <div className="flex shrink-0 items-center gap-3">
+                <div className="site-nav-actions flex items-center justify-end gap-3">
                     <a
                         href={CALENDLY_URL}
                         target="_blank"
@@ -78,7 +74,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                     </a>
                     <button
                         onClick={() => setMobileOpen((v) => !v)}
-                        className="site-nav-menu-btn lg:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-full glass-card text-foreground sm:h-10 sm:w-10"
+                        className="site-nav-menu-btn lg:hidden flex h-9 w-9 items-center justify-center rounded-full text-foreground sm:h-10 sm:w-10"
                         aria-label="Toggle menu"
                     >
                         {mobileOpen ? <X size={18} /> : <Menu size={18} />}
