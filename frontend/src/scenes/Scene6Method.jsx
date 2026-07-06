@@ -1,8 +1,9 @@
-import React, { forwardRef, useLayoutEffect, useRef } from 'react';
+import React, { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CALENDLY_URL, methodSteps } from '@/lib/data';
 import { PINNED_SECTION_SCRUB } from '@/lib/scrollConfig';
+import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 import { getViewportHeight } from '@/lib/stableViewport';
 import useBreakpoint from '@/hooks/useBreakpoint';
 
@@ -59,17 +60,15 @@ function buildSinTrackerPath(viewportWidth, viewportHeight) {
 
 const PIN_SCROLL_BUFFER_VH = 1.5;
 const totalSteps = methodSteps.length;
-const CARD_VIEWPORT_VH = { mobile: 48, tablet: 52, desktop: 50 };
-const CARD_HEIGHT_VH = { mobile: 24, tablet: 22, desktop: 19 };
-const ADJACENT_PEEK_RATIO = 0.1;
 const CARD_EMPHASIS_BLEND = 0.14;
 
-function getCardStackLayout(bp) {
-    const viewportVh = CARD_VIEWPORT_VH[bp] ?? CARD_VIEWPORT_VH.desktop;
-    const cardHeightVh = CARD_HEIGHT_VH[bp] ?? CARD_HEIGHT_VH.desktop;
-    const gapVh = viewportVh / 2 - (0.5 + ADJACENT_PEEK_RATIO) * cardHeightVh;
-    const stepTravelVh = cardHeightVh + gapVh;
-    return { gapVh, stepTravelVh };
+/** Fluid card stack spacing from live viewport — not fixed breakpoints. */
+function getCardStackLayout(viewportHeight = getViewportHeight()) {
+    const vh = Math.max(viewportHeight, 320);
+    const cardHeightPx = Math.max(88, Math.min(vh * 0.24, 210));
+    const gapPx = Math.max(10, Math.min(vh * 0.05, 52));
+    const stepTravelPx = cardHeightPx + gapPx;
+    return { gapPx, cardHeightPx, stepTravelPx };
 }
 
 const StepCard = forwardRef(({ step }, ref) => (
@@ -120,10 +119,20 @@ export const Scene6Method = () => {
     const cardRefs = useRef([]);
     const timelineRef = useRef(null);
     const bp = useBreakpoint();
-    const bpRef = useRef(bp);
-    bpRef.current = bp;
+    const [stackGapPx, setStackGapPx] = useState(() => getCardStackLayout().gapPx);
 
-    const { gapVh } = getCardStackLayout(bp);
+    useEffect(() => {
+        const syncGap = () => setStackGapPx(getCardStackLayout().gapPx);
+        syncGap();
+        window.addEventListener('app-vh-change', syncGap);
+        window.addEventListener('resize', syncGap);
+        window.visualViewport?.addEventListener('resize', syncGap);
+        return () => {
+            window.removeEventListener('app-vh-change', syncGap);
+            window.removeEventListener('resize', syncGap);
+            window.visualViewport?.removeEventListener('resize', syncGap);
+        };
+    }, []);
 
     useLayoutEffect(() => {
         const section = ref.current;
@@ -268,7 +277,7 @@ export const Scene6Method = () => {
         const buildTimeline = () => {
             killTimeline();
 
-            if (!updateTrackerGeometry()) return;
+            if (!updateTrackerGeometry()) return false;
 
             if (cards[0]) {
                 gsap.set(cards[0], { scale: 1, opacity: 1, force3D: true });
@@ -280,7 +289,7 @@ export const Scene6Method = () => {
             }
 
             const centerRange = measurePlaneCenterRange();
-            if (!centerRange) return;
+            if (!centerRange) return false;
 
             const travelPx = Math.abs(centerRange.endY - centerRange.startY);
             const pinScrollDistance = Math.max(
@@ -369,35 +378,77 @@ export const Scene6Method = () => {
             }
 
             timelineRef.current = tl;
+            return true;
+        };
+
+        let attempts = 0;
+        let refreshTimer = null;
+
+        const tryBuild = () => {
+            if (buildTimeline()) {
+                ScrollTrigger.refresh();
+                scheduleScrollTriggerRefresh(120);
+                return;
+            }
+            if (attempts > 40) {
+                scheduleScrollTriggerRefresh(0);
+                return;
+            }
+            attempts += 1;
+            requestAnimationFrame(tryBuild);
         };
 
         const ctx = gsap.context(() => {
-            buildTimeline();
+            tryBuild();
         }, section);
 
         const refresh = () => {
-            buildTimeline();
-            ScrollTrigger.refresh();
+            attempts = 0;
+            tryBuild();
         };
 
-        window.addEventListener('resize', refresh);
-        window.addEventListener('app-vh-change', refresh);
-        /* Run after Scene4's async course-load rebuilds (500ms/1400ms)
-           plus their 120ms scheduled ScrollTrigger.refresh(). */
-        const refreshId = setTimeout(refresh, 1500);
-        const refreshMid = setTimeout(refresh, 1800);
-        const refreshLate = setTimeout(refresh, 3000);
+        const scheduleRefresh = () => {
+            if (refreshTimer) clearTimeout(refreshTimer);
+            refreshTimer = setTimeout(refresh, 160);
+        };
+
+        const onUpstreamPinReady = (event) => {
+            if (event?.detail?.scene === 'classes') scheduleRefresh();
+        };
+
+        const onViewportChange = () => scheduleRefresh();
+
+        window.addEventListener('resize', scheduleRefresh);
+        window.addEventListener('app-vh-change', scheduleRefresh);
+        window.addEventListener('scene-pin-ready', onUpstreamPinReady);
+        window.visualViewport?.addEventListener('resize', onViewportChange);
+        window.visualViewport?.addEventListener('scroll', onViewportChange);
+
+        const sectionResizeObserver = new ResizeObserver(() => scheduleRefresh());
+        if (sectionContentRef.current) sectionResizeObserver.observe(sectionContentRef.current);
+        if (planeViewport) sectionResizeObserver.observe(planeViewport);
+
+        const refreshId = setTimeout(refresh, 600);
+        const refreshMid = setTimeout(refresh, 1400);
+        const refreshLate = setTimeout(refresh, 2600);
+        const refreshFinal = setTimeout(refresh, 4000);
 
         return () => {
             clearTimeout(refreshId);
             clearTimeout(refreshMid);
             clearTimeout(refreshLate);
-            window.removeEventListener('resize', refresh);
-            window.removeEventListener('app-vh-change', refresh);
+            clearTimeout(refreshFinal);
+            if (refreshTimer) clearTimeout(refreshTimer);
+            sectionResizeObserver.disconnect();
+            window.removeEventListener('resize', scheduleRefresh);
+            window.removeEventListener('app-vh-change', scheduleRefresh);
+            window.removeEventListener('scene-pin-ready', onUpstreamPinReady);
+            window.visualViewport?.removeEventListener('resize', onViewportChange);
+            window.visualViewport?.removeEventListener('scroll', onViewportChange);
             killTimeline();
             ctx.revert();
         };
-    }, []);
+    }, [bp, stackGapPx]);
 
     return (
         <section
@@ -487,7 +538,7 @@ export const Scene6Method = () => {
                                     <div
                                         ref={planeRef}
                                         className="pointer-events-auto flex w-full flex-col items-center will-change-transform"
-                                        style={{ gap: `${gapVh}vh` }}
+                                        style={{ gap: `${stackGapPx}px` }}
                                     >
                                         {methodSteps.map((step, i) => (
                                             <StepCard

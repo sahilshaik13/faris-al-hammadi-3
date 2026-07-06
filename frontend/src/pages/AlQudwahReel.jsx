@@ -38,11 +38,16 @@ export default function AlQudwahReel() {
 
         scheduleScrollTriggerRefresh(200);
 
-        const onVhChange = () => scheduleScrollTriggerRefresh(200);
+        const onVhChange = () => scheduleScrollTriggerRefresh(180);
         window.addEventListener('app-vh-change', onVhChange);
+        const onViewportChange = () => scheduleScrollTriggerRefresh(180);
+        window.visualViewport?.addEventListener('resize', onViewportChange);
+        window.visualViewport?.addEventListener('scroll', onViewportChange);
 
         return () => {
             window.removeEventListener('app-vh-change', onVhChange);
+            window.visualViewport?.removeEventListener('resize', onViewportChange);
+            window.visualViewport?.removeEventListener('scroll', onViewportChange);
             gsap.ticker.remove(raf);
             lenis.destroy();
             delete window.__lenis;

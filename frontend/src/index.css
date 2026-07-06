@@ -661,6 +661,14 @@ html.lenis body {
 }
 
 /* ------------------------------------------------------------------
+   Site navigation — mobile alignment
+------------------------------------------------------------------ */
+.site-nav-brand,
+.site-nav-menu-btn {
+    align-self: center;
+}
+
+/* ------------------------------------------------------------------
    Scene 1 hero — mobile threshold & CTA shelf
 ------------------------------------------------------------------ */
 .hero-card-gradient-fallback {
@@ -963,8 +971,8 @@ html.lenis body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* --- SHORT DESKTOP: 1920×1080 @ 125% scaling (≤800px viewport height) --- */
-@media (min-width: 1024px) and (max-height: 800px) {
+/* --- SHORT VIEWPORTS (any width) --- */
+@media (max-height: 800px) {
     /* Classes — reduce header top padding so cards have room */
     .classes-section-header {
         padding-top: 0.75rem;
@@ -1013,26 +1021,32 @@ html.lenis body {
 }
 
 .hero-passage-column--compact {
-    top: calc(3.25rem + env(safe-area-inset-top, 0px));
-    bottom: 11rem;
-    left: 0;
-    right: 0;
+    top: calc(2.9rem + env(safe-area-inset-top, 0px));
+    bottom: calc(clamp(8.5rem, 30dvh, 13rem) + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     height: auto;
-    width: 100%;
-    max-width: none;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    width: min(calc(100% - 2rem), 22rem);
+    max-width: 22rem;
+    padding-left: 0;
+    padding-right: 0;
     padding-top: 0.35rem;
     justify-content: flex-start;
     align-items: center;
     overflow: visible;
 }
 
+.hero-passage-column--compact .hero-passage-stack {
+    margin-inline: auto;
+}
+
 /* Narrow / short mobile — lift copy, tighten type, keep CTAs above carousel */
 @media (max-width: 375px), (max-width: 767px) and (max-height: 700px) {
     .hero-passage-column--compact {
-        top: calc(3rem + env(safe-area-inset-top, 0px));
+        top: calc(3.1rem + env(safe-area-inset-top, 0px));
         bottom: 12rem;
+        width: min(calc(100% - 1.5rem), 21rem);
         padding-top: 0.15rem;
     }
 

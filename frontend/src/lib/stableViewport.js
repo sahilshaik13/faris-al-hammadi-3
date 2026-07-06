@@ -1,75 +1,71 @@
-import { getBreakpoint, isMobile } from '@/lib/breakpoints';
+import { getBreakpoint } from '@/lib/breakpoints';
 
 /**
- * MOBILE ONLY — locks viewport height so URL bar show/hide does not resize scenes.
- * Tablet and desktop use standard 100vh in CSS.
+ * Keeps --app-vh in sync with the visible viewport (browser chrome included).
+ * Uses visualViewport so mobile URL bars resize scenes instead of clipping them.
  */
 export function initStableViewport() {
     if (typeof window === 'undefined') return () => {};
 
-    if (!isMobile()) {
-        document.documentElement.style.removeProperty('--app-vh');
-        document.documentElement.style.removeProperty('--app-vh-unit');
-        return () => {};
-    }
+    let rafId = 0;
+    let lastHeight = 0;
 
     const measure = () =>
         Math.round(window.visualViewport?.height ?? window.innerHeight);
 
     const apply = (px) => {
         const h = Math.max(px, 1);
+        if (h === lastHeight) return;
+        lastHeight = h;
         document.documentElement.style.setProperty('--app-vh', `${h}px`);
         document.documentElement.style.setProperty('--app-vh-unit', `${h * 0.01}px`);
+        window.dispatchEvent(new Event('app-vh-change'));
     };
 
-    let samples = [];
-    const sample = () => {
-        samples.push(measure());
-        apply(Math.max(...samples));
+    const sync = () => {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => apply(measure()));
     };
 
-    sample();
-    requestAnimationFrame(sample);
-    [50, 150, 350].forEach((ms) => setTimeout(sample, ms));
+    sync();
+    [50, 150, 350, 800, 1600].forEach((ms) => setTimeout(sync, ms));
 
-    const onOrientation = () => {
-        if (!isMobile()) return;
-        samples = [];
-        setTimeout(() => {
-            apply(measure());
-            window.dispatchEvent(new Event('app-vh-change'));
-        }, 120);
-    };
+    const onOrientation = () => setTimeout(sync, 120);
 
+    window.addEventListener('resize', sync);
     window.addEventListener('orientationchange', onOrientation);
-
-    const onResize = () => {
-        const bp = getBreakpoint();
-        if (bp !== 'mobile') {
-            document.documentElement.style.removeProperty('--app-vh');
-            document.documentElement.style.removeProperty('--app-vh-unit');
-            return;
-        }
-        sample();
-    };
-    window.addEventListener('resize', onResize);
+    window.visualViewport?.addEventListener('resize', sync);
+    window.visualViewport?.addEventListener('scroll', sync);
 
     return () => {
+        cancelAnimationFrame(rafId);
+        window.removeEventListener('resize', sync);
         window.removeEventListener('orientationchange', onOrientation);
-        window.removeEventListener('resize', onResize);
+        window.visualViewport?.removeEventListener('resize', sync);
+        window.visualViewport?.removeEventListener('scroll', sync);
         document.documentElement.style.removeProperty('--app-vh');
         document.documentElement.style.removeProperty('--app-vh-unit');
     };
 }
 
-/** ScrollTrigger pin distance — tier-specific height. */
+/** ScrollTrigger pin distance — matches the live visible viewport height. */
 export function getViewportHeight() {
     if (typeof window === 'undefined') return 0;
-    const bp = getBreakpoint();
-    if (bp === 'mobile') {
-        const css = getComputedStyle(document.documentElement).getPropertyValue('--app-vh');
-        const parsed = parseFloat(css);
-        if (parsed > 0) return Math.round(parsed);
-    }
-    return Math.round(window.innerHeight);
+
+    const css = getComputedStyle(document.documentElement).getPropertyValue('--app-vh');
+    const parsed = parseFloat(css);
+    if (parsed > 0) return Math.round(parsed);
+
+    return Math.round(window.visualViewport?.height ?? window.innerHeight);
+}
+
+/** Fluid layout helper — maps viewport width to a value between min and max. */
+export function fluidSize(width, { min, max, minWidth = 320, maxWidth = 1440 }) {
+    const w = Math.max(minWidth, Math.min(maxWidth, width));
+    const t = (w - minWidth) / (maxWidth - minWidth);
+    return min + (max - min) * t;
+}
+
+export function getBreakpointTier(width = typeof window !== 'undefined' ? window.innerWidth : 1024) {
+    return getBreakpoint(width);
 }

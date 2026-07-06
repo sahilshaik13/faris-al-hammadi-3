@@ -107,13 +107,8 @@ export const Scene4Classes = () => {
         const fill = progressFillRef.current;
         if (!section || !track || loading) return;
 
-        const getRightPadding = () => {
-            const vw = window.innerWidth;
-            if (vw <= 767) return 16;
-            if (vw >= 1024) return 56;
-            if (vw >= 768) return 40;
-            return 20;
-        };
+        const getRightPadding = () =>
+            Math.round(Math.max(16, Math.min(56, window.innerWidth * 0.045)));
 
         let cachedPinDistance = 0;
 
@@ -260,9 +255,10 @@ export const Scene4Classes = () => {
                 ScrollTrigger.refresh();
                 scheduleScrollTriggerRefresh(120);
                 scheduleImageLoadRefresh();
+                window.dispatchEvent(new CustomEvent('scene-pin-ready', { detail: { scene: 'classes' } }));
                 return;
             }
-            if (attempts > 24) {
+            if (attempts > 36) {
                 scheduleScrollTriggerRefresh(0);
                 return;
             }
@@ -281,8 +277,10 @@ export const Scene4Classes = () => {
             refreshTimer = setTimeout(() => {
                 refresh();
                 scheduleScrollTriggerRefresh(120);
-            }, 200);
+            }, 160);
         };
+
+        const onViewportChange = () => scheduleRefresh();
 
         const ctx = gsap.context(() => {
             gsap.set(track, { x: 0, force3D: true });
@@ -294,21 +292,27 @@ export const Scene4Classes = () => {
 
         window.addEventListener('app-vh-change', scheduleRefresh);
         window.addEventListener('resize', scheduleRefresh);
+        window.visualViewport?.addEventListener('resize', onViewportChange);
+        window.visualViewport?.addEventListener('scroll', onViewportChange);
 
         // Cards/images may layout after first paint — retry pin timeline setup.
-        const rebuildSoon = setTimeout(refresh, 500);
-        const rebuildLater = setTimeout(refresh, 1400);
+        const rebuildSoon = setTimeout(refresh, 400);
+        const rebuildLater = setTimeout(refresh, 1200);
         const rebuildMobile =
-            bp === 'mobile' ? setTimeout(refresh, 2800) : undefined;
+            bp === 'mobile' ? setTimeout(refresh, 2400) : undefined;
+        const rebuildFinal = setTimeout(refresh, 3600);
 
         return () => {
             clearTimeout(rebuildSoon);
             clearTimeout(rebuildLater);
+            clearTimeout(rebuildFinal);
             if (rebuildMobile) clearTimeout(rebuildMobile);
             if (refreshTimer) clearTimeout(refreshTimer);
             resizeObserver.disconnect();
             window.removeEventListener('app-vh-change', scheduleRefresh);
             window.removeEventListener('resize', scheduleRefresh);
+            window.visualViewport?.removeEventListener('resize', onViewportChange);
+            window.visualViewport?.removeEventListener('scroll', onViewportChange);
             killTimeline();
             ctx.revert();
         };
@@ -323,7 +327,7 @@ export const Scene4Classes = () => {
         >
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
 
-            <header className="classes-section-header relative z-30 shrink-0 px-4 sm:px-8 md:px-12 pt-20 sm:pt-16 md:pt-14 lg:pt-10 pb-1 md:pb-1">
+            <header className="classes-section-header relative z-30 shrink-0 px-[clamp(1rem,4vw,3rem)] pt-[clamp(3.5rem,10vw,5rem)] pb-1">
                 <div className="font-arabic text-gold text-base sm:text-lg">الفصول</div>
                 <h2 className="font-display font-bold text-foreground text-balance text-[clamp(1.75rem,6vw,2.5rem)] sm:text-3xl md:text-3xl lg:text-5xl xl:text-6xl leading-[0.88] mt-0.5 sm:mt-1">
                     {loading ? 'Loading ways to grow.' : `${countWord} Ways to Grow`}

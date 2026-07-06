@@ -24,7 +24,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
 
     return (
         <header
-            className={`fixed top-0 left-0 right-0 z-[1000] pt-[env(safe-area-inset-top)] will-change-transform transition-[transform,background-color,backdrop-filter] duration-300 ease-cinematic
+            className={`fixed top-0 left-0 right-0 z-[1000] pt-[env(safe-area-inset-top,0px)] will-change-transform transition-[transform,background-color,backdrop-filter] duration-300 ease-cinematic
                 ${navVisible ? 'translate-y-0' : '-translate-y-full pointer-events-none'}
                 ${
                     scrolled
@@ -33,15 +33,19 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                 }`}
             aria-hidden={!navVisible}
         >
-            <div className="flex items-center justify-between px-4 sm:px-6 md:px-10 lg:px-14 py-3 sm:py-4 md:py-5">
+            <div
+                className="site-nav-bar flex min-h-11 items-center justify-between gap-3 py-1.5
+                    pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1.25rem,env(safe-area-inset-right,0px))]
+                    sm:min-h-12 sm:py-2 sm:px-6 md:min-h-14 md:py-2.5 md:px-10 lg:px-14"
+            >
                 <button
                     onClick={() => onNavigate?.(1)}
-                    className="flex items-center gap-3 group"
+                    className="site-nav-brand flex h-10 min-w-0 shrink-0 items-center gap-2.5 group"
                 >
-                    <span className="w-7 h-7 rounded-md bg-primary/15 border border-primary/30 grid place-items-center transition-colors duration-300 group-hover:bg-primary/25">
-                        <span className="block w-2 h-2 rounded-full bg-primary shadow-glow" />
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-primary/15 transition-colors duration-300 group-hover:bg-primary/25">
+                        <span className="block h-2 w-2 rounded-full bg-primary shadow-glow" />
                     </span>
-                    <span className="font-display font-semibold tracking-wide text-foreground text-sm md:text-base">
+                    <span className="font-display text-sm font-semibold leading-none tracking-wide text-foreground md:text-base">
                         Al-Qudwah
                     </span>
                     <span className="hidden sm:inline text-foreground/30 mx-1">|</span>
@@ -63,7 +67,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                     ))}
                 </nav>
 
-                <div className="flex items-center gap-3">
+                <div className="flex shrink-0 items-center gap-3">
                     <a
                         href={CALENDLY_URL}
                         target="_blank"
@@ -74,7 +78,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                     </a>
                     <button
                         onClick={() => setMobileOpen((v) => !v)}
-                        className="lg:hidden w-10 h-10 grid place-items-center rounded-full glass-card text-foreground"
+                        className="site-nav-menu-btn lg:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-full glass-card text-foreground sm:h-10 sm:w-10"
                         aria-label="Toggle menu"
                     >
                         {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -83,7 +87,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
             </div>
 
             {mobileOpen && (
-                <div className="lg:hidden border-t border-[hsl(0_0%_100%/0.06)] bg-[hsl(0_0%_3%/0.97)] px-6 py-6 animate-fade-in">
+                <div className="site-nav-mobile-panel lg:hidden border-t border-[hsl(0_0%_100%/0.06)] bg-[hsl(0_0%_3%/0.97)] px-[max(1.5rem,env(safe-area-inset-left,0px))] pr-[max(1.5rem,env(safe-area-inset-right,0px))] py-6 animate-fade-in">
                     <nav className="flex flex-col gap-4">
                         {links.map((l) => (
                             <button
