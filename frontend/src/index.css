@@ -1104,7 +1104,7 @@ html.lenis body {
 
 .hero-passage-column--compact {
     position: absolute;
-    top: calc(10.5rem + env(safe-area-inset-top, 0px));
+    top: calc(8.5rem + env(safe-area-inset-top, 0px));
     bottom: calc(clamp(8.5rem, 30dvh, 13rem) + env(safe-area-inset-bottom, 0px));
     left: 0;
     right: 0;
@@ -1153,7 +1153,7 @@ html.lenis body {
 /* Narrow / short mobile — lift copy, tighten type, keep CTAs above carousel */
 @media (max-width: 375px), (max-width: 767px) and (max-height: 700px) {
     .hero-passage-column--compact {
-        top: calc(11rem + env(safe-area-inset-top, 0px));
+        top: calc(9rem + env(safe-area-inset-top, 0px));
         bottom: 12rem;
         width: min(calc(100% - 1.5rem), 21rem);
         padding-top: 0.15rem;
