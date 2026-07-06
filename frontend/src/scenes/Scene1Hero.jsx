@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { heroClasses, CALENDLY_URL } from '@/lib/data';
 import { Button } from '@/components/ui/button';
-import { MobileOnly, TabletOnly, DesktopOnly } from '@/components/Responsive';
 import HeroLayoutMobile from '@/components/hero/HeroLayoutMobile';
 import HeroLayoutTablet from '@/components/hero/HeroLayoutTablet';
 import HeroLayoutDesktop from '@/components/hero/HeroLayoutDesktop';
+import useBreakpoint from '@/hooks/useBreakpoint';
 
 const HERO_BG = `${process.env.PUBLIC_URL || ''}/images/bg.svg`;
 
@@ -12,6 +12,7 @@ const HERO_AUTOPLAY_MS = 5500;
 const HERO_NAV_INACTIVITY_MS = 3000;
 
 export const Scene1Hero = ({ onCTA }) => {
+    const breakpoint = useBreakpoint();
     const [currentIndex, setCurrentIndex] = useState(0);
     const total = heroClasses.length;
     const autoplayRef = useRef(null);
@@ -116,15 +117,9 @@ export const Scene1Hero = ({ onCTA }) => {
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
             <div className="absolute inset-0 pointer-events-none hero-desktop-curve-shade" aria-hidden />
 
-            <MobileOnly>
-                <HeroLayoutMobile {...layoutProps} />
-            </MobileOnly>
-            <TabletOnly>
-                <HeroLayoutTablet {...layoutProps} />
-            </TabletOnly>
-            <DesktopOnly>
-                <HeroLayoutDesktop {...layoutProps} />
-            </DesktopOnly>
+            {breakpoint === 'mobile' && <HeroLayoutMobile {...layoutProps} />}
+            {breakpoint === 'tablet' && <HeroLayoutTablet {...layoutProps} />}
+            {breakpoint === 'desktop' && <HeroLayoutDesktop {...layoutProps} />}
 
             <div className="hidden sm:flex absolute bottom-2 left-1/2 -translate-x-1/2 z-20 items-center gap-2 font-display text-[0.55rem] tracking-[0.4em] uppercase text-foreground/40 animate-drift">
                 <span className="w-px h-4 sm:h-6 bg-foreground/30" />

@@ -663,6 +663,10 @@ html.lenis body {
 /* ------------------------------------------------------------------
    Scene 1 hero — mobile threshold & CTA shelf
 ------------------------------------------------------------------ */
+.hero-card-gradient-fallback {
+    background: linear-gradient(145deg, #2e8a56 0%, #9ec185 36%, #f5f5f5 64%, #2e8a56 100%);
+}
+
 .hero-threshold-sill {
     width: min(72%, 11rem);
     height: 1px;
