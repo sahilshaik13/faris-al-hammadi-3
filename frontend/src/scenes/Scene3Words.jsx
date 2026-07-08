@@ -123,10 +123,6 @@ export const Scene3Words = () => {
                     <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vmin] h-[80vmin] rounded-full bg-primary/45 blur-[140px] max-lg:perf-soft-blur" />
                 </motion.div>
 
-                <div className="absolute top-20 md:top-24 left-1/2 -translate-x-1/2 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45 z-10">
-                    04 · The Words
-                </div>
-
                 <div className="relative flex-1 min-h-0 w-full max-w-5xl mx-auto px-6 flex items-center justify-center pt-16 mobile:pt-16 tablet:pt-20 tablet:px-10 desktop:pt-[5.5rem] desktop:px-12 desktop:pb-2">
                     <div className="flex flex-col items-center justify-center text-center w-full max-h-full relative">
                         <motion.span

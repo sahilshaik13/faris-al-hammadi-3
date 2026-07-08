@@ -3,11 +3,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Placeholder from '@/components/Placeholder';
 import {
-    countToWord,
     getCourseGuestUrl,
     getWebsiteCoursesSnapshot,
     loadWebsiteCourses,
-    splitCourseTitle,
 } from '@/lib/lmsCourses';
 import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 import { getViewportHeight } from '@/lib/stableViewport';
@@ -29,9 +27,6 @@ export const Scene4Classes = () => {
     const [courses, setCourses] = useState(initialCourses);
     const [loading, setLoading] = useState(initialCourses.length === 0);
     const [fetchError, setFetchError] = useState('');
-
-    const activeCount = courses.length;
-    const countWord = countToWord(activeCount);
 
     useEffect(() => {
         const snapshot = getWebsiteCoursesSnapshot() ?? [];
@@ -257,12 +252,9 @@ export const Scene4Classes = () => {
             <div className="absolute inset-0 pattern-islamic opacity-25 pointer-events-none" />
 
             <header className="classes-section-header relative z-30 shrink-0 px-4 sm:px-8 md:px-12 pt-20 sm:pt-16 md:pt-20 pb-1 md:pb-2">
-                <div className="font-display text-[0.55rem] sm:text-[0.6rem] tracking-[0.4em] uppercase text-foreground/45">
-                    05 · The Classes
-                </div>
                 <div className="font-arabic text-gold text-base sm:text-lg mt-1">الفصول</div>
                 <h2 className="font-display font-bold text-foreground text-balance text-[clamp(1.75rem,6vw,2.5rem)] sm:text-3xl md:text-3xl lg:text-5xl xl:text-6xl leading-[0.88] mt-0.5 sm:mt-1">
-                    {loading ? 'Loading paths.' : `${countWord} paths.`}
+                    {loading ? 'Loading paths.' : 'Three ways to grow'}
                     <span className="block text-foreground/55 font-light">One direction.</span>
                 </h2>
             </header>
@@ -273,7 +265,7 @@ export const Scene4Classes = () => {
                         {[0, 1, 2].map((i) => (
                             <div
                                 key={i}
-                                className="shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] aspect-[3/4] max-h-[46vh] rounded-3xl bg-foreground/5 animate-pulse"
+                                className="shrink-0 w-[86vw] sm:w-[62vw] md:w-[48vw] lg:w-[42vw] xl:w-[36vw] aspect-[16/10] max-h-[38vh] rounded-3xl bg-foreground/5 animate-pulse"
                                 aria-hidden
                             />
                         ))}
@@ -303,8 +295,6 @@ export const Scene4Classes = () => {
 };
 
 const ClassCard = ({ course, index }) => {
-    const cardNum = String(index + 1).padStart(2, '0');
-    const { primary, secondary } = splitCourseTitle(course.title);
     const href = getCourseGuestUrl(course.id);
     const hasThumbnail = Boolean(course.display_thumbnail_url);
 
@@ -313,7 +303,7 @@ const ClassCard = ({ course, index }) => {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative shrink-0 w-[78vw] sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw] aspect-[3/4] max-h-[46vh] sm:max-h-[52vh] md:max-h-[52vh] lg:max-h-[55vh] rounded-3xl overflow-hidden glass-card group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="relative shrink-0 w-[86vw] sm:w-[62vw] md:w-[48vw] lg:w-[42vw] xl:w-[36vw] aspect-[16/10] max-h-[38vh] sm:max-h-[40vh] md:max-h-[42vh] lg:max-h-[44vh] rounded-3xl overflow-hidden glass-card group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
             data-testid={`class-card-${course.id}`}
             data-class-card
             aria-label={`Open ${course.title} in the learning platform`}
@@ -337,23 +327,6 @@ const ClassCard = ({ course, index }) => {
                 ) : (
                     <Placeholder tone="tone-scholar" label={course.title} overlay={0.22} />
                 )}
-            </div>
-
-            <div
-                className="absolute z-[4] pointer-events-none select-none font-display font-bold leading-[0.82] drop-shadow-[0_4px_28px_hsl(0_0%_0%_/_0.55)] right-0 bottom-[-0.06em] sm:right-1 md:right-2 md:bottom-[-0.1em] text-foreground/[0.32] group-hover:text-foreground/[0.42] transition-colors duration-700"
-                style={{ fontSize: 'clamp(5.5rem, 22vw, 11rem)' }}
-                aria-hidden
-            >
-                {cardNum}
-            </div>
-
-            <div className="absolute inset-0 z-[5] flex flex-col justify-end p-5 sm:p-6 md:p-7 bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none">
-                <h3 className="font-display font-bold text-foreground text-xl sm:text-2xl lg:text-3xl leading-[0.92] uppercase mt-2">
-                    {primary}
-                    {secondary ? (
-                        <span className="block text-foreground/85">{secondary}</span>
-                    ) : null}
-                </h3>
             </div>
 
             <div className="absolute inset-0 ring-1 ring-inset ring-[hsl(0_0%_100%/0.06)] group-hover:ring-primary/40 transition-all duration-700 ease-cinematic rounded-3xl pointer-events-none" />

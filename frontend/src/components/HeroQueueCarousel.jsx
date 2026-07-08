@@ -62,7 +62,7 @@ function getArcLayout(slotPos, containerW, cardW, radius) {
     const isActive = slotPos === 0;
     const drop = centerY / radius;
     const scale = isActive ? 1 : 0.9 - drop * 0.04;
-    const opacity = isActive ? 1 : 0.58 - drop * 0.08;
+    const opacity = 1;
     const zIndex = isActive ? 50 : 48 - Math.abs(slotPos);
     const rotateZ = isActive ? 0 : (CENTER_ANGLE - angleDeg) * 0.35;
 
@@ -142,7 +142,7 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
                         >
                             <BorderGlow
                                 glowColor="146 50 36"
-                                backgroundColor="rgba(10,10,10,0.6)"
+                                backgroundColor="rgba(10,10,10,0.86)"
                                 borderRadius={24}
                                 className="w-full h-full text-left"
                                 animated={false}

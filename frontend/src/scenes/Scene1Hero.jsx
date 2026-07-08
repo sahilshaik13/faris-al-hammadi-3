@@ -77,7 +77,7 @@ export const Scene1Hero = ({ onCTA }) => {
                 data-testid="hero-cta-walk"
                 className="hero-cta-btn btn-glass !h-auto"
             >
-                Browse Classes
+                Explore Classes
             </Button>
         </>
     );
@@ -107,7 +107,7 @@ export const Scene1Hero = ({ onCTA }) => {
                 />
                 <div
                     className="absolute inset-0 z-[2] pointer-events-none"
-                    style={{ background: 'hsl(0 0% 0% / 0.65)' }}
+                    style={{ background: 'hsl(0 0% 0% / 0.36)' }}
                     aria-hidden
                 />
                 <div className="absolute inset-0 pointer-events-none hero-bg-vignette" aria-hidden />
@@ -125,11 +125,6 @@ export const Scene1Hero = ({ onCTA }) => {
             <DesktopOnly>
                 <HeroLayoutDesktop {...layoutProps} />
             </DesktopOnly>
-
-            <div className="hidden sm:flex absolute bottom-2 left-1/2 -translate-x-1/2 z-20 items-center gap-2 font-display text-[0.55rem] tracking-[0.4em] uppercase text-foreground/40 animate-drift">
-                <span className="w-px h-4 sm:h-6 bg-foreground/30" />
-                Scroll
-            </div>
         </section>
     );
 };

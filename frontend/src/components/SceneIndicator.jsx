@@ -33,13 +33,6 @@ export const SceneIndicator = ({ activeScene = 1, onNavigate }) => {
                         className="group relative flex items-center gap-3 transition-all duration-500 ease-cinematic"
                     >
                         <span
-                            className={`absolute right-full mr-3 whitespace-nowrap text-[0.65rem] tracking-[0.25em] uppercase font-display text-foreground/70 transition-opacity duration-300 ${
-                                active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                            }`}
-                        >
-                            {String(s.id).padStart(2, '0')} · {s.name}
-                        </span>
-                        <span
                             className={`block transition-all duration-500 ease-cinematic rounded-full ${
                                 active
                                     ? 'h-6 w-[3px] bg-primary shadow-glow'

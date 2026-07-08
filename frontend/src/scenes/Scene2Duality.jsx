@@ -15,18 +15,15 @@ const LeftPanel = ({ inView }) => (
             overlay={0.4}
         />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none z-[3]" />
-        <span className="hidden md:block absolute left-3 bottom-10 writing-vertical-flip font-display font-bold text-[0.7rem] tracking-[0.3em] text-foreground/30 z-[5]">
-            THE ARENA
-        </span>
-        <div className="absolute bottom-5 sm:bottom-7 md:bottom-9 left-4 sm:left-6 md:left-10 right-3 sm:right-5 md:right-8 z-[6]">
+        <div className="absolute bottom-5 sm:bottom-7 md:bottom-10 left-4 sm:left-6 md:left-10 right-3 sm:right-5 md:right-8 z-[6]">
             <div className="text-sage uppercase font-display font-medium tracking-[0.3em] text-[0.55rem] sm:text-[0.65rem] mb-1.5 sm:mb-2">
                 Discipline
             </div>
-            <div className="font-display font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-                5 DAYS / WEEK
+            <div className="font-display font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-4xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                Trains the body, Builds the mind
             </div>
-            <div className="text-foreground/75 mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm">
-                No shortcuts. No excuses.
+            <div className="text-gold mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm">
+                Guards the soul.
             </div>
         </div>
     </motion.div>
@@ -49,21 +46,18 @@ const RightPanel = ({ inView }) => (
             overlay={0.3}
         />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/65 to-transparent pointer-events-none z-[3]" />
-        <span className="hidden md:block absolute right-0 bottom-10 writing-vertical font-arabic font-bold text-3xl text-gold/30 z-[5] pointer-events-none">
-            القدوة
-        </span>
         <div
-            className="absolute bottom-5 sm:bottom-7 md:bottom-9 right-4 sm:right-5 md:right-6 left-3 sm:left-5 md:left-8 z-[6] text-right md:pr-5 lg:pr-6"
+            className="absolute bottom-5 sm:bottom-7 md:bottom-10 right-4 sm:right-5 md:right-6 left-3 sm:left-5 md:left-8 z-[6] text-right md:pr-5 lg:pr-6"
             dir="rtl"
         >
             <div className="text-gold uppercase font-arabic font-bold tracking-[0.2em] text-[0.65rem] sm:text-xs md:text-sm mb-1 sm:mb-1.5">
-                القيم
+                الهداية
             </div>
-            <div className="font-arabic font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-                ١٠+ سنوات
+            <div className="font-arabic font-bold text-foreground text-lg sm:text-3xl md:text-4xl lg:text-[2.375rem] leading-[0.95] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                قيم إسلامية واضحة
             </div>
             <div className="font-arabic text-gold/90 mt-1 sm:mt-1.5 text-[0.65rem] sm:text-xs md:text-sm">
-                القدوة في العمل لا في الكلام
+                عملية وواقعية للشباب
             </div>
         </div>
     </motion.div>
@@ -94,7 +88,7 @@ export const Scene2Duality = () => {
             />
 
             <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[20] text-center pointer-events-none w-[92%] sm:w-auto px-4"
+                className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 z-[20] text-center pointer-events-none w-[92%] sm:w-auto px-4"
                 style={{ textShadow: '0 0 40px hsl(0 0% 0% / 0.92)' }}
             >
                 <motion.div
@@ -103,8 +97,8 @@ export const Scene2Duality = () => {
                     transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 >
                     <div className="font-display font-bold text-foreground leading-[0.85] text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
-                        SAME
-                        <span className="block">MAN.</span>
+                        FARIS
+                        <span className="block">AL HAMMADI</span>
                     </div>
                     <div className="font-display text-foreground/55 mt-3 sm:mt-4 text-[0.6rem] sm:text-xs tracking-[0.4em] uppercase">
                         Athlete · Mentor · Believer
@@ -112,9 +106,6 @@ export const Scene2Duality = () => {
                 </motion.div>
             </div>
 
-            <div className="absolute top-20 sm:top-24 left-1/2 -translate-x-1/2 z-20 font-display text-[0.6rem] tracking-[0.4em] uppercase text-foreground/40">
-                02 · The Duality
-            </div>
         </section>
     );
 };

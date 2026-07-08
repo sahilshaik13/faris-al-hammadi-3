@@ -8,7 +8,7 @@ export const imageFiles = {
     quranReading: 'quran-reading.svg',
     deadlift: 'deadlift.svg',
     kettlebell: 'kettlebell.svg',
-    retreatDusk: 'retreat-at-dusk.svg',
+    retreatDusk: 'retreat-at-dusk.png',
     retreatClass: 'retreat.svg',
     rowingOutdoor: 'retreat.svg',
     doorwayHorizon: 'doorway-horizon.svg',

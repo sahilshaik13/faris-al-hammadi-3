@@ -3,6 +3,28 @@ import { MeshGradient } from '@paper-design/shaders-react';
 
 const HERO_GRADIENT_COLORS = ['#2e8a56', '#f5f5f5', '#9ec185', '#2e8a56'];
 
+const FITNESS_GRADIENT = {
+    colors: ['#ffffff', '#6345457d', '#b7dc84', '#e9eee2'],
+    distortion: 0.75,
+    swirl: 0.09,
+    grainMixer: 0,
+    grainOverlay: 0,
+    speed: 1,
+    scale: 2,
+    rotation: 8,
+};
+
+const FULFILLMENT_GRADIENT = {
+    colors: ['#ffffff', '#6345457d', '#ffa200', '#f2ff0070'],
+    distortion: 0.75,
+    swirl: 0.09,
+    grainMixer: 0,
+    grainOverlay: 0,
+    speed: 1,
+    scale: 2,
+    rotation: 8,
+};
+
 /** Same palette — distinct motion per card (speed, swirl, distortion, scale, rotation, offset). */
 const HERO_GRADIENT_MOVEMENT = [
     {
@@ -37,22 +59,32 @@ const HERO_GRADIENT_MOVEMENT = [
     },
 ];
 
+const CARD_GRADIENTS = {
+    1: FITNESS_GRADIENT,
+    2: FULFILLMENT_GRADIENT,
+};
+
 export default function HeroCardGradient({ index = 0, active = true }) {
     const motion = HERO_GRADIENT_MOVEMENT[index % HERO_GRADIENT_MOVEMENT.length];
+    const gradient = CARD_GRADIENTS[index] ?? {
+        colors: HERO_GRADIENT_COLORS,
+        grainMixer: 0,
+        grainOverlay: 0,
+        ...motion,
+    };
 
     return (
         <div className="absolute inset-0 overflow-hidden">
             <MeshGradient
-                colors={HERO_GRADIENT_COLORS}
-                grainMixer={0}
-                grainOverlay={0}
+                width={1280}
+                height={720}
                 maxPixelCount={90000}
-                {...motion}
+                {...gradient}
                 style={{ width: '100%', height: '100%' }}
             />
             <div
                 className="absolute inset-0 pointer-events-none z-[2]"
-                style={{ background: `hsl(0 0% 0% / ${active ? 0.12 : 0.38})` }}
+                style={{ background: `hsl(0 0% 0% / ${active ? 0.1 : 0.16})` }}
                 aria-hidden
             />
         </div>

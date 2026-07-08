@@ -13,9 +13,6 @@ const stagger = {
     show: { transition: { staggerChildren: 0.11, delayChildren: 0.2 } },
 };
 
-const HERO_SUBCOPY =
-    'Al-Qudwah helps young Muslim men grow through private mentorship, practical courses, and retreats with Faris Al Hammadi';
-
 const COMPACT = {
     mobile: {
         wrap: 'justify-end items-center px-1 pb-[4%] text-center',
@@ -92,19 +89,6 @@ export default function HeroPassageCopy({ ctaButtons, align = 'center', variant,
                         Become the Man Allah Created You to Be.
                     </motion.h1>
                 </>
-            )}
-            {showBody && (
-                <motion.p
-                    variants={item}
-                    className={
-                        compact?.body ??
-                        `text-foreground/75 leading-relaxed drop-shadow-[0_2px_14px_hsl(0_0%_0%_/_0.5)] font-medium text-balance ${
-                            centered ? 'mt-1 max-w-[min(100%,22rem)] text-base' : 'max-w-[28rem] text-lg'
-                        }`
-                    }
-                >
-                    {HERO_SUBCOPY}
-                </motion.p>
             )}
             {!centered && part === 'all' && (
                 <motion.div variants={item} className="flex flex-row flex-nowrap gap-3 justify-start mt-7">

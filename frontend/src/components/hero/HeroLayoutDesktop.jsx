@@ -24,12 +24,11 @@ export default function HeroLayoutDesktop({
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                 >
-                    <div className="hero-passage-stack flex w-full flex-col items-start">
+                    <div className="hero-passage-stack flex w-full translate-y-8 flex-col items-start">
                         <HeroPassageShade />
                         <HeroHeadlineDoor tier="desktop">
                             <HeroPassageCopy ctaButtons={ctaButtons} align="left" variant="desktop" part="headline" />
                         </HeroHeadlineDoor>
-                        <HeroPassageCopy ctaButtons={ctaButtons} align="left" variant="desktop" part="body" />
                         <motion.div
                             className="hero-cta-row hero-cta-row--start mt-6"
                             initial={{ opacity: 0, y: 16 }}
