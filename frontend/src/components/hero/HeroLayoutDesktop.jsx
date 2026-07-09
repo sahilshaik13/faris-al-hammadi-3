@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import HeroQueueCarousel from '@/components/HeroQueueCarousel';
-import HeroCarouselNav from '@/components/hero/HeroCarouselNav';
 import HeroHeadlineDoor from '@/components/hero/HeroHeadlineDoor';
 import HeroPassageCopy from '@/components/hero/HeroPassageCopy';
 import HeroPassageShade from '@/components/hero/HeroPassageShade';
@@ -9,9 +8,6 @@ import HeroPassageShade from '@/components/hero/HeroPassageShade';
 export default function HeroLayoutDesktop({
     currentIndex,
     onSelectSlide,
-    onPrev,
-    onNext,
-    total,
     ctaButtons,
 }) {
     return (
@@ -42,16 +38,9 @@ export default function HeroLayoutDesktop({
                 </motion.div>
             </div>
 
-            <div className="absolute left-[46%] right-4 xl:right-6 top-[65%] -translate-y-1/2 w-[52%] max-w-[860px] z-30 pointer-events-none">
+            <div className="absolute left-[39%] right-2 xl:right-4 top-[58%] -translate-y-1/2 w-[60%] max-w-[1120px] z-30 pointer-events-none">
                 <div className="pointer-events-auto z-20 flex w-full flex-col items-center gap-3">
                     <HeroQueueCarousel tier="desktop" currentIndex={currentIndex} onSelect={onSelectSlide} />
-                    <HeroCarouselNav
-                        className="flex"
-                        currentIndex={currentIndex}
-                        total={total}
-                        onPrev={onPrev}
-                        onNext={onNext}
-                    />
                 </div>
             </div>
         </>

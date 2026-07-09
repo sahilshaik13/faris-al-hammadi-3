@@ -112,7 +112,7 @@ export const Scene3Words = () => {
     return (
         <section
             ref={ref}
-            className="scene scene-words-scroll bg-background relative z-[1]"
+            className="scene scene-words-scroll scene-words-voices-bg relative z-[1]"
             style={{ '--words-scroll-distance': `${WORDS_SCROLL_VH[bp]}vh` }}
             aria-label="The Words"
             data-testid="scene-words"

@@ -9,6 +9,8 @@ export const imageFiles = {
     deadlift: 'deadlift.svg',
     kettlebell: 'kettlebell.svg',
     retreatDusk: 'retreat-at-dusk.png',
+    retreatBackground: 'retreat-background.png',
+    sameMan: 'same-man.png',
     retreatClass: 'retreat.svg',
     rowingOutdoor: 'retreat.svg',
     doorwayHorizon: 'doorway-horizon.svg',
@@ -29,6 +31,8 @@ const QURAN_READING = local(imageFiles.quranReading);
 const DEADLIFT = local(imageFiles.deadlift);
 const KETTLEBELL = local(imageFiles.kettlebell);
 const RETREAT_NIGHT = local(imageFiles.retreatDusk);
+const RETREAT_BACKGROUND = local(imageFiles.retreatBackground);
+const SAME_MAN = local(imageFiles.sameMan);
 const RETREAT_CLASS = local(imageFiles.retreatClass);
 const ROWING_OUTDOOR = local(imageFiles.rowingOutdoor);
 const DOORWAY_HORIZON = local(imageFiles.doorwayHorizon);
@@ -47,6 +51,8 @@ export const criticalImageAssets = [
     DEADLIFT,
     KETTLEBELL,
     RETREAT_NIGHT,
+    RETREAT_BACKGROUND,
+    SAME_MAN,
     RETREAT_CLASS,
     ROWING_OUTDOOR,
     MID_REP_FOCUS,
@@ -65,7 +71,7 @@ export const imageMap = {
     'Image 8 — Mid-rep focus': MID_REP_FOCUS,
     'Image 9 — Deadlift starting position': DEADLIFT,
     'Image 13 — Rowing → outdoor': ROWING_OUTDOOR,
-    'Image 13 — Retreat at dusk (sky)': RETREAT_NIGHT,
+    'Image 13 — Retreat at dusk (sky)': RETREAT_BACKGROUND,
     'Image 13 — Retreat at dusk': RETREAT_CLASS,
     'Image 14 — Thobe portrait': FARIS_THOBE,
     'Image 14 — Faris Hammadi (thobe portrait)': FARIS_THOBE,
@@ -81,6 +87,8 @@ export const imageMap = {
     retreat_camping: RETREAT_CAMPING,
     retreat_gym: RETREAT_GYM,
     retreat_horse: RETREAT_HORSE,
+    retreat_background: RETREAT_BACKGROUND,
+    same_man: SAME_MAN,
 };
 
 /** Get an image URL for a given PRD label, or null if no real image is mapped. */

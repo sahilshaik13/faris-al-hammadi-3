@@ -107,7 +107,7 @@ export const Scene1Hero = ({ onCTA }) => {
                 />
                 <div
                     className="absolute inset-0 z-[2] pointer-events-none"
-                    style={{ background: 'hsl(0 0% 0% / 0.36)' }}
+                    style={{ background: 'hsl(0 0% 0% / 0.16)' }}
                     aria-hidden
                 />
                 <div className="absolute inset-0 pointer-events-none hero-bg-vignette" aria-hidden />

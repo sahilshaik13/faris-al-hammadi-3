@@ -155,17 +155,7 @@ export const Scene7Camp = () => {
                                             objectPosition={item.objectPosition}
                                             showGrain
                                             className="h-full w-full"
-                                        >
-                                            <div
-                                                className={`retreat-activity-label ${
-                                                    item.title === 'Archery'
-                                                        ? 'retreat-activity-label--ribbon'
-                                                        : 'retreat-activity-label--corner'
-                                                }`}
-                                            >
-                                                {item.title}
-                                            </div>
-                                        </Placeholder>
+                                        />
                                 </BorderGlow>
                             </article>
                         ))}

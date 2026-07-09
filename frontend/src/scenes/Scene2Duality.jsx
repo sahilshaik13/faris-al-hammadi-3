@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import Placeholder from '@/components/Placeholder';
+
+const DUALITY_BG = `${process.env.PUBLIC_URL || ''}/images/same-man.png`;
 
 const LeftPanel = ({ inView }) => (
     <motion.div
@@ -9,11 +10,6 @@ const LeftPanel = ({ inView }) => (
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         className="duality-panel-blend relative overflow-hidden h-full w-full"
     >
-        <Placeholder
-            tone="tone-athlete"
-            label="Image 9 — Deadlift starting position"
-            overlay={0.4}
-        />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none z-[3]" />
         <div className="absolute bottom-5 sm:bottom-7 md:bottom-10 left-4 sm:left-6 md:left-10 right-3 sm:right-5 md:right-8 z-[6]">
             <div className="text-sage uppercase font-display font-medium tracking-[0.3em] text-[0.55rem] sm:text-[0.65rem] mb-1.5 sm:mb-2">
@@ -40,11 +36,6 @@ const RightPanel = ({ inView }) => (
         }}
         className="duality-panel-blend relative overflow-hidden h-full w-full"
     >
-        <Placeholder
-            tone="tone-scholar"
-            label="Image 14 — Thobe portrait"
-            overlay={0.3}
-        />
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/65 to-transparent pointer-events-none z-[3]" />
         <div
             className="absolute bottom-5 sm:bottom-7 md:bottom-10 right-4 sm:right-5 md:right-6 left-3 sm:left-5 md:left-8 z-[6] text-right md:pr-5 lg:pr-6"
@@ -74,6 +65,20 @@ export const Scene2Duality = () => {
             aria-label="The Duality"
             data-testid="scene-duality"
         >
+            <div className="absolute inset-0 z-0">
+                <img
+                    src={DUALITY_BG}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                    aria-hidden
+                />
+                <div
+                    className="absolute inset-0 bg-gradient-to-b from-black/22 via-[#06221d]/34 to-black/78"
+                    aria-hidden
+                />
+            </div>
             <div className="grid grid-cols-2 h-full w-full">
                 <LeftPanel inView={inView} />
                 <RightPanel inView={inView} />

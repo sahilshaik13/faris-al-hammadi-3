@@ -455,7 +455,7 @@ export const Scene6Method = () => {
     return (
         <section
             ref={ref}
-            className="scene scene-pinned relative z-[1] bg-background"
+            className="scene scene-pinned scene-method-soft relative z-[1] bg-background"
             aria-label="The Method"
             data-testid="scene-method"
         >
@@ -463,7 +463,7 @@ export const Scene6Method = () => {
                 ref={sectionContentRef}
                 className="relative flex h-full min-h-0 w-full flex-col overflow-visible"
             >
-                <div className="pointer-events-none absolute inset-0 pattern-islamic opacity-50" />
+                <div className="pointer-events-none absolute inset-0 pattern-islamic opacity-30" />
 
                 <div
                     ref={glowRef}

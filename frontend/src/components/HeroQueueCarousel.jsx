@@ -1,75 +1,34 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import BorderGlow from '@/components/BorderGlow';
-import HeroCardGradient from '@/components/hero/HeroCardGradient';
 import HeroCardContent from '@/components/hero/HeroCardContent';
 import { heroClasses } from '@/lib/data';
 import useBreakpoint from '@/hooks/useBreakpoint';
 
-const CENTER_ANGLE = 90;
-const SIDE_ANGLE = 52;
-
 const TIER_CONFIG = {
     mobile: {
-        trackH: 'h-[300px]',
-        cardMax: 190,
-        cardRatio: 0.54,
-        arcRadius: 280,
+        trackH: 'h-[260px]',
+        gap: 8,
+        cardMax: 126,
     },
     tablet: {
-        trackH: 'h-[360px]',
-        cardMax: 248,
-        cardRatio: 0.5,
-        arcRadius: 360,
+        trackH: 'h-[340px]',
+        gap: 14,
+        cardMax: 180,
     },
     desktop: {
-        trackH: 'h-[420px]',
-        cardW: 300,
-        arcRadius: 500,
+        trackH: 'h-[470px]',
+        gap: 14,
+        cardMax: 340,
     },
 };
 
-function getSlotPosition(queuePos, total) {
-    return queuePos > Math.floor(total / 2) ? queuePos - total : queuePos;
-}
-
 function getCardWidth(containerW, cfg) {
-    if (cfg.cardW) return cfg.cardW;
-    const ratioWidth = containerW * (cfg.cardRatio ?? 0.4);
-    return Math.min(ratioWidth, cfg.cardMax ?? ratioWidth);
+    const totalGap = (heroClasses.length - 1) * (cfg.gap ?? 12);
+    const rowWidth = Math.max(0, containerW - totalGap);
+    return Math.min(rowWidth / heroClasses.length, cfg.cardMax ?? rowWidth);
 }
 
-/** Map slot (-1, 0, 1) to arc angle in degrees (90° = center, 65° / 115° = sides). */
-function getArcAngle(slotPos) {
-    if (slotPos === 0) return CENTER_ANGLE;
-    if (slotPos < 0) return SIDE_ANGLE;
-    return 180 - SIDE_ANGLE;
-}
-
-/** 2D downward arc — circle center sits below the apex; side cards drop lower, not back. */
-function getArcLayout(slotPos, containerW, cardW, radius) {
-    const angleDeg = getArcAngle(slotPos);
-    const angleRad = (angleDeg * Math.PI) / 180;
-    const cx = containerW / 2;
-    const circleCenterY = radius;
-
-    const centerX = cx + radius * Math.cos(angleRad);
-    const centerY = circleCenterY - radius * Math.sin(angleRad);
-
-    const x = centerX - cardW / 2;
-    const y = centerY;
-
-    const isActive = slotPos === 0;
-    const drop = centerY / radius;
-    const scale = isActive ? 1 : 0.9 - drop * 0.04;
-    const opacity = 1;
-    const zIndex = isActive ? 50 : 48 - Math.abs(slotPos);
-    const rotateZ = isActive ? 0 : (CENTER_ANGLE - angleDeg) * 0.35;
-
-    return { x, y, rotateZ, scale, opacity, zIndex, isActive };
-}
-
-/** Horizontal arc carousel — cards follow a downward 2D curve (90° center, 65° sides). */
+/** Level card row — Variation 3 keeps the three hero cards side by side. */
 export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierProp }) {
     const bp = useBreakpoint();
     const tier = tierProp || bp;
@@ -92,8 +51,6 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
         return () => window.removeEventListener('resize', updateLayout);
     }, [tier]);
 
-    const radius = cfg.arcRadius ?? 300;
-
     return (
         <div
             className={`relative w-full max-w-[100vw] pointer-events-auto ${
@@ -103,17 +60,14 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
             <div ref={trackRef} className={`relative ${cfg.trackH} w-full overflow-visible`}>
                 {heroClasses.map((item, i) => {
                     const total = heroClasses.length;
-                    const queuePos = (i - currentIndex + total) % total;
-                    const slotPos = getSlotPosition(queuePos, total);
                     const containerW = trackRef.current?.offsetWidth || 375;
                     const CARD_W = layout.cardW || getCardWidth(containerW, cfg);
-
-                    const { x, y, rotateZ, scale, opacity, zIndex, isActive } = getArcLayout(
-                        slotPos,
-                        containerW,
-                        CARD_W,
-                        radius
-                    );
+                    const gap = cfg.gap ?? 12;
+                    const rowWidth = CARD_W * total + gap * (total - 1);
+                    const startX = Math.max(0, (containerW - rowWidth) / 2);
+                    const x = startX + i * (CARD_W + gap);
+                    const y = tier === 'desktop' ? -10 : tier === 'tablet' ? 34 : 18;
+                    const isActive = i === currentIndex;
 
                     return (
                         <motion.div
@@ -126,7 +80,21 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
                                 transformOrigin: 'center center',
                             }}
                             initial={false}
-                            animate={{ x, y, rotateZ, scale, opacity, zIndex }}
+                            animate={{
+                                x,
+                                y,
+                                rotateZ: 0,
+                                scale: isActive ? 1.02 : 0.98,
+                                opacity: 1,
+                                zIndex: isActive ? 40 : 30,
+                            }}
+                            whileHover={{
+                                y: y - 12,
+                                scale: isActive ? 1.06 : 1.03,
+                                opacity: 1,
+                                zIndex: 50,
+                            }}
+                            whileTap={{ scale: isActive ? 1.03 : 1 }}
                             transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
                             onClick={() => onSelect(i)}
                             data-testid={`hero-card-${item.id}`}
@@ -140,17 +108,7 @@ export default function HeroQueueCarousel({ currentIndex, onSelect, tier: tierPr
                                 }
                             }}
                         >
-                            <BorderGlow
-                                glowColor="146 50 36"
-                                backgroundColor="rgba(10,10,10,0.86)"
-                                borderRadius={24}
-                                className="w-full h-full text-left"
-                                animated={false}
-                                colors={['#10b981', '#047857', '#064e3b']}
-                            >
-                                <HeroCardGradient index={i} active={isActive} />
-                                <HeroCardContent item={item} tier={tier} isActive={isActive} />
-                            </BorderGlow>
+                            <HeroCardContent item={item} tier={tier} isActive={isActive} />
                         </motion.div>
                     );
                 })}

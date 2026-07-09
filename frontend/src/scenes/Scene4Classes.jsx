@@ -245,7 +245,7 @@ export const Scene4Classes = () => {
     return (
         <section
             ref={sectionRef}
-            className="scene scene-pinned relative z-[1] bg-background flex flex-col overflow-hidden"
+            className="scene scene-pinned scene-classes-method-bg relative z-[1] bg-background flex flex-col overflow-hidden"
             aria-label="The Classes"
             data-testid="scene-classes"
         >

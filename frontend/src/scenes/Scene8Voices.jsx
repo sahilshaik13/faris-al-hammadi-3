@@ -80,7 +80,7 @@ export const Scene8Voices = () => {
 
     return (
         <section
-            className="scene scene-fit scene-fit-all relative flex flex-col overflow-hidden bg-background"
+            className="scene scene-fit scene-fit-all scene-voices-soft relative flex flex-col overflow-hidden bg-background"
             aria-label="The Voices"
             data-testid="scene-voices"
         >
