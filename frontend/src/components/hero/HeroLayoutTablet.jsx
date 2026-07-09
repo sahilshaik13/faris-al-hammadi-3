@@ -15,6 +15,7 @@ export default function HeroLayoutTablet({
     onNext,
     total,
     ctaButtons,
+    showCards = true,
 }) {
     return (
         <div className="absolute inset-x-0 top-[5.25rem] bottom-6 z-[11] flex flex-col pointer-events-none">
@@ -46,19 +47,21 @@ export default function HeroLayoutTablet({
                 </div>
             </div>
 
-            <div className="flex flex-1 min-h-[220px] w-full flex-col items-center justify-center gap-1 pointer-events-none z-30">
-                <div className="pointer-events-auto z-20 flex w-full max-w-2xl flex-col items-center gap-1.5">
-                    <HeroQueueCarousel tier="tablet" currentIndex={currentIndex} onSelect={onSelectSlide} />
-                    <HeroCarouselNav
-                        className="flex"
-                        compact
-                        currentIndex={currentIndex}
-                        total={total}
-                        onPrev={onPrev}
-                        onNext={onNext}
-                    />
+            {showCards ? (
+                <div className="flex flex-1 min-h-[220px] w-full flex-col items-center justify-center gap-1 pointer-events-none z-30">
+                    <div className="pointer-events-auto z-20 flex w-full max-w-2xl flex-col items-center gap-1.5">
+                        <HeroQueueCarousel tier="tablet" currentIndex={currentIndex} onSelect={onSelectSlide} />
+                        <HeroCarouselNav
+                            className="flex"
+                            compact
+                            currentIndex={currentIndex}
+                            total={total}
+                            onPrev={onPrev}
+                            onNext={onNext}
+                        />
+                    </div>
                 </div>
-            </div>
+            ) : null}
         </div>
     );
 }

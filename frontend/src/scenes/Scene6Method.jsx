@@ -10,6 +10,8 @@ import useBreakpoint from '@/hooks/useBreakpoint';
 gsap.registerPlugin(ScrollTrigger);
 
 const TRACKER_STROKE_WIDTH = 42;
+const NEON_TRAIL_LENGTH_RATIO = 0.16;
+const NEON_TRAIL_MIN_LENGTH = 180;
 /** Path extends below center so it can slide up through the fixed dot on scroll. */
 const PATH_LENGTH_MULTIPLIER = 3.75;
 /** Horizontal space between the tracker column and the card stack. */
@@ -106,6 +108,8 @@ export const Scene6Method = () => {
     const trackerOuterRef = useRef(null);
     const trackerSvgRef = useRef(null);
     const trackerPathGroupRef = useRef(null);
+    const trackerGlowWideRef = useRef(null);
+    const trackerGlowTightRef = useRef(null);
     const trackerTrackRef = useRef(null);
     const trackerFillRef = useRef(null);
     const trackerDotRef = useRef(null);
@@ -169,10 +173,12 @@ export const Scene6Method = () => {
             const container = trackerContainerRef.current;
             const track = trackerTrackRef.current;
             const fill = trackerFillRef.current;
+            const glowWide = trackerGlowWideRef.current;
+            const glowTight = trackerGlowTightRef.current;
             const svg = trackerSvgRef.current;
             const dot = trackerDotRef.current;
             const sectionContent = sectionContentRef.current;
-            if (!container || !track || !fill || !svg || !dot || !sectionContent) return false;
+            if (!container || !track || !fill || !glowWide || !glowTight || !svg || !dot || !sectionContent) return false;
 
             /* Size the wave to the full pinned section, not the card stack column. */
             const { height } = sectionContent.getBoundingClientRect();
@@ -184,8 +190,12 @@ export const Scene6Method = () => {
 
             track.setAttribute('d', geometry.d);
             fill.setAttribute('d', geometry.d);
+            glowWide.setAttribute('d', geometry.d);
+            glowTight.setAttribute('d', geometry.d);
             track.setAttribute('stroke-width', String(geometry.strokeWidth));
             fill.setAttribute('stroke-width', String(geometry.strokeWidth));
+            glowWide.setAttribute('stroke-width', String(geometry.strokeWidth * 1.26));
+            glowTight.setAttribute('stroke-width', String(geometry.strokeWidth * 0.92));
             svg.setAttribute('viewBox', `0 0 ${geometry.width} ${geometry.viewportHeight}`);
 
             dot.setAttribute('cx', String(geometry.centerX));
@@ -213,8 +223,10 @@ export const Scene6Method = () => {
             const group = trackerPathGroupRef.current;
             const track = trackerTrackRef.current;
             const fill = trackerFillRef.current;
+            const glowWide = trackerGlowWideRef.current;
+            const glowTight = trackerGlowTightRef.current;
             const { width, height, centerX, centerY, aboveRatio, belowRatio } = trackerMetricsRef.current;
-            if (!group || !track || !fill || width <= 0 || height <= 0) return;
+            if (!group || !track || !fill || !glowWide || !glowTight || width <= 0 || height <= 0) return;
 
             const pathLength = track.getTotalLength();
             if (pathLength <= 0) return;
@@ -233,6 +245,16 @@ export const Scene6Method = () => {
             const fillLen = (mappedT - ar) * pathLength;
             fill.setAttribute('stroke-dasharray', `${fillLen} ${pathLength}`);
             fill.setAttribute('stroke-dashoffset', String(-fillStart));
+
+            const trailLen = Math.min(
+                fillLen,
+                Math.max(NEON_TRAIL_MIN_LENGTH, pathLength * NEON_TRAIL_LENGTH_RATIO),
+            );
+            const trailStart = Math.max(fillStart, mappedT * pathLength - trailLen);
+            glowWide.setAttribute('stroke-dasharray', `${trailLen} ${pathLength}`);
+            glowWide.setAttribute('stroke-dashoffset', String(-trailStart));
+            glowTight.setAttribute('stroke-dasharray', `${trailLen * 0.62} ${pathLength}`);
+            glowTight.setAttribute('stroke-dashoffset', String(-(mappedT * pathLength - trailLen * 0.62)));
 
             /* Dim track only between current progress and the path end. */
             const endT = 1 - br;
@@ -488,23 +510,58 @@ export const Scene6Method = () => {
                             <svg
                                 ref={trackerSvgRef}
                                 overflow="visible"
-                                className="pointer-events-none absolute inset-0 h-full w-full"
+                                className="method-tracker-svg pointer-events-none absolute inset-0 h-full w-full"
                                 preserveAspectRatio="xMidYMid meet"
                             >
+                                <defs>
+                                    <filter id="method-neon-trail" x="-80%" y="-80%" width="260%" height="260%">
+                                        <feGaussianBlur stdDeviation="6" result="blurWide" />
+                                        <feGaussianBlur stdDeviation="2.2" in="SourceGraphic" result="blurTight" />
+                                        <feMerge>
+                                            <feMergeNode in="blurWide" />
+                                            <feMergeNode in="blurTight" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                    <filter id="method-neon-dot" x="-120%" y="-120%" width="340%" height="340%">
+                                        <feGaussianBlur stdDeviation="5" result="dotGlow" />
+                                        <feMerge>
+                                            <feMergeNode in="dotGlow" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                </defs>
                                 <g ref={trackerPathGroupRef}>
                                     <path
                                         ref={trackerTrackRef}
                                         fill="none"
-                                        stroke="hsl(var(--primary))"
-                                        strokeOpacity="0.32"
+                                        stroke="hsl(154 42% 31%)"
+                                        strokeOpacity="0.22"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                    <path
+                                        ref={trackerGlowWideRef}
+                                        className="method-tracker-neon method-tracker-neon--wide"
+                                        fill="none"
+                                        stroke="hsl(151 100% 55%)"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        filter="url(#method-neon-trail)"
+                                    />
+                                    <path
+                                        ref={trackerGlowTightRef}
+                                        className="method-tracker-neon method-tracker-neon--tight"
+                                        fill="none"
+                                        stroke="hsl(157 90% 44%)"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
                                     />
                                     <path
                                         ref={trackerFillRef}
                                         fill="none"
-                                        stroke="hsl(var(--primary))"
-                                        strokeOpacity="1"
+                                        stroke="hsl(157 72% 39%)"
+                                        strokeOpacity="0.48"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
                                     />
@@ -513,6 +570,8 @@ export const Scene6Method = () => {
                                     ref={trackerDotRef}
                                     fill="hsl(var(--gold))"
                                     stroke="hsl(var(--primary))"
+                                    className="method-tracker-dot"
+                                    filter="url(#method-neon-dot)"
                                     data-testid="method-tracker-dot"
                                 />
                             </svg>

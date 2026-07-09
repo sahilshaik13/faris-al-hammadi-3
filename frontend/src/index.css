@@ -621,6 +621,39 @@ html.lenis body {
     color: hsl(40 35% 92%);
 }
 
+.method-tracker-svg {
+    overflow: visible;
+}
+
+.method-tracker-neon {
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.method-tracker-neon--wide {
+    opacity: 0.38;
+    animation: method-neon-breathe 2.8s ease-in-out infinite;
+}
+
+.method-tracker-neon--tight {
+    opacity: 0.48;
+}
+
+.method-tracker-dot {
+    filter: drop-shadow(0 0 16px hsl(151 82% 48% / 0.85))
+        drop-shadow(0 0 30px hsl(44 78% 62% / 0.5));
+}
+
+@keyframes method-neon-breathe {
+    0%,
+    100% {
+        opacity: 0.28;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
 .scene-classes-method-bg {
     isolation: isolate;
     background:
@@ -1200,6 +1233,10 @@ html.lenis body {
     max-width: 36rem;
     padding-left: clamp(1rem, 4vw, 4rem);
     padding-right: 1rem;
+}
+
+.hero-passage-column--hero-experiment {
+    left: clamp(1.25rem, 3vw, 3rem);
 }
 
 /* Classes — keep pinned heading text stable during horizontal scrub */

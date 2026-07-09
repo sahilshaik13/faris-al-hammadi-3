@@ -15,6 +15,7 @@ export default function HeroLayoutMobile({
     onNext,
     total,
     ctaButtons,
+    showCards = true,
 }) {
     return (
         <div className="absolute inset-0 z-[11] pointer-events-none">
@@ -46,7 +47,8 @@ export default function HeroLayoutMobile({
                 </div>
             </div>
 
-            <div className="absolute inset-x-0 bottom-4 z-30 flex flex-col items-center justify-end gap-0.5 pointer-events-none">
+            {showCards ? (
+                <div className="absolute inset-x-0 bottom-4 z-30 flex flex-col items-center justify-end gap-0.5 pointer-events-none">
                 <div className="pointer-events-auto z-20 flex w-full flex-col items-center gap-1">
                     <HeroQueueCarousel tier="mobile" currentIndex={currentIndex} onSelect={onSelectSlide} />
                     <HeroCarouselNav
@@ -58,7 +60,8 @@ export default function HeroLayoutMobile({
                         onNext={onNext}
                     />
                 </div>
-            </div>
+                </div>
+            ) : null}
         </div>
     );
 }

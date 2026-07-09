@@ -6,7 +6,7 @@ import HeroLayoutMobile from '@/components/hero/HeroLayoutMobile';
 import HeroLayoutTablet from '@/components/hero/HeroLayoutTablet';
 import HeroLayoutDesktop from '@/components/hero/HeroLayoutDesktop';
 
-const HERO_BG = `${process.env.PUBLIC_URL || ''}/images/bg.svg`;
+const HERO_VIDEO = `${process.env.PUBLIC_URL || ''}/images/swaying-leaves-and-plants.mp4`;
 
 const HERO_AUTOPLAY_MS = 5500;
 const HERO_NAV_INACTIVITY_MS = 3000;
@@ -91,18 +91,19 @@ export const Scene1Hero = ({ onCTA }) => {
         ctaButtons: heroCtas,
     };
 
-    const layoutProps = { ...baseLayoutProps };
+    const layoutProps = { ...baseLayoutProps, showCards: false };
 
     return (
         <section className="scene bg-background" aria-label="Hero" data-testid="scene-hero">
             <div className="absolute inset-0">
-                <img
-                    src={HERO_BG}
-                    alt=""
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                    className="absolute inset-0 w-full h-full object-cover"
+                <video
+                    className="absolute inset-0 h-full w-full object-cover"
+                    src={HERO_VIDEO}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="auto"
                     aria-hidden
                 />
                 <div

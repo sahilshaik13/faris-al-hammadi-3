@@ -9,10 +9,11 @@ export default function HeroLayoutDesktop({
     currentIndex,
     onSelectSlide,
     ctaButtons,
+    showCards = true,
 }) {
     return (
         <>
-            <div className="hero-passage-column pointer-events-none">
+            <div className="hero-passage-column hero-passage-column--hero-experiment pointer-events-none">
                 <motion.div
                     className="pointer-events-auto w-full max-w-xl"
                     initial={{ opacity: 0, scale: 0.98 }}
@@ -38,11 +39,13 @@ export default function HeroLayoutDesktop({
                 </motion.div>
             </div>
 
-            <div className="absolute left-[39%] right-2 xl:right-4 top-[58%] -translate-y-1/2 w-[60%] max-w-[1120px] z-30 pointer-events-none">
-                <div className="pointer-events-auto z-20 flex w-full flex-col items-center gap-3">
-                    <HeroQueueCarousel tier="desktop" currentIndex={currentIndex} onSelect={onSelectSlide} />
+            {showCards ? (
+                <div className="absolute left-[39%] right-2 xl:right-4 top-[58%] -translate-y-1/2 w-[60%] max-w-[1120px] z-30 pointer-events-none">
+                    <div className="pointer-events-auto z-20 flex w-full flex-col items-center gap-3">
+                        <HeroQueueCarousel tier="desktop" currentIndex={currentIndex} onSelect={onSelectSlide} />
+                    </div>
                 </div>
-            </div>
+            ) : null}
         </>
     );
 }
