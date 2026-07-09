@@ -90,7 +90,7 @@ export const Scene7Camp = () => {
     return (
         <section
             ref={sectionRef}
-            className="scene scene-retreat bg-gradient-retreat-sky relative overflow-visible desktop:overflow-visible"
+            className="scene scene-retreat scene-retreat-soft bg-gradient-retreat-sky relative overflow-visible desktop:overflow-visible"
             aria-label="The Retreat"
             data-testid="scene-retreat"
         >
@@ -104,12 +104,12 @@ export const Scene7Camp = () => {
                     eager
                 />
                 <div
-                    className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/55 via-black/15 to-black/75"
+                    className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/72 via-black/20 to-black/75"
                     aria-hidden
                 />
             </div>
 
-            <div className="relative z-20 flex min-h-[var(--app-vh,100vh)] flex-col px-3 pt-4 pb-10 sm:min-h-full sm:px-6 sm:pt-8 sm:pb-16 md:px-10 md:pt-12 md:pb-6 desktop:min-h-[100vh] desktop:px-16 desktop:pb-10 desktop:pt-10">
+            <div className="relative z-20 flex min-h-[var(--app-vh,100vh)] flex-col px-3 pt-10 pb-10 sm:min-h-full sm:px-6 sm:pt-14 sm:pb-16 md:px-10 md:pt-20 md:pb-6 desktop:min-h-[100vh] desktop:px-16 desktop:pb-10 desktop:pt-24">
                 <div ref={headlineRef} className="flex flex-col items-center gap-3 text-center">
                     <div className="retreat-heading-line flex w-full flex-col items-center justify-center gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
                         <h2 className="font-bebas text-[clamp(2rem,7vw,4.375rem)] font-normal uppercase leading-[0.85] tracking-[0.038em] text-foreground lg:text-left">
@@ -148,14 +148,24 @@ export const Scene7Camp = () => {
                                     className="retreat-gallery-card h-full w-full text-left"
                                     animated={false}
                                 >
-                                    <Placeholder
-                                        label={item.imageLabel}
-                                        alt={item.alt}
-                                        overlay={0.12}
-                                        objectPosition={item.objectPosition}
-                                        showGrain
-                                        className="h-full w-full"
-                                    />
+                                        <Placeholder
+                                            label={item.imageLabel}
+                                            alt={item.alt}
+                                            overlay={0.12}
+                                            objectPosition={item.objectPosition}
+                                            showGrain
+                                            className="h-full w-full"
+                                        >
+                                            <div
+                                                className={`retreat-activity-label ${
+                                                    item.title === 'Archery'
+                                                        ? 'retreat-activity-label--ribbon'
+                                                        : 'retreat-activity-label--corner'
+                                                }`}
+                                            >
+                                                {item.title}
+                                            </div>
+                                        </Placeholder>
                                 </BorderGlow>
                             </article>
                         ))}

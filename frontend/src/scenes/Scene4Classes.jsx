@@ -265,7 +265,7 @@ export const Scene4Classes = () => {
                         {[0, 1, 2].map((i) => (
                             <div
                                 key={i}
-                                className="shrink-0 w-[86vw] sm:w-[62vw] md:w-[48vw] lg:w-[42vw] xl:w-[36vw] aspect-[16/10] max-h-[38vh] rounded-3xl bg-foreground/5 animate-pulse"
+                                className="class-course-card shrink-0 rounded-3xl bg-foreground/5 animate-pulse"
                                 aria-hidden
                             />
                         ))}
@@ -303,7 +303,7 @@ const ClassCard = ({ course, index }) => {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative shrink-0 w-[86vw] sm:w-[62vw] md:w-[48vw] lg:w-[42vw] xl:w-[36vw] aspect-[16/10] max-h-[38vh] sm:max-h-[40vh] md:max-h-[42vh] lg:max-h-[44vh] rounded-3xl overflow-hidden glass-card group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="class-course-card relative shrink-0 rounded-3xl overflow-hidden glass-card group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
             data-testid={`class-card-${course.id}`}
             data-class-card
             aria-label={`Open ${course.title} in the learning platform`}

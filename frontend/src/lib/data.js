@@ -83,28 +83,28 @@ export const heroClasses = classes.filter((c) => !c.comingSoon);
 
 export const methodSteps = [
     {
-        n: '01',
-        ar: 'التعرف على النفس',
+        n: 'Step 1',
+        ar: 'معرفة النفس',
         title: 'Know Yourself',
-        body: 'Understand your values, identity, and where you stand today.',
+        body: 'Understand your habits, struggles, strengths, and the kind of man you are becoming.',
     },
     {
-        n: '02',
+        n: 'Step 2',
         ar: 'بناء الأساس',
-        title: 'Build the Foundation',
-        body: 'Character, discipline, and the daily practices that create strength.',
+        title: 'Build Your Foundation',
+        body: 'Strengthen salah, routine, character, discipline, and your connection with Allah.',
     },
     {
-        n: '03',
-        ar: 'التطبيق الحقيقي',
-        title: 'Live It Publicly',
-        body: 'Walk the values in every arena — gym, home, school, street.',
+        n: 'Step 3',
+        ar: 'التطبيق العملي',
+        title: 'Train Through Action',
+        body: 'Apply what you learn in your body, decisions, friendships, family, and daily life.',
     },
     {
-        n: '04',
-        ar: 'القيادة',
-        title: 'Lead Others',
-        body: "Once you've walked the path, you become the proof for others.",
+        n: 'Step 4',
+        ar: 'القيادة بالقدوة',
+        title: 'Lead by Example',
+        body: 'Become someone others can trust, respect, and benefit from.',
     },
 ];
 
@@ -198,9 +198,9 @@ export const sceneList = [
     { id: 1, name: 'Hero' },
     { id: 2, name: 'The Duality' },
     { id: 3, name: 'The Retreat' },
-    { id: 4, name: 'The Words' },
+    { id: 4, name: 'The Method' },
     { id: 5, name: 'The Classes' },
-    { id: 6, name: 'The Method' },
+    { id: 6, name: 'The Words' },
     { id: 7, name: 'The Voices' },
     { id: 8, name: 'Connect' },
 ];

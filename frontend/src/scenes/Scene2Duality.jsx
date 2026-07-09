@@ -7,7 +7,7 @@ const LeftPanel = ({ inView }) => (
         initial={{ x: '-100%' }}
         animate={inView ? { x: 0 } : { x: '-100%' }}
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden h-full w-full"
+        className="duality-panel-blend relative overflow-hidden h-full w-full"
     >
         <Placeholder
             tone="tone-athlete"
@@ -38,7 +38,7 @@ const RightPanel = ({ inView }) => (
             delay: 0.08,
             ease: [0.22, 1, 0.36, 1],
         }}
-        className="relative overflow-hidden h-full w-full"
+        className="duality-panel-blend relative overflow-hidden h-full w-full"
     >
         <Placeholder
             tone="tone-scholar"
@@ -70,7 +70,7 @@ export const Scene2Duality = () => {
     return (
         <section
             ref={sectionRef}
-            className="scene scene-pinned bg-background"
+            className="scene scene-pinned scene-duality-soft bg-background"
             aria-label="The Duality"
             data-testid="scene-duality"
         >
@@ -79,7 +79,7 @@ export const Scene2Duality = () => {
                 <RightPanel inView={inView} />
             </div>
 
-            <div className="absolute top-24 bottom-0 left-1/2 -translate-x-1/2 w-px z-[10] bg-gradient-seam" />
+            <div className="duality-soft-seam absolute top-24 bottom-0 left-1/2 -translate-x-1/2 z-[10]" />
 
             <motion.div
                 className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-foreground/80 animate-drift"

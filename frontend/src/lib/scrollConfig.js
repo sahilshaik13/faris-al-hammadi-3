@@ -8,6 +8,9 @@ export function prefersReducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** ScrollTrigger scrub lag (seconds) for pinned narrative sections. */
+export const PINNED_SECTION_SCRUB = 1.35;
+
 export function getLenisOptions() {
     const reduced = prefersReducedMotion();
     const mobile = typeof window !== 'undefined' && isMobile();

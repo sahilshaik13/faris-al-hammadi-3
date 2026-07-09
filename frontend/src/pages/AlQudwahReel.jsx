@@ -106,13 +106,13 @@ export default function AlQudwahReel() {
                     <Scene7Camp />
                 </div>
                 <div ref={setRef(3)} data-scene="4">
-                    <Scene3Words />
+                    <Scene6Method />
                 </div>
                 <div ref={setRef(4)} data-scene="5">
                     <Scene4Classes />
                 </div>
                 <div ref={setRef(5)} data-scene="6">
-                    <Scene6Method />
+                    <Scene3Words />
                 </div>
                 <div ref={setRef(6)} data-scene="7">
                     <Scene8Voices />

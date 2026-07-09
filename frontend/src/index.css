@@ -201,6 +201,141 @@ html.lenis body {
     backface-visibility: hidden;
 }
 
+.scene-duality-soft {
+    isolation: isolate;
+}
+
+.scene-duality-soft::before,
+.scene-duality-soft::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.scene-duality-soft::before {
+    top: 0;
+    height: clamp(5rem, 14vh, 8rem);
+    background: linear-gradient(
+        to bottom,
+        hsl(0 0% 0% / 0.88),
+        hsl(0 0% 0% / 0.44) 48%,
+        transparent
+    );
+}
+
+.scene-duality-soft::after {
+    bottom: 0;
+    height: clamp(5rem, 16vh, 9rem);
+    background: linear-gradient(
+        to top,
+        hsl(0 0% 4% / 0.95),
+        hsl(0 0% 4% / 0.42) 55%,
+        transparent
+    );
+}
+
+.duality-panel-blend::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 48% 72% at 50% 50%, hsl(0 0% 0% / 0.08), transparent 72%),
+        linear-gradient(to bottom, hsl(0 0% 0% / 0.24), transparent 24%, transparent 70%, hsl(0 0% 0% / 0.34));
+}
+
+.duality-soft-seam {
+    width: clamp(4rem, 9vw, 8rem);
+    background:
+        linear-gradient(to right, transparent, hsl(0 0% 0% / 0.26), transparent),
+        radial-gradient(ellipse at center, hsl(var(--primary) / 0.12), transparent 66%);
+    opacity: 0.8;
+}
+
+/* Path tracker — desktop: absolute beside cards; mobile: dedicated grid gutter */
+.method-tracker-column {
+    clip-path: inset(-8rem -6rem -8rem -6rem);
+}
+
+@media (max-width: 767px) {
+    .method-scene-shell {
+        display: grid !important;
+        grid-template-columns: 3.75rem minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        column-gap: 0.35rem;
+        align-items: stretch;
+    }
+
+    .method-tracker-column {
+        position: relative !important;
+        inset: auto !important;
+        grid-column: 1;
+        grid-row: 1 / -1;
+        width: 100%;
+        min-height: 100%;
+        align-self: stretch;
+        clip-path: inset(-4rem -2rem -4rem -4rem);
+    }
+
+    .method-scene-header {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    .method-scene-body {
+        grid-column: 2;
+        grid-row: 2;
+        min-width: 0;
+    }
+}
+
+.method-mentorship-cta {
+    width: 100%;
+    max-width: 22rem;
+    min-height: 3.75rem;
+    padding: 1.15rem 2.25rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+}
+
+.method-heading {
+    width: min(100%, 60.5rem);
+    font-size: clamp(2.15rem, 5vw, 4.25rem);
+    font-weight: 800;
+    letter-spacing: 0.012em;
+}
+
+.method-step-card {
+    max-width: min(36rem, calc(100vw - 2rem));
+}
+
+@media (min-width: 768px) {
+    .method-step-card:nth-of-type(odd) {
+        margin-left: clamp(1.5rem, 6vw, 6rem);
+    }
+
+    .method-step-card:nth-of-type(even) {
+        margin-right: clamp(1.5rem, 6vw, 6rem);
+    }
+}
+
+@media (min-width: 640px) {
+    .method-mentorship-cta {
+        max-width: 24rem;
+        min-height: 4.25rem;
+        padding: 1.35rem 2.75rem;
+        font-size: 1.1875rem;
+    }
+}
+
 /* Hero background vignette — gradient only (no live backdrop-filter) */
 .hero-bg-vignette {
     background: linear-gradient(
@@ -326,6 +461,45 @@ html.lenis body {
     .retreat-gallery-card {
         isolation: isolate;
     }
+    .retreat-activity-label {
+        position: absolute;
+        z-index: 8;
+        pointer-events: none;
+        color: hsl(var(--foreground));
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-shadow: 0 1px 18px hsl(0 0% 0% / 0.72);
+        background:
+            linear-gradient(135deg, hsl(0 0% 100% / 0.28), hsl(0 0% 100% / 0.06)),
+            hsl(0 0% 0% / 0.22);
+        border: 1px solid hsl(0 0% 100% / 0.24);
+        box-shadow:
+            inset 0 1px 0 hsl(0 0% 100% / 0.26),
+            0 12px 40px hsl(0 0% 0% / 0.32);
+        backdrop-filter: blur(18px) saturate(1.25);
+        -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    }
+    .retreat-activity-label--ribbon {
+        left: 0.875rem;
+        right: 0.875rem;
+        bottom: 0.875rem;
+        min-height: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        font-size: 0.72rem;
+    }
+    .retreat-activity-label--corner {
+        right: 0.875rem;
+        bottom: 0.875rem;
+        min-height: 1.75rem;
+        padding: 0.45rem 0.9rem;
+        border-radius: 9999px;
+        font-size: 0.62rem;
+    }
     .retreat-gallery-card.border-glow-card {
         transition: transform 0.35s var(--ease-cinematic);
     }
@@ -365,6 +539,39 @@ html.lenis body {
 .retreat-carousel-slide:nth-child(6),
 .retreat-carousel-slide:nth-child(13) {
     grid-row: span 2;
+}
+
+.scene-retreat-soft {
+    isolation: isolate;
+}
+
+.scene-retreat-soft::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 11rem;
+    z-index: 16;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        hsl(0 0% 4% / 0.94),
+        hsl(0 0% 4% / 0.56) 48%,
+        hsl(0 0% 4% / 0.12) 78%,
+        transparent
+    );
+}
+
+.scene-retreat-soft::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 82% 36% at 50% 0%, hsl(0 0% 0% / 0.38), transparent 70%),
+        linear-gradient(to bottom, hsl(0 0% 0% / 0.24), transparent 22%);
 }
 
 @media (max-width: 767px) {
@@ -887,6 +1094,56 @@ html.lenis body {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     -webkit-font-smoothing: antialiased;
+}
+
+.class-course-card {
+    width: min(76vw, 44vh, 34rem);
+    aspect-ratio: 1 / 1;
+    max-width: 34rem;
+    max-height: 44vh;
+}
+
+@media (min-width: 640px) {
+    .class-course-card {
+        width: min(54vw, 46vh, 31rem);
+        max-height: 46vh;
+    }
+}
+
+@media (min-width: 1024px) {
+    .class-course-card {
+        width: min(30vw, 46vh, 30rem);
+    }
+}
+
+@media (min-width: 1280px) {
+    .class-course-card {
+        width: min(27vw, 47vh, 31rem);
+        max-height: 47vh;
+    }
+}
+
+/* --- SHORT VIEWPORTS (any width) --- */
+@media (max-height: 800px) {
+    .method-scene-shell {
+        padding-top: clamp(4.75rem, 10vh, 6rem) !important;
+        padding-bottom: 0.25rem !important;
+    }
+
+    .method-scene-header {
+        margin-bottom: 1rem;
+    }
+
+    .method-step-card .rounded-2xl,
+    .method-step-card .sm\:rounded-3xl {
+        padding: 1.15rem 1.35rem;
+    }
+
+    .method-mentorship-cta {
+        min-height: 3rem;
+        padding: 0.75rem 1.75rem;
+        font-size: 0.9375rem;
+    }
 }
 
 .hero-passage-column--compact {

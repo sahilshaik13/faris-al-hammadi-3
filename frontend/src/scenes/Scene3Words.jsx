@@ -21,7 +21,8 @@ const BUFFER_START = 0.88;
 const ATTR_START = 0.76;
 const ATTR_END = 0.84;
 const LINE_REVEAL_BLEND = 0.32;
-const PIN_SCROLL_VH = { mobile: 140, tablet: 150, desktop: 150 };
+const WORDS_SCROLL_VH = { mobile: 92, tablet: 96, desktop: 96 };
+const WORDS_START_OFFSET_VH = { mobile: 86, tablet: 86, desktop: 86 };
 const totalLines = lines.length;
 const lineSegment = 1 / totalLines;
 
@@ -60,20 +61,19 @@ export const Scene3Words = () => {
         const section = ref.current;
         if (!section) return;
 
-        const getPinScrollDistance = () => {
-            const vh = getViewportHeight();
-            return Math.round(vh * (PIN_SCROLL_VH[bp] / 100));
-        };
-
         const ctx = gsap.context(() => {
+            const getStart = () => Math.round(
+                section.getBoundingClientRect().top
+                    + window.scrollY
+                    + getViewportHeight() * (WORDS_START_OFFSET_VH[bp] / 100),
+            );
+            const getEnd = () => getStart() + Math.round(getViewportHeight() * (WORDS_SCROLL_VH[bp] / 100));
+
             ScrollTrigger.create({
                 trigger: section,
-                start: 'top top',
-                end: () => `+=${getPinScrollDistance()}`,
-                pin: true,
-                pinSpacing: true,
+                start: getStart,
+                end: getEnd,
                 scrub: 0.45,
-                anticipatePin: 0,
                 invalidateOnRefresh: true,
                 onUpdate: (self) => scrollYProgress.set(self.progress),
             });
@@ -112,11 +112,12 @@ export const Scene3Words = () => {
     return (
         <section
             ref={ref}
-            className="scene scene-pinned bg-background relative z-[1]"
+            className="scene scene-words-scroll bg-background relative z-[1]"
+            style={{ '--words-scroll-distance': `${WORDS_SCROLL_VH[bp]}vh` }}
             aria-label="The Words"
             data-testid="scene-words"
         >
-            <div className="h-full w-full min-h-0 overflow-hidden flex flex-col">
+            <div className="words-sticky-panel sticky top-0 h-[var(--app-vh,100vh)] w-full min-h-0 overflow-hidden flex flex-col">
                 <div className="absolute inset-0 pattern-islamic opacity-50 pointer-events-none" />
 
                 <motion.div style={{ opacity: glow }} className="absolute inset-0 pointer-events-none">
