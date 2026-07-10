@@ -19,6 +19,27 @@ npm start
 
 See `frontend/vercel.json` for the project config.
 
+### UI variation review routes
+
+The production build includes lightweight static snapshots of the three UI
+variation branches. They are served by the same Vercel deployment as the main
+site:
+
+| Route | Source branch | Source commit |
+|------|---------------|---------------|
+| `/` | `main` | Current production commit |
+| `/v2` | `agent/ui-variation-2-landing-page` | `59e395b` |
+| `/v3` | `agent/ui-variation-3-landing-page` | `ed70a77` |
+| `/v4` | `agent/ui-variation-4-landing-page` | `2cd36dc` |
+
+The snapshots live in `frontend/public/v2`, `frontend/public/v3`, and
+`frontend/public/v4`. Each snapshot was built with its matching `PUBLIC_URL`
+and contains only its HTML, CSS, and JavaScript bundles. Images and video are
+shared from `frontend/public/images` to avoid tripling the deployment size.
+
+The variation routes are marked `noindex` through `X-Robots-Tag` headers so
+search engines continue to treat `/` as the canonical public experience.
+
 ### Supabase keep-alive (daily cron)
 
 Free-tier Supabase projects pause after ~7 days without API activity. A Vercel Cron job hits `/api/cron/keep-alive` once per day (08:00 UTC).
@@ -74,4 +95,3 @@ Edit `HERO_GRADIENT_MOVEMENT` — an array of objects, index `0` / `1` / `2` map
 - **Performance cap**: `maxPixelCount={90000}` on `MeshGradient` — lower if cards feel heavy on low-end devices.
 
 After saving, the dev server hot-reloads — refresh the hero section if the change does not appear immediately.
-
