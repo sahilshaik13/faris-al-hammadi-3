@@ -21,7 +21,7 @@ function App() {
             {!ready ? (
                 <LoadingScreen />
             ) : (
-                <BrowserRouter>
+                <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
                     <Routes>
                         <Route path="/" element={<AlQudwahReel key="reel" />} />
                     </Routes>
