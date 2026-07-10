@@ -39,6 +39,42 @@
       ]
     },
     {
+      "source": "/v2",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/v2/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/v3",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/v3/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/v4",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/v4/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
       "source": "/course-thumbnails-pool.json",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" },
@@ -67,6 +103,42 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/v2/images/:path*",
+      "destination": "/images/:path*"
+    },
+    {
+      "source": "/v3/images/:path*",
+      "destination": "/images/:path*"
+    },
+    {
+      "source": "/v4/images/:path*",
+      "destination": "/images/:path*"
+    },
+    {
+      "source": "/v2",
+      "destination": "/v2/index.html"
+    },
+    {
+      "source": "/v2/",
+      "destination": "/v2/index.html"
+    },
+    {
+      "source": "/v3",
+      "destination": "/v3/index.html"
+    },
+    {
+      "source": "/v3/",
+      "destination": "/v3/index.html"
+    },
+    {
+      "source": "/v4",
+      "destination": "/v4/index.html"
+    },
+    {
+      "source": "/v4/",
+      "destination": "/v4/index.html"
+    },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
