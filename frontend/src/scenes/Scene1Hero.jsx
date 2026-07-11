@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { heroClasses, CALENDLY_URL } from '@/lib/data';
+import { heroClasses } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { MobileOnly, TabletOnly, DesktopOnly } from '@/components/Responsive';
 import HeroLayoutMobile from '@/components/hero/HeroLayoutMobile';
 import HeroLayoutTablet from '@/components/hero/HeroLayoutTablet';
 import HeroLayoutDesktop from '@/components/hero/HeroLayoutDesktop';
+import { useBooking } from '@/components/booking/BookingProvider';
 
 const HERO_VIDEO = `${process.env.PUBLIC_URL || ''}/images/swaying-leaves-and-plants.mp4`;
 
@@ -13,6 +14,7 @@ const HERO_NAV_INACTIVITY_MS = 3000;
 
 export const Scene1Hero = ({ onCTA }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
+    const { openBooking } = useBooking();
     const total = heroClasses.length;
     const autoplayRef = useRef(null);
     const resumeTimeoutRef = useRef(null);
@@ -62,15 +64,14 @@ export const Scene1Hero = ({ onCTA }) => {
 
     const heroCtas = (
         <>
-            <a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+            <button
+                type="button"
+                onClick={openBooking}
                 className="hero-cta-btn btn-power inline-flex"
                 data-testid="hero-cta-book-now"
             >
                 Book private consultation
-            </a>
+            </button>
             <Button
                 variant="ghost"
                 onClick={onCTA}
