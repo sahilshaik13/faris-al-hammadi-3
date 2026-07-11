@@ -1,14 +1,14 @@
 {
   "v2": {
     "branch": "agent/ui-variation-2-landing-page",
-    "commit": "59e395b"
+    "commit": "cbf5ef5"
   },
   "v3": {
     "branch": "agent/ui-variation-3-landing-page",
-    "commit": "ed70a77"
+    "commit": "d5ecf62"
   },
   "v4": {
     "branch": "agent/ui-variation-4-landing-page",
-    "commit": "2cd36dc"
+    "commit": "ec6e95e"
   }
 }
