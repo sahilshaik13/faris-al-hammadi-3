@@ -28,9 +28,9 @@ site:
 | Route | Source branch | Source commit |
 |------|---------------|---------------|
 | `/` | `main` | Current production commit |
-| `/v2` | `agent/ui-variation-2-landing-page` | `59e395b` |
-| `/v3` | `agent/ui-variation-3-landing-page` | `ed70a77` |
-| `/v4` | `agent/ui-variation-4-landing-page` | `2cd36dc` |
+| `/v2` | `agent/ui-variation-2-landing-page` | `cbf5ef5` |
+| `/v3` | `agent/ui-variation-3-landing-page` | `d5ecf62` |
+| `/v4` | `agent/ui-variation-4-landing-page` | `ec6e95e` |
 
 The snapshots live in `frontend/public/v2`, `frontend/public/v3`, and
 `frontend/public/v4`. Each snapshot was built with its matching `PUBLIC_URL`

@@ -1,0 +1,13 @@
+{
+  "short_name": "Al-Qudwah",
+  "name": "Al-Qudwah — Build The Man The World Needs",
+  "description": "A modern Islamic brotherhood for young men offering structured courses in Quran, fitness, character building, and personal development.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A0A0A",
+  "background_color": "#0A0A0A",
+  "categories": ["education", "lifestyle"],
+  "lang": "en",
+  "dir": "ltr"
+}

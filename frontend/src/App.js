@@ -7,6 +7,7 @@ import AlQudwahReel from "@/pages/AlQudwahReel";
 import { Toaster } from "@/components/ui/sonner";
 import LoadingScreen from "@/components/LoadingScreen";
 import useStartupPreload from "@/hooks/useStartupPreload";
+import BookingProvider from "@/components/booking/BookingProvider";
 
 function App() {
     const preload = useStartupPreload();
@@ -75,15 +76,17 @@ function App() {
     }, [ready]);
 
     return (
-        <div className="App bg-background text-foreground min-h-screen">
-            <BrowserRouter>
-                <Routes>
-                    <Route path="/" element={<AlQudwahReel appReady={ready} />} />
-                </Routes>
-            </BrowserRouter>
-            {!ready ? <LoadingScreen progress={loadingProgress} stage={loadingStage} /> : null}
-            <Toaster />
-        </div>
+        <BookingProvider>
+            <div className="App bg-background text-foreground min-h-screen">
+                <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
+                    <Routes>
+                        <Route path="/" element={<AlQudwahReel appReady={ready} />} />
+                    </Routes>
+                </BrowserRouter>
+                {!ready ? <LoadingScreen progress={loadingProgress} stage={loadingStage} /> : null}
+                <Toaster />
+            </div>
+        </BookingProvider>
     );
 }
 

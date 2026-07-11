@@ -25,6 +25,8 @@
  * @author: Jack Doyle, jack@greensock.com
 */
 
+/*!  Copying ends here. */
+
 /**
  * @license React
  * react-dom-client.production.js

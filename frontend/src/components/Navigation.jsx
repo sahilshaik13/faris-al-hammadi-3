@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import useNavAutoHide from '@/hooks/useNavAutoHide';
-import { CALENDLY_URL } from '@/lib/data';
+import { useBooking } from '@/components/booking/BookingProvider';
 
 export const Navigation = ({ activeScene = 1, onNavigate }) => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const navVisible = useNavAutoHide();
+    const { openBooking } = useBooking();
 
     useEffect(() => {
         setScrolled(activeScene !== 1);
@@ -64,14 +65,13 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                 </nav>
 
                 <div className="site-nav-actions flex items-center justify-end gap-3">
-                    <a
-                        href={CALENDLY_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <button
+                        type="button"
+                        onClick={openBooking}
                         className="hidden lg:inline-flex h-11 px-5 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power text-sm"
                     >
                         Book private consultation
-                    </a>
+                    </button>
                     <button
                         onClick={() => setMobileOpen((v) => !v)}
                         className="site-nav-menu-btn lg:hidden flex h-9 w-9 items-center justify-center rounded-full text-foreground sm:h-10 sm:w-10"
@@ -97,14 +97,16 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                                 {l.label}
                             </button>
                         ))}
-                        <a
-                            href={CALENDLY_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setMobileOpen(false);
+                                openBooking();
+                            }}
                             className="inline-flex h-11 px-5 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-power mt-2 self-start text-sm"
                         >
                             Book private consultation
-                        </a>
+                        </button>
                     </nav>
                 </div>
             )}
