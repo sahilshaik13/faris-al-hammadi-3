@@ -12,6 +12,11 @@ const CAL_UI = {
     layout: 'month_view',
     hideEventTypeDetails: true,
     showTimezoneWhenEventDetailsHidden: true,
+    styles: {
+        body: { background: '#0a0a0a' },
+        eventTypeListItem: { background: '#111111', color: '#f5f5f5' },
+        availabilityDatePicker: { background: '#111111', color: '#f5f5f5' },
+    },
     cssVarsPerTheme: {
         light: {
             'cal-brand': '#2e8b57',
