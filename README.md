@@ -1,6 +1,6 @@
 # Al-Qudwah (Faris Hammadi)
 
-Cinematic scroll experience built with React (Create React + CRACO).
+Cinematic scroll experience built with React (Create React + CRAC).
 
 ## Run locally
 
