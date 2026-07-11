@@ -1,11 +1,12 @@
 import React, { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CALENDLY_URL, methodSteps } from '@/lib/data';
+import { methodSteps } from '@/lib/data';
 import { PINNED_SECTION_SCRUB } from '@/lib/scrollConfig';
 import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 import { getViewportHeight } from '@/lib/stableViewport';
 import useBreakpoint from '@/hooks/useBreakpoint';
+import { useBooking } from '@/components/booking/BookingProvider';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,6 +97,7 @@ const StepCard = forwardRef(({ step }, ref) => (
 StepCard.displayName = 'StepCard';
 
 export const Scene6Method = () => {
+    const { openBooking } = useBooking();
     const ref = useRef(null);
     const sectionContentRef = useRef(null);
     const planeRef = useRef(null);
@@ -550,15 +552,14 @@ export const Scene6Method = () => {
                                                 step={step}
                                             />
                                         ))}
-                                        <a
-                                            href={CALENDLY_URL}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                        <button
+                                            type="button"
+                                            onClick={openBooking}
                                             className="btn-power method-mentorship-cta inline-flex shrink-0 items-center justify-center"
                                             data-testid="method-mentorship-cta"
                                         >
                                             Book private mentorship
-                                        </a>
+                                        </button>
                                     </div>
                                 </div>
                             </div>

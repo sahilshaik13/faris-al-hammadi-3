@@ -3,7 +3,8 @@
 // Real images are deferred — placeholders are scene-tagged.
 // ------------------------------------------------------------------
 
-export const CALENDLY_URL = 'https://calendly.com/continuumlabsai/one-on-one-consult';
+export const CALCOM_LINK = 'faris-al-hammadi/private-consultation';
+export const CALCOM_URL = `https://cal.com/${CALCOM_LINK}`;
 
 export const classes = [
     {
