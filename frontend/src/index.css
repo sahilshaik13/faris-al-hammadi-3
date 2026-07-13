@@ -345,6 +345,88 @@ html.lenis body {
     display: none;
 }
 
+/* V4 motion accents: decorative only, with no effect on hero layout or copy. */
+.hero-motion-ribbon {
+    position: absolute;
+    z-index: 12;
+    top: clamp(4.65rem, 8.4vh, 5.8rem);
+    left: 50%;
+    width: min(88rem, calc(100% - 4rem));
+    height: 1px;
+    overflow: visible;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, hsl(42 42% 68% / 0.24) 12%, hsl(0 0% 100% / 0.15) 50%, hsl(42 42% 68% / 0.24) 88%, transparent);
+    box-shadow: 0 1px 18px hsl(42 64% 61% / 0.12);
+}
+
+.hero-motion-ribbon span {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 22%;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, hsl(42 72% 75% / 0.9), transparent);
+    filter: blur(0.2px);
+    animation: hero-ribbon-glide 7s ease-in-out infinite;
+}
+
+.hero-gold-particles {
+    position: absolute;
+    z-index: 9;
+    inset: 0;
+    overflow: hidden;
+}
+
+.hero-gold-particles i {
+    position: absolute;
+    bottom: -1.5rem;
+    left: var(--particle-left);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    opacity: 0;
+    background: hsl(42 65% 75% / 0.82);
+    box-shadow: 0 0 12px hsl(42 70% 67% / 0.55);
+    animation: hero-particle-rise var(--particle-duration) linear var(--particle-delay) infinite;
+}
+
+@keyframes hero-ribbon-glide {
+    0%, 100% { transform: translateX(-20%); opacity: 0; }
+    18%, 82% { opacity: 0.9; }
+    50% { transform: translateX(365%); opacity: 0.65; }
+}
+
+@keyframes hero-particle-rise {
+    0% { transform: translate3d(0, 0, 0) scale(var(--particle-scale)); opacity: 0; }
+    14% { opacity: 0.72; }
+    78% { opacity: 0.34; }
+    100% { transform: translate3d(var(--particle-drift), -108vh, 0) scale(var(--particle-scale)); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+    .hero-motion-ribbon {
+        top: 4.6rem;
+        width: calc(100% - 2rem);
+    }
+
+    .hero-gold-particles i:nth-child(even) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-motion-ribbon span,
+    .hero-gold-particles i {
+        animation: none;
+    }
+
+    .hero-motion-ribbon span {
+        left: 39%;
+        opacity: 0.5;
+    }
+}
+
 @media (min-width: 1024px) {
     .hero-desktop-curve-shade {
         display: block;

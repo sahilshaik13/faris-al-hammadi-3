@@ -12,6 +12,15 @@ const HERO_VIDEO = `${process.env.PUBLIC_URL || ''}/images/swaying-leaves-and-pl
 const HERO_AUTOPLAY_MS = 5500;
 const HERO_NAV_INACTIVITY_MS = 3000;
 
+const HERO_GOLD_PARTICLES = Array.from({ length: 26 }, (_, index) => ({
+    id: index,
+    left: `${(index * 37) % 101}%`,
+    duration: `${9 + (index % 8) * 1.15}s`,
+    delay: `${-(index % 13) * 1.1}s`,
+    drift: `${((index * 29) % 81) - 40}px`,
+    scale: 0.55 + (index % 6) * 0.18,
+}));
+
 export const Scene1Hero = ({ onCTA }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const { openBooking } = useBooking();
@@ -117,6 +126,23 @@ export const Scene1Hero = ({ onCTA }) => {
 
             <div className="absolute inset-0 pattern-islamic opacity-30 pointer-events-none" />
             <div className="absolute inset-0 pointer-events-none hero-desktop-curve-shade" aria-hidden />
+            <div className="hero-motion-ribbon pointer-events-none" aria-hidden>
+                <span />
+            </div>
+            <div className="hero-gold-particles pointer-events-none" aria-hidden>
+                {HERO_GOLD_PARTICLES.map((particle) => (
+                    <i
+                        key={particle.id}
+                        style={{
+                            '--particle-left': particle.left,
+                            '--particle-duration': particle.duration,
+                            '--particle-delay': particle.delay,
+                            '--particle-drift': particle.drift,
+                            '--particle-scale': particle.scale,
+                        }}
+                    />
+                ))}
+            </div>
 
             <MobileOnly>
                 <HeroLayoutMobile {...layoutProps} />
