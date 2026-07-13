@@ -346,6 +346,280 @@ html.lenis body {
 }
 
 /* V4 motion accents: decorative only, with no effect on hero layout or copy. */
+.hero-dynamic-scene {
+    --hero-pointer-x: 68%;
+    --hero-pointer-y: 34%;
+}
+
+.hero-video-dynamic {
+    transform-origin: center center;
+    animation: hero-video-breathe 12s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.hero-ambient-glow {
+    position: absolute;
+    z-index: 6;
+    top: 4%;
+    right: 7%;
+    width: min(42rem, 48vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    opacity: 0.42;
+    background: radial-gradient(circle, hsl(42 70% 68% / 0.2), hsl(42 56% 58% / 0.06) 42%, transparent 70%);
+    filter: blur(28px);
+    animation: hero-glow-breathe 7s ease-in-out infinite;
+}
+
+.hero-pointer-light {
+    position: absolute;
+    z-index: 8;
+    inset: 0;
+    opacity: 0.42;
+    background: radial-gradient(circle 17rem at var(--hero-pointer-x) var(--hero-pointer-y), hsl(42 82% 78% / 0.14), hsl(42 70% 68% / 0.045) 42%, transparent 72%);
+    mix-blend-mode: screen;
+    transition: opacity 0.35s ease;
+}
+
+.hero-cta-row .hero-cta-btn.btn-power {
+    animation: hero-primary-cta-pulse 3.8s ease-in-out infinite;
+}
+
+.hero-living-word {
+    color: transparent;
+    background: linear-gradient(105deg, rgb(46, 138, 86) 0%, rgb(46, 138, 86) 28%, rgb(91, 184, 123) 42%, rgb(207, 174, 94) 50%, rgb(76, 165, 106) 58%, rgb(46, 138, 86) 72%);
+    background-size: 260% 100%;
+    background-position: 120% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 3px 18px hsl(145 45% 32% / 0.18));
+    animation: hero-word-shimmer 6.8s ease-in-out infinite;
+}
+
+.hero-living-word--delayed {
+    animation-delay: -3.4s;
+}
+
+.hero-living-arabic {
+    animation: hero-arabic-breathe 4.8s ease-in-out infinite;
+}
+
+/* Living gateway: the existing arch remains fixed while light travels through it. */
+.hero-door-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-door-glow-breathe 5.5s ease-in-out infinite;
+}
+
+.hero-door-shell {
+    filter: drop-shadow(0 0 7px hsl(42 70% 66% / 0.16));
+    animation: hero-door-shell-breathe 6s ease-in-out infinite;
+}
+
+.hero-door-shell--middle { animation-delay: -2s; }
+.hero-door-shell--inner { animation-delay: -4s; }
+
+.hero-door-tracer {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 92 900;
+    filter: drop-shadow(0 0 9px currentColor);
+    animation: hero-door-trace 6.8s linear infinite;
+}
+
+.hero-door-tracer--gold {
+    stroke: hsl(42 78% 71% / 0.88);
+}
+
+.hero-door-tracer--green {
+    stroke: hsl(145 46% 57% / 0.75);
+    stroke-width: 2;
+    stroke-dasharray: 60 720;
+    animation-duration: 5.2s;
+    animation-delay: -2.6s;
+}
+
+.hero-door-apex {
+    fill: hsl(42 82% 74% / 0.9);
+    transform-box: fill-box;
+    transform-origin: center;
+    filter: drop-shadow(0 0 10px hsl(42 82% 70% / 0.85));
+    animation: hero-door-apex-pulse 2.8s ease-in-out infinite;
+}
+
+.hero-door-apex--inner {
+    fill: hsl(145 46% 60% / 0.86);
+    animation-delay: -1.4s;
+}
+
+.hero-right-constellation {
+    position: absolute;
+    z-index: 9;
+    top: 50%;
+    right: clamp(4.5rem, 8vw, 8rem);
+    width: clamp(6rem, 10vw, 9rem);
+    height: min(58vh, 34rem);
+    transform: translateY(-44%);
+    opacity: 0.52;
+    filter: drop-shadow(0 0 14px hsl(42 72% 66% / 0.18));
+    mix-blend-mode: screen;
+}
+
+.hero-right-constellation svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.hero-constellation-thread,
+.hero-constellation-energy {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.hero-constellation-thread {
+    stroke: hsl(42 55% 72% / 0.34);
+    stroke-width: 1;
+    stroke-dasharray: 3 11;
+}
+
+.hero-constellation-energy {
+    stroke: hsl(145 47% 60% / 0.9);
+    stroke-width: 2.25;
+    stroke-dasharray: 54 430;
+    filter: drop-shadow(0 0 8px hsl(145 50% 56% / 0.72));
+    animation: hero-constellation-flow 5.8s linear infinite;
+}
+
+.hero-constellation-marks path {
+    fill: hsl(42 72% 67% / 0.08);
+    stroke: hsl(42 78% 73% / 0.78);
+    stroke-width: 1.25;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-constellation-mark 4s ease-in-out infinite;
+}
+
+.hero-constellation-marks path:nth-child(2) { animation-delay: -1.33s; }
+.hero-constellation-marks path:nth-child(3) { animation-delay: -2.66s; }
+
+.hero-constellation-dots circle {
+    fill: hsl(42 82% 76% / 0.9);
+    filter: drop-shadow(0 0 7px hsl(42 82% 70% / 0.9));
+    animation: hero-constellation-dot 2.6s ease-in-out infinite;
+}
+
+.hero-constellation-dots circle:nth-child(2) { animation-delay: -0.85s; }
+.hero-constellation-dots circle:nth-child(3) { animation-delay: -1.7s; }
+
+/* Shared shimmer language for actual gold/green text nodes across the site. */
+:where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-gold'],
+:where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class*='text-gold/'],
+div[class~='text-gold']:not(:has(*)),
+div[class*='text-gold/']:not(:has(*)) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(105deg, hsl(42 52% 57%) 0%, hsl(42 52% 57%) 30%, hsl(47 86% 82%) 47%, hsl(36 72% 61%) 56%, hsl(42 52% 57%) 72%);
+    background-size: 260% 100%;
+    background-position: 120% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: living-gold-text 7.4s ease-in-out infinite;
+}
+
+:where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-primary'],
+:where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class*='text-primary/'],
+:where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-sage'],
+div[class~='text-primary']:not(:has(*)),
+div[class*='text-primary/']:not(:has(*)),
+div[class~='text-sage']:not(:has(*)) {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(105deg, hsl(145 48% 38%) 0%, hsl(145 48% 38%) 30%, hsl(142 48% 67%) 46%, hsl(42 63% 65%) 53%, hsl(145 48% 38%) 72%);
+    background-size: 260% 100%;
+    background-position: 120% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: living-green-text 8.2s ease-in-out infinite;
+}
+
+:where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-foreground'],
+:where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class*='text-foreground/'],
+:where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-white'],
+div[class~='text-foreground']:not(:has(*)),
+div[class*='text-foreground/']:not(:has(*)),
+div[class~='text-white']:not(:has(*)) {
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(105deg, currentColor 0%, currentColor 30%, hsl(43 76% 82% / 0.98) 47%, hsl(38 68% 62% / 0.92) 54%, currentColor 72%);
+    background-size: 270% 100%;
+    background-position: 120% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: living-white-text 8.8s ease-in-out infinite;
+}
+
+/* Ongoing motion beyond the hero: quiet enough to preserve reading and scroll rhythm. */
+.scene:not([data-testid='scene-hero']) .pattern-islamic {
+    animation: living-pattern-drift 28s linear infinite;
+}
+
+.class-course-card,
+.method-step-card,
+.retreat-gallery-card {
+    animation: living-card-float 7.5s ease-in-out infinite;
+}
+
+.class-course-card:nth-child(even),
+.method-step-card:nth-of-type(even),
+.retreat-gallery-card:nth-child(even) {
+    animation-delay: -3.75s;
+}
+
+.class-course-card::after,
+.retreat-gallery-card::after {
+    content: '';
+    position: absolute;
+    z-index: 6;
+    inset: -35%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(112deg, transparent 40%, hsl(42 78% 80% / 0.2) 49%, hsl(145 48% 62% / 0.08) 54%, transparent 63%);
+    transform: translateX(-55%) rotate(4deg);
+    animation: living-card-sheen 9s ease-in-out infinite;
+}
+
+.class-course-card img,
+.retreat-gallery-card img {
+    transform-origin: center;
+    animation: living-media-breathe 13s ease-in-out infinite alternate;
+}
+
+.hero-light-sweep {
+    position: absolute;
+    z-index: 7;
+    top: -22%;
+    right: 10%;
+    width: min(28rem, 32vw);
+    height: 145%;
+    opacity: 0.32;
+    background: linear-gradient(105deg, transparent 12%, hsl(43 85% 83% / 0.03) 34%, hsl(43 85% 83% / 0.16) 49%, hsl(43 85% 83% / 0.025) 64%, transparent 82%);
+    filter: blur(20px);
+    mix-blend-mode: screen;
+    transform: rotate(5deg) translateX(-42%);
+    animation: hero-light-travel 10s ease-in-out infinite;
+}
+
+.hero-cinematic-grain {
+    position: absolute;
+    z-index: 7;
+    inset: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitchTiles'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.78'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+    animation: hero-grain-shift 0.8s steps(2) infinite;
+}
+
 .hero-motion-ribbon {
     position: absolute;
     z-index: 12;
@@ -404,7 +678,138 @@ html.lenis body {
     100% { transform: translate3d(var(--particle-drift), -108vh, 0) scale(var(--particle-scale)); opacity: 0; }
 }
 
+@keyframes hero-glow-breathe {
+    0%, 100% { transform: scale(0.96); opacity: 0.32; }
+    50% { transform: scale(1.1); opacity: 0.58; }
+}
+
+@keyframes hero-light-travel {
+    0%, 100% { transform: rotate(5deg) translateX(-45%); opacity: 0.18; }
+    50% { transform: rotate(5deg) translateX(58%); opacity: 0.56; }
+}
+
+@keyframes hero-grain-shift {
+    0% { transform: translate3d(0, 0, 0); }
+    25% { transform: translate3d(-1.5%, 1%, 0); }
+    50% { transform: translate3d(1%, -1.5%, 0); }
+    75% { transform: translate3d(1.5%, 1.5%, 0); }
+    100% { transform: translate3d(-1%, -1%, 0); }
+}
+
+@keyframes hero-video-breathe {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.025); }
+}
+
+@keyframes hero-primary-cta-pulse {
+    0%, 100% { box-shadow: 0 0 28px hsl(var(--primary) / 0.16); }
+    50% { box-shadow: 0 0 46px hsl(var(--gold) / 0.3); }
+}
+
+@keyframes hero-word-shimmer {
+    0%, 28% { background-position: 120% 50%; }
+    62%, 100% { background-position: -40% 50%; }
+}
+
+@keyframes hero-arabic-breathe {
+    0%, 100% { filter: drop-shadow(0 2px 12px hsl(0 0% 0% / 0.55)) drop-shadow(0 0 0 hsl(42 72% 65% / 0)); }
+    50% { filter: drop-shadow(0 2px 12px hsl(0 0% 0% / 0.55)) drop-shadow(0 0 16px hsl(42 72% 65% / 0.42)); }
+}
+
+@keyframes hero-door-glow-breathe {
+    0%, 100% { opacity: 0.48; transform: scale(0.97); }
+    50% { opacity: 0.9; transform: scale(1.035); }
+}
+
+@keyframes hero-door-shell-breathe {
+    0%, 100% { stroke-opacity: 0.42; }
+    50% { stroke-opacity: 0.82; }
+}
+
+@keyframes hero-door-trace {
+    to { stroke-dashoffset: -992; }
+}
+
+@keyframes hero-door-apex-pulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.45); }
+}
+
+@keyframes hero-constellation-flow {
+    to { stroke-dashoffset: -484; }
+}
+
+@keyframes hero-constellation-mark {
+    0%, 100% { opacity: 0.38; transform: scale(0.82) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.12) rotate(45deg); }
+}
+
+@keyframes hero-constellation-dot {
+    0%, 100% { opacity: 0.28; }
+    50% { opacity: 1; }
+}
+
+@keyframes living-gold-text {
+    0%, 34% { background-position: 120% 50%; }
+    68%, 100% { background-position: -40% 50%; }
+}
+
+@keyframes living-green-text {
+    0%, 38% { background-position: 120% 50%; }
+    72%, 100% { background-position: -40% 50%; }
+}
+
+@keyframes living-white-text {
+    0%, 42% { background-position: 120% 50%; }
+    74%, 100% { background-position: -40% 50%; }
+}
+
+@keyframes living-pattern-drift {
+    to { background-position: 80px 80px, 72px 0, -72px 0; }
+}
+
+@keyframes living-card-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -5px; }
+}
+
+@keyframes living-card-sheen {
+    0%, 58% { opacity: 0; transform: translateX(-55%) rotate(4deg); }
+    66% { opacity: 0.65; }
+    82%, 100% { opacity: 0; transform: translateX(55%) rotate(4deg); }
+}
+
+@keyframes living-media-breathe {
+    0% { scale: 1; }
+    100% { scale: 1.035; }
+}
+
 @media (max-width: 767px) {
+    .hero-pointer-light {
+        display: none;
+    }
+
+    .hero-right-constellation {
+        display: none;
+    }
+
+    .hero-ambient-glow {
+        top: 12%;
+        right: -26%;
+        width: 92vw;
+        opacity: 0.28;
+    }
+
+    .hero-light-sweep {
+        right: -12%;
+        width: 46vw;
+        opacity: 0.22;
+    }
+
+    .hero-cinematic-grain {
+        opacity: 0.025;
+    }
+
     .hero-motion-ribbon {
         top: 4.6rem;
         width: calc(100% - 2rem);
@@ -416,6 +821,14 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .hero-video-dynamic,
+    .hero-ambient-glow,
+    .hero-living-word,
+    .hero-living-arabic,
+    .hero-door-frame *,
+    .hero-right-constellation *,
+    .hero-light-sweep,
+    .hero-cinematic-grain,
     .hero-motion-ribbon span,
     .hero-gold-particles i {
         animation: none;
@@ -424,6 +837,35 @@ html.lenis body {
     .hero-motion-ribbon span {
         left: 39%;
         opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-gold'],
+    :where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class*='text-gold/'],
+    :where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-primary'],
+    :where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class*='text-primary/'],
+    :where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-sage'],
+    :where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-foreground'],
+    :where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class*='text-foreground/'],
+    :where(span, p, h1, h2, h3, h4, h5, h6, small, strong, em, a)[class~='text-white'],
+    div[class~='text-gold']:not(:has(*)),
+    div[class*='text-gold/']:not(:has(*)),
+    div[class~='text-primary']:not(:has(*)),
+    div[class*='text-primary/']:not(:has(*)),
+    div[class~='text-sage']:not(:has(*)),
+    div[class~='text-foreground']:not(:has(*)),
+    div[class*='text-foreground/']:not(:has(*)),
+    div[class~='text-white']:not(:has(*)),
+    .scene:not([data-testid='scene-hero']) .pattern-islamic,
+    .class-course-card,
+    .method-step-card,
+    .retreat-gallery-card,
+    .class-course-card::after,
+    .retreat-gallery-card::after,
+    .class-course-card img,
+    .retreat-gallery-card img {
+        animation: none !important;
     }
 }
 

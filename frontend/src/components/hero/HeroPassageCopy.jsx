@@ -13,6 +13,16 @@ const stagger = {
     show: { transition: { staggerChildren: 0.11, delayChildren: 0.2 } },
 };
 
+const headline = {
+    hidden: { opacity: 0 },
+    show: { opacity: 1, transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+};
+
+const headlineLine = {
+    hidden: { opacity: 0, y: 24 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.72, ease } },
+};
+
 const COMPACT = {
     mobile: {
         wrap: 'justify-end items-center px-1 pb-[4%] text-center',
@@ -70,15 +80,15 @@ export default function HeroPassageCopy({ ctaButtons, align = 'center', variant,
                 <>
                     <motion.p
                         variants={item}
-                        className={
+                        className={`${
                             compact?.arabic ??
                             'font-arabic text-gold text-[34px] font-medium mb-2 drop-shadow-[0_2px_12px_hsl(0_0%_0%_/_0.55)]'
-                        }
+                        } hero-living-arabic`}
                     >
                         الباب مفتوح
                     </motion.p>
                     <motion.h1
-                        variants={item}
+                        variants={headline}
                         className={
                             compact?.title ??
                             `font-display font-bold text-foreground text-balance leading-[0.9] tracking-tight drop-shadow-[0_4px_24px_hsl(0_0%_0%_/_0.65)] ${
@@ -86,10 +96,10 @@ export default function HeroPassageCopy({ ctaButtons, align = 'center', variant,
                             }`
                         }
                     >
-                        <span className="block">Become the</span>
-                        <span className="block">Man Allah</span>
-                        <span className="block font-thin italic text-[rgb(46,138,86)]">Created</span>
-                        <span className="block font-thin italic text-[rgb(46,138,86)]">You to Be.</span>
+                        <motion.span variants={headlineLine} className="block">Become the</motion.span>
+                        <motion.span variants={headlineLine} className="block">Man Allah</motion.span>
+                        <motion.span variants={headlineLine} className="hero-living-word block font-thin italic">Created</motion.span>
+                        <motion.span variants={headlineLine} className="hero-living-word hero-living-word--delayed block font-thin italic">You to Be.</motion.span>
                     </motion.h1>
                 </>
             )}
