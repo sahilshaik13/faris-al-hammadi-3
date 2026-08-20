@@ -10,5 +10,9 @@
   "v4": {
     "branch": "agent/ui-variation-4-landing-page",
     "commit": "4046596"
+  },
+  "v5": {
+    "branch": "agent/ui-variation-5-landing-page",
+    "commit": "pending"
   }
 }

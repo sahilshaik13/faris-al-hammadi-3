@@ -21,7 +21,7 @@ See `frontend/vercel.json` for the project config.
 
 ### UI variation review routes
 
-The production build includes lightweight static snapshots of the three UI
+The production build includes lightweight static snapshots of the UI
 variation branches. They are served by the same Vercel deployment as the main
 site:
 
@@ -31,11 +31,11 @@ site:
 | `/v2` | `agent/ui-variation-2-landing-page` | `cbf5ef5` |
 | `/v3` | `agent/ui-variation-3-landing-page` | `d5ecf62` |
 | `/v4` | `agent/ui-variation-4-landing-page` | `4046596` |
+| `/v5` | `agent/ui-variation-5-landing-page` | See `frontend/public/ui-variations.json` |
 
-The snapshots live in `frontend/public/v2`, `frontend/public/v3`, and
-`frontend/public/v4`. Each snapshot was built with its matching `PUBLIC_URL`
-and contains only its HTML, CSS, and JavaScript bundles. Images and video are
-shared from `frontend/public/images` to avoid tripling the deployment size.
+The snapshots live under `frontend/public/v2` through `frontend/public/v5`.
+V2–V4 are React build snapshots with their matching `PUBLIC_URL`; V5 is a
+self-contained static prototype with locally packaged CSS and media.
 
 The variation routes are marked `noindex` through `X-Robots-Tag` headers so
 search engines continue to treat `/` as the canonical public experience.

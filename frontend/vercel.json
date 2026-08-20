@@ -75,6 +75,18 @@
       ]
     },
     {
+      "source": "/v5",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/v5/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
       "source": "/course-thumbnails-pool.json",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" },
@@ -138,6 +150,14 @@
     {
       "source": "/v4/",
       "destination": "/v4/index.html"
+    },
+    {
+      "source": "/v5",
+      "destination": "/v5/index.html"
+    },
+    {
+      "source": "/v5/",
+      "destination": "/v5/index.html"
     },
     {
       "source": "/((?!api/).*)",
