@@ -39,6 +39,14 @@
     {
       "source": "/v4/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/v5",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/v5/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ],
   "rewrites": [
@@ -77,6 +85,14 @@
     {
       "source": "/v4/",
       "destination": "/v4/index.html"
+    },
+    {
+      "source": "/v5",
+      "destination": "/v5/index.html"
+    },
+    {
+      "source": "/v5/",
+      "destination": "/v5/index.html"
     },
     {
       "source": "/((?!api/).*)",
