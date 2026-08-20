@@ -1,0 +1,3293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Qudwah — V5</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@300;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,600&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/v5/tailwind.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #070f0c; color: #fff; overflow-x: hidden; }
+
+        .text-gradient-gold {
+            background: linear-gradient(to bottom, #fcfaf5, #d4c399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-power { background-color: #10b981; color: #000; font-weight: 600; padding: 0.5rem 1.25rem; border-radius: 0.375rem; transition: all 0.3s; }
+        .btn-power:hover { background-color: #059669; box-shadow: 0 0 15px rgba(16,185,129,0.4); }
+        .btn-glass { border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); }
+        .btn-glass:hover { background: rgba(255,255,255,0.1); }
+        .shadow-glow { box-shadow: 0 0 10px rgba(16,185,129,0.8); }
+
+        /* Ambient Reflective Light Sweep */
+        .light-sweep {
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.02) 55%, transparent);
+            transform: rotate(30deg) translateX(-100%);
+            animation: sweep 10s infinite linear;
+            pointer-events: none;
+            z-index: 5;
+        }
+        @keyframes sweep {
+            0% { transform: rotate(30deg) translateX(-100%); }
+            100% { transform: rotate(30deg) translateX(100%); }
+        }
+
+        /* Floating Golden Particles */
+        .gold-particle {
+            position: absolute;
+            bottom: -10px;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background-color: #d4af37;
+            box-shadow: 0 0 8px 2px rgba(212, 175, 55, 0.5);
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(var(--drift)) scale(0.5); opacity: 0; }
+        }
+        .section-particles {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Second section */
+        .problem-section .text-gradient-gold {
+            background: linear-gradient(to bottom, #fcfaf5, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-box {
+            background: rgba(10, 15, 12, 0.65);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease-out;
+        }
+        .glass-box:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.1);
+        }
+        .image-card {
+            isolation: isolate;
+        }
+        .image-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(to top, rgba(3, 10, 7, 0.98) 0%, rgba(3, 10, 7, 0.78) 42%, rgba(3, 10, 7, 0.2) 100%),
+                linear-gradient(to right, rgba(3, 10, 7, 0.3), transparent 60%);
+            pointer-events: none;
+        }
+        .card-media {
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease-out;
+            filter: saturate(0.8) brightness(0.8);
+        }
+        .image-card:hover .card-media {
+            transform: scale(1.045);
+            filter: saturate(0.95) brightness(0.9);
+        }
+        .weak-discipline-card .card-media {
+            filter: saturate(0.85) brightness(1.12);
+        }
+        .weak-discipline-card:hover .card-media {
+            filter: saturate(1) brightness(1.2);
+        }
+        @media (min-width: 640px) {
+            .weak-discipline-card::after {
+                background:
+                    linear-gradient(to bottom, rgba(3, 10, 7, 0.9) 0%, rgba(3, 10, 7, 0.62) 38%, rgba(3, 10, 7, 0.1) 70%, rgba(3, 10, 7, 0.38) 100%),
+                    linear-gradient(to right, rgba(3, 10, 7, 0.28), transparent 62%);
+            }
+        }
+        .card-copy {
+            position: relative;
+            z-index: 2;
+        }
+        .ticker-container {
+            display: flex;
+            width: 6000px;
+            animation: ticker-ltr 45s linear infinite;
+        }
+        @keyframes ticker-ltr {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* Section 3: persistent Qudwah definition + expanding carousel */
+        .solution-section {
+            --solution-duration: 6200ms;
+            position: relative;
+            min-height: 100svh;
+            overflow: hidden;
+            isolation: isolate;
+            background: #06120e;
+        }
+        .solution-stage {
+            position: relative;
+            min-height: 100svh;
+            overflow: hidden;
+        }
+        .solution-background,
+        .solution-flight img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .solution-background {
+            z-index: 0;
+            transform: scale(1.02);
+            transition: transform 6.2s ease-out;
+        }
+        .solution-section.is-running .solution-background {
+            transform: scale(1.07);
+        }
+        .solution-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            background:
+                linear-gradient(90deg, rgba(2, 11, 8, 0.93) 0%, rgba(2, 11, 8, 0.67) 35%, rgba(2, 11, 8, 0.17) 72%, rgba(2, 11, 8, 0.38) 100%),
+                linear-gradient(180deg, rgba(2, 9, 7, 0.54) 0%, rgba(2, 9, 7, 0.04) 42%, rgba(2, 9, 7, 0.72) 100%);
+            pointer-events: none;
+        }
+        .solution-grain {
+            position: absolute;
+            inset: 0;
+            z-index: 7;
+            opacity: 0.035;
+            pointer-events: none;
+            mix-blend-mode: soft-light;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+        }
+        .solution-definition-banner {
+            --definition-divider-gap: clamp(1.5rem, 2.1vw, 2.4rem);
+            position: absolute;
+            z-index: 12;
+            top: clamp(5.25rem, 8vh, 7.5rem);
+            left: clamp(1.5rem, 5vw, 5.5rem);
+            right: clamp(1.5rem, 5vw, 5.5rem);
+            height: clamp(13.5rem, 30vh, 18rem);
+            pointer-events: none;
+            user-select: none;
+        }
+        .solution-definition-copy {
+            width: min(58rem, 100%);
+            height: 100%;
+            display: grid;
+            grid-template-columns: max-content minmax(18rem, 1fr);
+            grid-template-rows: auto 1fr;
+            align-items: end;
+            column-gap: var(--definition-divider-gap);
+            color: rgba(255, 255, 255, 0.74);
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.46);
+        }
+        .solution-definition-heading {
+            grid-column: 1 / -1;
+            align-self: start;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.58);
+            font-family: Inter, sans-serif;
+            font-size: clamp(0.64rem, 0.72vw, 0.78rem);
+            font-weight: 500;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+        }
+        .solution-definition-name {
+            align-self: end;
+        }
+        .solution-definition-name span {
+            display: block;
+            margin-bottom: 0.2rem;
+            font-family: Inter, sans-serif;
+            font-size: clamp(0.64rem, 0.78vw, 0.82rem);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+        .solution-definition-name strong {
+            display: block;
+            color: rgba(255, 255, 255, 0.78);
+            font-family: "Playfair Display", serif;
+            font-size: clamp(4.5rem, 7vw, 7.4rem);
+            font-weight: 400;
+            line-height: 0.78;
+            letter-spacing: -0.055em;
+        }
+        .solution-definition-name em {
+            display: block;
+            margin-top: 1.35rem;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(0.88rem, 1.1vw, 1.08rem);
+            font-style: normal;
+            white-space: nowrap;
+        }
+        .solution-definition-meaning {
+            align-self: end;
+            padding: 0 0 0.3rem var(--definition-divider-gap);
+            border-left: 1px solid rgba(255, 255, 255, 0.46);
+            font-family: Inter, sans-serif;
+        }
+        .solution-definition-meaning strong,
+        .solution-definition-meaning span {
+            display: block;
+        }
+        .solution-definition-meaning strong {
+            margin-bottom: 0.45rem;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1rem, 1.35vw, 1.3rem);
+            font-weight: 400;
+        }
+        .solution-definition-meaning span {
+            max-width: 28rem;
+            font-size: clamp(0.76rem, 0.9vw, 0.94rem);
+            line-height: 1.55;
+        }
+        .solution-copy {
+            position: absolute;
+            z-index: 14;
+            left: clamp(1.5rem, 6vw, 6.5rem);
+            bottom: clamp(3.5rem, 8vh, 6.5rem);
+            width: min(36rem, 38vw);
+            text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+            will-change: opacity, transform;
+            transition:
+                opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .solution-copy.is-leaving {
+            opacity: 0;
+            transform: translate3d(0, 0.85rem, 0);
+        }
+        .solution-kicker {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 0 0 1rem;
+            color: #d4af37;
+            font-family: Inter, sans-serif;
+            font-size: 0.73rem;
+            font-weight: 700;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+        }
+        .solution-kicker::before {
+            content: "";
+            width: 2.8rem;
+            height: 1px;
+            background: linear-gradient(90deg, #d4af37, transparent);
+        }
+        .solution-title {
+            margin: 0;
+            color: #f6f0e3;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(3.3rem, 6vw, 6.5rem);
+            font-weight: 400;
+            line-height: 0.92;
+        }
+        .solution-description {
+            margin: 1.25rem 0 0;
+            max-width: 31rem;
+            color: rgba(255, 255, 255, 0.82);
+            font-family: Inter, sans-serif;
+            font-size: clamp(1rem, 1.35vw, 1.3rem);
+            line-height: 1.65;
+        }
+        .solution-rail-shell {
+            position: absolute;
+            z-index: 15;
+            right: clamp(1.25rem, 4vw, 4.5rem);
+            bottom: clamp(2.25rem, 5vh, 4.5rem);
+            width: min(50vw, 47rem);
+        }
+        .solution-rail {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: stretch;
+            gap: clamp(0.65rem, 1vw, 1rem);
+        }
+        .solution-card {
+            position: relative;
+            width: 100%;
+            height: clamp(11rem, 17vw, 14rem);
+            overflow: hidden;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 1.1rem;
+            background: #0a1712;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.36);
+            transform-origin: bottom center;
+            transition:
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.35s ease,
+                border-color 0.35s ease,
+                filter 0.35s ease;
+        }
+        .solution-card:nth-child(3) {
+            filter: brightness(0.76);
+        }
+        .solution-card:hover,
+        .solution-card:focus-visible {
+            transform: translateY(-0.7rem);
+            border-color: rgba(212, 175, 55, 0.78);
+            outline: none;
+        }
+        .solution-card.is-launching {
+            opacity: 0;
+            transform: scale(0.94);
+        }
+        .solution-rail.is-refreshing .solution-card {
+            animation: solution-card-settle 0.66s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .solution-rail.is-refreshing .solution-card:nth-child(2) {
+            animation-delay: 0.06s;
+        }
+        .solution-rail.is-refreshing .solution-card:nth-child(3) {
+            animation-delay: 0.12s;
+        }
+        .solution-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .solution-card:hover img,
+        .solution-card:focus-visible img {
+            transform: scale(1.06);
+        }
+        .solution-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(2, 10, 7, 0.94), rgba(2, 10, 7, 0.05) 68%);
+        }
+        .solution-card-label {
+            position: absolute;
+            z-index: 2;
+            left: 1rem;
+            right: 1rem;
+            bottom: 0.9rem;
+            text-align: left;
+        }
+        .solution-card-label strong {
+            display: block;
+            color: #fff;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1rem, 1.35vw, 1.25rem);
+            font-weight: 500;
+        }
+        .solution-rail-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .solution-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .solution-control {
+            display: inline-flex;
+            width: 2.35rem;
+            height: 2.35rem;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            background: rgba(2, 10, 7, 0.4);
+            color: #fff;
+            backdrop-filter: blur(12px);
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+        .solution-control:hover,
+        .solution-control:focus-visible {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.15);
+            outline: none;
+        }
+        .solution-count {
+            color: rgba(255, 255, 255, 0.84);
+            font-family: Inter, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+        }
+        .solution-flight {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 1.1rem;
+            box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.38);
+            pointer-events: none;
+            transform-origin: top left;
+            will-change: transform;
+            transition:
+                transform 1.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-radius 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.7s ease;
+        }
+        .solution-flight.is-expanded {
+            transform: translate3d(0, 0, 0) scale(1, 1) !important;
+            border-radius: 0;
+            border-color: transparent;
+        }
+        @keyframes solution-card-settle {
+            from { opacity: 0; transform: translateX(2.2rem) scale(0.96); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @media (max-width: 980px) {
+            .solution-section,
+            .solution-stage {
+                min-height: 64rem;
+            }
+            .solution-definition-banner {
+                top: 5.5rem;
+                left: 2rem;
+                right: 2rem;
+                height: 17rem;
+            }
+            .solution-definition-copy {
+                width: min(48rem, 100%);
+                grid-template-columns: max-content minmax(14rem, 1fr);
+                grid-template-rows: auto 1fr;
+            }
+            .solution-definition-heading {
+                grid-column: 1 / -1;
+            }
+            .solution-copy {
+                left: 2rem;
+                bottom: 23rem;
+                width: min(35rem, calc(100% - 4rem));
+            }
+            .solution-title {
+                font-size: clamp(3.4rem, 11vw, 5.8rem);
+            }
+            .solution-rail-shell {
+                right: 2rem;
+                bottom: 2.2rem;
+                left: 2rem;
+                width: auto;
+            }
+        }
+        @media (max-width: 640px) {
+            .solution-section,
+            .solution-stage {
+                min-height: 61rem;
+            }
+            .solution-definition-banner {
+                --definition-divider-gap: 0.75rem;
+                top: 5.25rem;
+                left: 1rem;
+                right: 1rem;
+                height: 14rem;
+            }
+            .solution-definition-copy {
+                display: block;
+            }
+            .solution-definition-heading,
+            .solution-definition-name em {
+                display: none;
+            }
+            .solution-definition-name span {
+                display: block;
+                margin-bottom: 0.45rem;
+                font-size: 0.52rem;
+                letter-spacing: 0.26em;
+            }
+            .solution-definition-name strong {
+                font-size: clamp(3.1rem, 15vw, 4rem);
+                line-height: 0.9;
+            }
+            .solution-definition-meaning {
+                display: block;
+                margin-top: 0.8rem;
+            }
+            .solution-definition-meaning strong {
+                margin: 0;
+                font-size: 0.82rem;
+            }
+            .solution-definition-meaning span {
+                display: none;
+            }
+            .solution-shade {
+                background:
+                    linear-gradient(180deg, rgba(2, 11, 8, 0.45), rgba(2, 11, 8, 0.12) 28%, rgba(2, 11, 8, 0.88) 68%),
+                    linear-gradient(90deg, rgba(2, 11, 8, 0.7), rgba(2, 11, 8, 0.18));
+            }
+            .solution-copy {
+                left: 1.5rem;
+                bottom: 20.5rem;
+                width: calc(100% - 3rem);
+            }
+            .solution-kicker {
+                font-size: 0.65rem;
+            }
+            .solution-title {
+                font-size: clamp(3.3rem, 18vw, 4.6rem);
+            }
+            .solution-description {
+                font-size: 0.96rem;
+                line-height: 1.55;
+            }
+            .solution-rail-shell {
+                right: 1.25rem;
+                bottom: 1.8rem;
+                left: 1.25rem;
+            }
+            .solution-rail {
+                gap: 0.55rem;
+            }
+            .solution-card {
+                height: 10.5rem;
+                border-radius: 0.85rem;
+            }
+            .solution-card-label {
+                left: 0.7rem;
+                right: 0.7rem;
+                bottom: 0.7rem;
+            }
+            .solution-card-label strong {
+                font-size: 0.9rem;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .light-sweep,
+            .gold-particle,
+            .ticker-container {
+                animation: none !important;
+            }
+            .solution-background,
+            .solution-copy,
+            .solution-card,
+            .solution-card img,
+            .solution-flight {
+                transition: none !important;
+            }
+        }
+
+        /* Shared motion language across the combined landing page */
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            transition: opacity 760ms ease-in-out;
+            will-change: opacity;
+            z-index: 0;
+        }
+        .hero-video.is-active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .hero-video.is-entering {
+            opacity: 1;
+            z-index: 2;
+        }
+        .hero-copy-panel {
+            position: relative;
+            isolation: isolate;
+        }
+        .hero-copy-panel::before {
+            content: "";
+            position: absolute;
+            top: -3rem;
+            right: -4rem;
+            bottom: -3rem;
+            left: -4rem;
+            z-index: -1;
+            background: radial-gradient(
+                ellipse at 34% 50%,
+                rgba(2, 8, 5, 0.7) 0%,
+                rgba(2, 8, 5, 0.5) 46%,
+                rgba(2, 8, 5, 0.18) 68%,
+                transparent 82%
+            );
+            filter: blur(10px);
+            pointer-events: none;
+        }
+        .problem-background-shade {
+            background: linear-gradient(
+                to top,
+                rgba(7, 15, 12, 0.82) 0%,
+                rgba(7, 15, 12, 0.48) 52%,
+                rgba(7, 15, 12, 0.16) 100%
+            );
+        }
+        .motion-reveal {
+            opacity: 0;
+            transform: translate3d(0, 2rem, 0);
+            transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .motion-reveal.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        .scene {
+            isolation: isolate;
+        }
+        .scene::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -1px;
+            left: 0;
+            z-index: 8;
+            height: clamp(3rem, 8vw, 7rem);
+            background: linear-gradient(to bottom, transparent, #070f0c);
+            pointer-events: none;
+        }
+        .hero-section::before {
+            display: none;
+        }
+        main > section + section {
+            margin-top: -1px;
+        }
+
+        /* Updated Section 3: scroll-driven definition and cinematic pillars */
+        .solution-section {
+            position: relative;
+            height: 400svh;
+            min-height: 400svh;
+            overflow: visible;
+            isolation: isolate;
+            background: #070f0c;
+        }
+        .solution-scroll-stage {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100svh;
+            min-height: 100svh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .solution-backgrounds,
+        .solution-backgrounds img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .solution-backgrounds img {
+            object-fit: cover;
+        }
+        .solution-slide-image {
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 90ms linear, transform 120ms linear;
+            will-change: opacity, transform;
+        }
+        .solution-slide-image.is-active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .solution-scroll-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(to right, #070f0c 0%, rgba(7, 15, 12, 0.8) 48%, rgba(7, 15, 12, 0.4) 100%);
+            pointer-events: none;
+        }
+        .solution-meaning-layer,
+        .solution-slideshow-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            will-change: opacity, transform;
+        }
+        .solution-meaning-layer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .solution-slideshow-layer {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem 1.5rem clamp(3.5rem, 9vh, 6rem);
+            opacity: 0;
+            transform: translate3d(0, 2.5rem, 0);
+            pointer-events: none;
+        }
+        .solution-slide-copy {
+            transition: opacity 100ms linear, transform 100ms linear;
+            will-change: opacity, transform;
+        }
+        .solution-indicator {
+            color: rgba(255, 255, 255, 0.4);
+            width: auto;
+            min-width: 1.5rem;
+            height: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            font-size: 0.9rem;
+            line-height: 1;
+            letter-spacing: 0;
+            cursor: pointer;
+            transform-origin: center bottom;
+            transition: color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                        font-size 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+                        text-shadow 360ms ease;
+        }
+        .solution-indicator:hover {
+            color: #fff;
+        }
+        .solution-indicator.is-active {
+            color: #e4be3f;
+            font-size: 1.5rem;
+            transform: translateY(-0.08rem);
+            text-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Section 4: mentor introduction */
+        .mentor-section {
+            position: relative;
+            min-height: 100svh;
+            overflow: hidden;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            background: #04130f;
+        }
+        .mentor-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 4;
+            height: clamp(5rem, 12vh, 8rem);
+            background: linear-gradient(to bottom, #070f0c, transparent);
+            pointer-events: none;
+        }
+        .mentor-section::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -1px;
+            left: 0;
+            z-index: 5;
+            height: clamp(7rem, 19vh, 12rem);
+            background: linear-gradient(to bottom, transparent, rgba(7, 23, 19, 0.78) 72%, #071713);
+            pointer-events: none;
+        }
+        .mentor-background {
+            position: absolute;
+            inset: -3%;
+            z-index: 0;
+            width: 106%;
+            height: 106%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.72;
+            transform: translate3d(0, var(--mentor-parallax, 0px), 0) scale(1.035);
+            transition: opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+        .mentor-section.is-visible .mentor-background {
+            opacity: 1;
+        }
+        .mentor-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(to right, rgba(2, 13, 10, 0.28) 0%, rgba(2, 13, 10, 0.1) 42%, transparent 62%),
+                linear-gradient(to bottom, rgba(2, 13, 10, 0.16), transparent 34%, rgba(2, 13, 10, 0.18));
+            pointer-events: none;
+        }
+        .mentor-content {
+            position: relative;
+            z-index: 10;
+            width: min(39rem, 42vw);
+            margin-left: clamp(3rem, 5.5vw, 6rem);
+            padding: 7rem 0 3rem;
+            color: #fff;
+            will-change: transform;
+        }
+        .mentor-reveal {
+            opacity: 0;
+            transform: translate3d(0, 1.75rem, 0);
+            transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mentor-section.is-visible .mentor-reveal {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        .mentor-section.is-visible .mentor-reveal:nth-child(2) { transition-delay: 90ms; }
+        .mentor-section.is-visible .mentor-reveal:nth-child(3) { transition-delay: 180ms; }
+        .mentor-section.is-visible .mentor-reveal:nth-child(4) { transition-delay: 250ms; }
+        .mentor-section.is-visible .mentor-reveal:nth-child(5) { transition-delay: 320ms; }
+        .mentor-section.is-visible .mentor-reveal:nth-child(6) { transition-delay: 390ms; }
+        .mentor-kicker {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.7rem;
+            color: #e4b62e;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+        .mentor-kicker-line {
+            width: 2rem;
+            height: 1px;
+            background: #d4af37;
+        }
+        .mentor-headline {
+            max-width: 39rem;
+            margin: 0 0 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.7rem, 5.4vw, 5.55rem);
+            font-weight: 400;
+            line-height: 1.04;
+            letter-spacing: -0.035em;
+            color: #f5efe2;
+            text-shadow: 0 4px 28px rgba(0, 0, 0, 0.28);
+        }
+        .mentor-headline-line {
+            display: block;
+            will-change: transform;
+        }
+        .mentor-section.is-visible .mentor-headline-line:first-child {
+            animation: mentor-line-drift-a 7.2s ease-in-out 1.2s infinite;
+        }
+        .mentor-section.is-visible .mentor-headline-line:last-child {
+            animation: mentor-line-drift-b 8.4s ease-in-out 1.4s infinite;
+        }
+        .mentor-name {
+            margin: 0 0 0.35rem;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.1vw, 3.15rem);
+            font-weight: 400;
+            line-height: 1.1;
+            color: #e2ae27;
+        }
+        .mentor-section.is-visible .mentor-name {
+            animation: mentor-name-drift 6.8s ease-in-out 1.5s infinite;
+        }
+        .mentor-roles {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .mentor-section.is-visible .mentor-roles {
+            animation: mentor-roles-drift 7.6s ease-in-out 1.7s infinite;
+        }
+        .mentor-roles span {
+            margin: 0 0.65rem;
+            color: #d4af37;
+        }
+        .mentor-divider {
+            position: relative;
+            width: min(32rem, 100%);
+            height: 1px;
+            margin: 1.8rem 0 1.25rem;
+            background: linear-gradient(to right, #d4af37, rgba(212, 175, 55, 0.18));
+        }
+        .mentor-divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 44%;
+            width: 0.38rem;
+            height: 0.38rem;
+            border-radius: 50%;
+            background: #fff1b6;
+            box-shadow: 0 0 14px 4px rgba(212, 175, 55, 0.65);
+            transform: translate(-50%, -50%);
+            animation: mentor-divider-travel 6.4s ease-in-out 1.8s infinite;
+        }
+        .mentor-description {
+            max-width: 34rem;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1rem, 1.32vw, 1.28rem);
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .mentor-scroll-cue {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            margin: 2.15rem 0 0 calc(50% - 1rem);
+        }
+        .mentor-scroll-arrow {
+            width: 0.9rem;
+            height: 0.9rem;
+            border-right: 1px solid #fff;
+            border-bottom: 1px solid #fff;
+            transform: rotate(45deg);
+            animation: mentor-arrow-nudge 1900ms ease-in-out infinite;
+            filter: drop-shadow(0 0 7px rgba(212, 175, 55, 0.42));
+        }
+        @keyframes mentor-arrow-nudge {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(45deg); opacity: 0.68; }
+            50% { transform: translate3d(0, 0.55rem, 0) rotate(45deg); opacity: 1; }
+        }
+        @keyframes mentor-line-drift-a {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0.42rem, -0.08rem, 0); }
+        }
+        @keyframes mentor-line-drift-b {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(-0.34rem, 0.1rem, 0); }
+        }
+        @keyframes mentor-name-drift {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0.28rem, 0, 0); }
+        }
+        @keyframes mentor-roles-drift {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(-0.2rem, 0, 0); }
+        }
+        @keyframes mentor-divider-travel {
+            0%, 100% { left: 12%; opacity: 0.58; }
+            50% { left: 88%; opacity: 1; }
+        }
+
+        /* Section 5: paths forward */
+        .journey-section {
+            --journey-progress: 0;
+            position: relative;
+            min-height: 100svh;
+            overflow: hidden;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            background: #071713;
+            color: #fff;
+        }
+        .journey-section::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            z-index: 5;
+            height: clamp(8rem, 20vh, 13rem);
+            background: linear-gradient(to bottom, #071713, rgba(7, 23, 19, 0.7) 42%, transparent);
+            pointer-events: none;
+        }
+        .journey-background {
+            position: absolute;
+            inset: -3%;
+            z-index: 0;
+            width: 106%;
+            height: 106%;
+            object-fit: cover;
+            object-position: center;
+            transform: translate3d(0, var(--journey-parallax, 0px), 0) scale(1.035);
+            will-change: transform;
+        }
+        .journey-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(90deg, rgba(3, 18, 15, 0.84) 0%, rgba(3, 18, 15, 0.53) 35%, rgba(3, 18, 15, 0.12) 69%, rgba(3, 18, 15, 0.08) 100%),
+                linear-gradient(0deg, rgba(3, 18, 15, 0.77) 0%, rgba(3, 18, 15, 0.08) 52%, rgba(3, 18, 15, 0.1) 100%);
+            pointer-events: none;
+        }
+        .journey-content {
+            position: relative;
+            z-index: 10;
+            width: min(100% - 3rem, 90rem);
+            margin: 0 auto;
+            padding: clamp(7.5rem, 14vh, 10rem) 0 clamp(3rem, 6vh, 5rem);
+        }
+        .journey-intro {
+            width: min(50rem, 61vw);
+            transform: translate3d(0, var(--journey-copy-y, 0px), 0);
+            will-change: transform;
+        }
+        .journey-reveal {
+            opacity: 0;
+            transform: translate3d(0, 2rem, 0);
+            transition: opacity 880ms cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 880ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .journey-section.is-visible .journey-reveal {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        .journey-section.is-visible .journey-reveal:nth-child(2) { transition-delay: 100ms; }
+        .journey-section.is-visible .journey-reveal:nth-child(3) { transition-delay: 190ms; }
+        .journey-kicker {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.75rem;
+            color: #f0c55a;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+        .journey-kicker-line {
+            width: 2rem;
+            height: 1px;
+            background: #e7b83e;
+        }
+        .journey-title {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 4.8vw, 4.85rem);
+            font-weight: 400;
+            line-height: 1.03;
+            letter-spacing: -0.035em;
+            color: #f7f4ed;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.28);
+        }
+        .journey-title-gold {
+            color: #e2ad4d;
+        }
+        .journey-ornament {
+            width: min(18rem, 68%);
+            height: 1px;
+            margin: 2rem 0 1.45rem;
+            background: linear-gradient(to right, #d6a92e, rgba(214, 169, 46, 0.18));
+        }
+        .journey-description {
+            max-width: 31rem;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.1rem, 1.5vw, 1.36rem);
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.94);
+        }
+        .journey-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1.25rem, 2vw, 2rem);
+            width: min(100%, 76rem);
+            margin-top: clamp(3rem, 6vh, 4.8rem);
+            margin-right: auto;
+            margin-left: auto;
+            opacity: var(--journey-cards-opacity, 1);
+            transform: translate3d(0, var(--journey-cards-y, 0px), 0);
+            will-change: opacity, transform;
+        }
+        .journey-card {
+            position: relative;
+            min-height: 20.4rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 1.25rem 1.6rem 1.45rem;
+            border: 1px solid rgba(225, 173, 55, 0.88);
+            border-radius: 1rem;
+            background: linear-gradient(145deg, rgba(5, 39, 33, 0.74), rgba(4, 28, 25, 0.64));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 20px 45px rgba(0, 0, 0, 0.18);
+            color: #fff;
+            text-align: center;
+            font: inherit;
+            transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 420ms ease,
+                        background 420ms ease,
+                        box-shadow 420ms ease;
+        }
+        button.journey-card {
+            width: 100%;
+            cursor: pointer;
+        }
+        button.journey-card::before {
+            content: "";
+            position: absolute;
+            inset: -45% -30%;
+            background: linear-gradient(115deg, transparent 36%, rgba(240, 196, 86, 0.13) 48%, transparent 60%);
+            transform: translate3d(-42%, 0, 0);
+            transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+        button.journey-card:hover,
+        button.journey-card:focus-visible {
+            transform: translate3d(0, -0.55rem, 0);
+            border-color: #f2c75c;
+            background: linear-gradient(145deg, rgba(7, 49, 40, 0.8), rgba(4, 31, 27, 0.75));
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.28), 0 0 28px rgba(222, 173, 54, 0.12);
+            outline: none;
+        }
+        button.journey-card:hover::before,
+        button.journey-card:focus-visible::before { transform: translate3d(42%, 0, 0); }
+        .journey-card-number {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 0.75rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            line-height: 1;
+            color: #e9b84b;
+        }
+        .journey-card-icon {
+            position: relative;
+            z-index: 1;
+            width: 3.45rem;
+            height: 3.45rem;
+            margin-bottom: 1rem;
+            color: #ebb94b;
+        }
+        .journey-card-title {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 0.65rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 500;
+            line-height: 1.3;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+        .journey-card-copy {
+            position: relative;
+            z-index: 1;
+            max-width: 20rem;
+            margin: 0 auto 1.15rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.98rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.91);
+        }
+        .journey-card-action {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: auto;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: #efba49;
+        }
+        .journey-card-action-arrow {
+            font-size: 1.55rem;
+            font-weight: 300;
+            line-height: 0.8;
+            transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        button.journey-card:hover .journey-card-action-arrow,
+        button.journey-card:focus-visible .journey-card-action-arrow { transform: translateX(0.35rem); }
+
+        /* Shared kicker treatment: the same short dash used in Section 2. */
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #e5b83e;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.27em;
+            text-transform: uppercase;
+        }
+        .section-kicker-line {
+            width: 2rem;
+            height: 1px;
+            background: #d4af37;
+        }
+
+        /* Section 6: V4-inspired sticky horizontal class rail. */
+        .courses-section {
+            position: relative;
+            height: 160svh;
+            background: #071512;
+            color: #fff;
+            scroll-margin-top: 4rem;
+        }
+        .courses-sticky-stage {
+            position: sticky;
+            top: 0;
+            height: 100svh;
+            overflow: hidden;
+            isolation: isolate;
+            background:
+                radial-gradient(circle at 82% 18%, rgba(212, 175, 55, 0.11), transparent 32%),
+                linear-gradient(145deg, #071713, #081310 56%, #0d100d);
+        }
+        .courses-sticky-stage::before,
+        .courses-sticky-stage::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .courses-sticky-stage::before {
+            background: linear-gradient(to bottom, rgba(3, 18, 14, 0.97), transparent 8rem);
+        }
+        .courses-sticky-stage::after {
+            background: linear-gradient(to top, rgba(3, 16, 13, 0.62), transparent 22%);
+        }
+        .courses-pattern {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.17;
+            background-image:
+                linear-gradient(30deg, rgba(212, 175, 55, 0.12) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.12) 87.5%, rgba(212, 175, 55, 0.12)),
+                linear-gradient(150deg, rgba(212, 175, 55, 0.12) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.12) 87.5%, rgba(212, 175, 55, 0.12));
+            background-size: 64px 112px;
+            mask-image: linear-gradient(to right, black, transparent 70%);
+        }
+        .courses-content {
+            position: relative;
+            z-index: 5;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding-top: clamp(6.5rem, 11vh, 8rem);
+        }
+        .courses-header {
+            flex: 0 0 auto;
+            padding: 0 clamp(1.5rem, 4vw, 4rem) 0.35rem;
+        }
+        .courses-arabic {
+            margin: 0;
+            width: fit-content;
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: #d8ae42;
+        }
+        .courses-title {
+            margin: 0.2rem 0 0;
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(2.4rem, 4vw, 3.75rem);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -0.045em;
+            color: #f8f5ee;
+        }
+        .courses-title span {
+            display: block;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.52);
+        }
+        .courses-reveal,
+        .retreat-reveal {
+            opacity: 0;
+            transform: translate3d(0, 1.6rem, 0);
+            transition: opacity 820ms cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .courses-section.is-visible .courses-reveal,
+        .retreat-gallery-section.is-visible .retreat-reveal {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        .courses-section.is-visible .courses-reveal:nth-child(2),
+        .retreat-gallery-section.is-visible .retreat-reveal:nth-child(2) { transition-delay: 90ms; }
+        .courses-section.is-visible .courses-reveal:nth-child(3),
+        .retreat-gallery-section.is-visible .retreat-reveal:nth-child(3) { transition-delay: 170ms; }
+        .courses-track-viewport {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 0.6rem 0 1.8rem;
+        }
+        .courses-track {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.9rem, 1.8vw, 1.75rem);
+            width: max-content;
+            padding: 0 8vw 0 5vw;
+            transform: translate3d(var(--courses-x, 0px), 0, 0);
+            will-change: transform;
+        }
+        .course-card {
+            position: relative;
+            flex: 0 0 clamp(19rem, 31vw, 30rem);
+            aspect-ratio: 4 / 3;
+            height: auto;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1.25rem;
+            background: #0b1615;
+            color: #fff;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+            transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), border-color 420ms ease, box-shadow 420ms ease;
+        }
+        .course-card:hover,
+        .course-card:focus-visible {
+            transform: translate3d(0, -0.55rem, 0);
+            border-color: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 34px 80px rgba(0, 0, 0, 0.42), 0 0 30px rgba(212, 175, 55, 0.11);
+            outline: none;
+        }
+        .course-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .course-card:hover img,
+        .course-card:focus-visible img { transform: scale(1.035); }
+        .course-card-shade,
+        .course-card-copy { display: none; }
+        .course-card-shade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(1, 9, 7, 0.97) 0%, rgba(1, 9, 7, 0.64) 31%, transparent 62%);
+        }
+        .course-card-copy {
+            position: absolute;
+            inset: auto 0 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.7rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .course-card-number {
+            margin-bottom: 0.45rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: #dcb042;
+        }
+        .course-card-pillar {
+            margin-bottom: 0.22rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #dcb042;
+        }
+        .course-card-copy strong {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.75rem, 2.3vw, 2.65rem);
+            font-weight: 400;
+            line-height: 1.02;
+            color: #fff;
+        }
+        .course-card-copy > span:last-child {
+            margin-top: 0.55rem;
+            max-width: 20rem;
+            font-size: 0.92rem;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.72);
+        }
+        .courses-progress {
+            position: absolute;
+            z-index: 10;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .courses-progress span {
+            display: block;
+            width: var(--courses-progress, 0%);
+            height: 100%;
+            background: #14b87a;
+            box-shadow: 0 0 16px rgba(20, 184, 122, 0.58);
+            transition: width 80ms linear;
+        }
+
+        /* Section 7: retreat cover flow. The transforms are calculated in JS so the
+           experience does not depend on the still-limited view-timeline API. */
+        .retreat-gallery-section {
+            position: relative;
+            min-height: 100svh;
+            overflow: hidden;
+            isolation: isolate;
+            background: #d8d1c2;
+            color: #fff;
+            scroll-margin-top: 4rem;
+        }
+        .retreat-gallery-section::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            z-index: 5;
+            height: clamp(5rem, 13vh, 9rem);
+            background: linear-gradient(to bottom, rgba(7, 15, 12, 0.78), transparent);
+            pointer-events: none;
+        }
+        .retreat-gallery-background {
+            position: absolute;
+            inset: -3%;
+            z-index: 0;
+            width: 106%;
+            height: 106%;
+            object-fit: cover;
+            object-position: center;
+            transform: translate3d(0, var(--retreat-parallax, 0px), 0) scale(1.04);
+            will-change: transform;
+        }
+        .retreat-gallery-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(to bottom, rgba(5, 16, 13, 0.62), rgba(5, 16, 13, 0.18) 40%, rgba(5, 16, 13, 0.74)),
+                linear-gradient(to right, rgba(5, 20, 15, 0.55), transparent 56%);
+            pointer-events: none;
+        }
+        .retreat-gallery-content {
+            position: relative;
+            z-index: 10;
+            width: min(100% - 2rem, 100rem);
+            margin: 0 auto;
+            padding: clamp(6.5rem, 11vh, 8rem) 0 2.5rem;
+        }
+        .retreat-gallery-header {
+            width: min(100% - 2rem, 64rem);
+            margin: 0 auto;
+            text-align: center;
+        }
+        .retreat-gallery-header .section-kicker {
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+        .retreat-gallery-header .section-kicker { gap: 0; }
+        .retreat-heading-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 3rem;
+            text-align: left;
+        }
+        .retreat-gallery-title,
+        .retreat-gallery-arabic {
+            margin: 0;
+            font-weight: 400;
+            line-height: 0.9;
+            text-transform: uppercase;
+        }
+        .retreat-gallery-title {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(3.2rem, 5.4vw, 5.1rem);
+            letter-spacing: 0.035em;
+            color: #fff;
+        }
+        .retreat-gallery-title span,
+        .retreat-gallery-arabic span { color: #16a36d; }
+        .retreat-gallery-arabic {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2.7rem, 4.6vw, 4.4rem);
+            text-align: right;
+        }
+        .retreat-gallery-description {
+            max-width: 59rem;
+            margin: 0.65rem auto 0;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.15rem, 3.98vw, 4rem);
+            font-weight: 400;
+            line-height: 1.04;
+            letter-spacing: -0.035em;
+            color: #fff;
+            text-wrap: balance;
+        }
+        .retreat-gallery-description span { color: #e1ff00; font-style: italic; }
+        .retreat-gallery-support {
+            max-width: 43rem;
+            margin: 1rem auto 0;
+            font: 400 1.1675rem/1.55 'Inter', sans-serif;
+            color: rgba(255, 255, 255, 0.78);
+            text-wrap: balance;
+        }
+        .retreat-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.9rem;
+            margin-top: 1.2rem;
+            padding: 0.7rem 1.4rem;
+            border: 1px solid rgba(231, 184, 62, 0.72);
+            border-radius: 999px;
+            background: rgba(4, 22, 17, 0.72);
+            color: #f2c659;
+            font: 600 0.75rem/1 'Inter', sans-serif;
+            letter-spacing: 0.16em;
+            text-decoration: none;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+            transition: color 280ms ease, background 280ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .retreat-cta:hover,
+        .retreat-cta:focus-visible {
+            color: #04130f;
+            background: #e7b83e;
+            transform: translateY(-0.18rem);
+            outline: none;
+        }
+        .retreat-carousel-shell {
+            position: relative;
+            margin-top: clamp(1.5rem, 3vh, 2.35rem);
+            perspective: 1200px;
+        }
+        .retreat-carousel {
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            overscroll-behavior-inline: contain;
+            scroll-snap-type: x proximity;
+            scrollbar-width: none;
+            padding: 3rem calc(50% - clamp(9rem, 16vw, 14rem)) 2rem;
+            scroll-padding-inline: calc(50% - clamp(9rem, 16vw, 14rem));
+            cursor: grab;
+            transform-style: preserve-3d;
+            touch-action: pan-x pan-y;
+        }
+        .retreat-carousel:active { cursor: grabbing; }
+        .retreat-carousel.is-autoplaying { scroll-snap-type: none; }
+        .retreat-carousel::-webkit-scrollbar { display: none; }
+        .retreat-gallery-card {
+            position: relative;
+            flex: 0 0 clamp(18rem, 32vw, 28rem);
+            margin-inline: clamp(-2.75rem, -2.5vw, -1.25rem);
+            height: min(48vh, 32rem);
+            overflow: hidden;
+            scroll-snap-align: center;
+            border: 1px solid rgba(224, 188, 86, 0.3);
+            border-radius: 1.1rem;
+            background: #0a1311;
+            box-shadow: 0 24px 62px rgba(0, 0, 0, 0.38);
+            transform: perspective(900px) translateZ(var(--cover-z, 0px)) translateX(var(--cover-x, 0px)) rotateY(var(--cover-rotate, 0deg)) scale(var(--cover-scale, 1));
+            transform-origin: center;
+            transform-style: preserve-3d;
+            opacity: var(--cover-opacity, 1);
+            will-change: transform, opacity;
+            transition: border-color 300ms ease, box-shadow 300ms ease;
+        }
+        .retreat-gallery-card:hover {
+            border-color: rgba(239, 196, 84, 0.9);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.46), 0 0 26px rgba(217, 180, 72, 0.14);
+        }
+        .retreat-gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .retreat-gallery-card::after {
+            display: none;
+        }
+        .retreat-gallery-card-copy {
+            position: absolute;
+            z-index: 2;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 1.35rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .retreat-gallery-card-copy > span {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            color: #d9b448;
+        }
+        .retreat-gallery-card-copy h3 {
+            margin: 0.25rem 0 0.35rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+        }
+        .retreat-gallery-card-copy p {
+            margin: 0;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.74);
+        }
+        .retreat-carousel-control {
+            position: absolute;
+            top: 50%;
+            z-index: 5;
+            display: grid;
+            place-items: center;
+            width: 2.8rem;
+            height: 2.8rem;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 50%;
+            background: rgba(4, 23, 18, 0.82);
+            backdrop-filter: blur(10px);
+            color: #efc454;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transform: translateY(-50%);
+            transition: background 260ms ease, transform 260ms ease;
+        }
+        .retreat-carousel-control:hover,
+        .retreat-carousel-control:focus-visible { background: rgba(8, 51, 40, 0.94); outline: none; }
+        .retreat-carousel-control-prev { left: 0; }
+        .retreat-carousel-control-next { right: 0; }
+        .retreat-carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.55rem;
+            margin-top: 0.25rem;
+        }
+        .retreat-carousel-dot {
+            width: 0.45rem;
+            height: 0.45rem;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.32);
+            cursor: pointer;
+            transition: width 330ms cubic-bezier(0.22, 1, 0.36, 1), background 330ms ease;
+        }
+        .retreat-carousel-dot.is-active { width: 1.6rem; background: #d9b448; }
+
+        /* V4 testimonial and footer, adapted to this standalone document. */
+        .voices-section,
+        .site-footer-section {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            color: #fff;
+        }
+        .voices-section {
+            min-height: 0;
+            display: grid;
+            place-items: center;
+            padding: clamp(3rem, 6vh, 3.7rem) 1.5rem clamp(2.5rem, 5vh, 3.2rem);
+            background:
+                radial-gradient(ellipse 56% 44% at 50% 10%, rgba(46, 138, 86, 0.1), transparent 70%),
+                #0a0a0a;
+        }
+        .voices-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background-image:
+                radial-gradient(circle at 50% 50%, transparent 28%, rgba(255, 255, 255, 0.025) 30%, transparent 32%),
+                repeating-linear-gradient(45deg, transparent 0 36px, rgba(255, 255, 255, 0.02) 36px 37px),
+                repeating-linear-gradient(-45deg, transparent 0 36px, rgba(255, 255, 255, 0.02) 36px 37px);
+            background-size: 80px 80px, auto, auto;
+            opacity: 0.3;
+        }
+        .voices-section::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: -45vmin;
+            left: 50%;
+            width: 90vmin;
+            height: 90vmin;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.09);
+            filter: blur(120px);
+            transform: translateX(-50%);
+        }
+        .voices-content { width: min(100%, 48rem); text-align: center; }
+        .voices-eyebrow {
+            margin: 0 0 0.45rem;
+            font: 500 0.65rem/1 'Inter', sans-serif;
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.42);
+        }
+        .voices-arabic { margin: 0; font: 400 1.18rem/1.3 'Amiri', serif; color: #d4af37; }
+        .voices-title { margin: 0.25rem 0 0.8rem; font: 700 clamp(1.15rem, 2vw, 1.45rem)/1.2 'Inter', sans-serif; }
+        .voices-quote-mark { margin: 0 auto 0.2rem; font: 400 3rem/0.8 'Playfair Display', serif; color: rgba(16, 185, 129, 0.38); }
+        .voices-quote {
+            max-width: 48rem;
+            min-height: 6.4rem;
+            margin: 0 auto;
+            font: 300 clamp(1.25rem, 2.35vw, 1.875rem)/1.35 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+            text-wrap: balance;
+        }
+        .voices-quote.is-arabic { font-family: 'Amiri', serif; direction: rtl; font-size: clamp(1.55rem, 3vw, 2.3rem); }
+        .voices-quote.is-changing,
+        .voices-person.is-changing { opacity: 0; transform: translateY(-0.55rem); }
+        .voices-quote,
+        .voices-person { transition: opacity 320ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+        .voices-person { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin: 0.8rem 0 1.15rem; }
+        .voices-avatar {
+            display: grid;
+            place-items: center;
+            width: 3rem;
+            height: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(16,185,129,.35), rgba(212,175,55,.28));
+            font: 700 0.8rem/1 'Inter', sans-serif;
+        }
+        .voices-person-copy { text-align: left; font-family: 'Inter', sans-serif; }
+        .voices-person-copy strong { display: block; font-size: 0.92rem; }
+        .voices-person-copy span { color: rgba(255, 255, 255, 0.55); font-size: 0.75rem; }
+        .voices-controls { position: relative; display: flex; align-items: center; justify-content: center; min-height: 2.5rem; }
+        .voices-control-group { display: flex; align-items: center; gap: 0.75rem; }
+        .voices-arrow {
+            display: grid;
+            place-items: center;
+            width: 2.35rem;
+            height: 2.35rem;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.045);
+            color: #fff;
+            cursor: pointer;
+        }
+        .voices-dots { display: flex; align-items: center; gap: 0.62rem; }
+        .voices-dot { width: 0.3rem; height: 0.3rem; padding: 0; border: 0; border-radius: 99px; background: rgba(255,255,255,.3); cursor: pointer; transition: width 350ms ease, background 350ms ease; }
+        .voices-dot.is-active { width: 1.7rem; background: #10b981; }
+        .voices-count { position: absolute; right: 0; font: 500 0.68rem/1 'Inter', sans-serif; letter-spacing: 0.2em; color: rgba(255,255,255,.48); }
+
+        .site-footer-section { padding: 2rem clamp(1.25rem, 4vw, 3rem) 1rem; background: #070707; }
+        .site-footer-section::before,
+        .site-footer-section::after { display: none; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) repeat(4, minmax(0, 1fr));
+            gap: 2rem;
+            width: min(100%, 80rem);
+            margin: 0 auto;
+            padding: 1.7rem 0 2rem;
+            border-top: 1px solid rgba(255,255,255,.07);
+        }
+        .footer-mantra { text-align: center; }
+        .footer-mantra-arabic { margin: 0 0 0.5rem; font: 400 1.15rem/1 'Amiri', serif; color: #d4af37; }
+        .footer-mantra-main { margin: 0; font: 300 1.25rem/1.35 'Inter', sans-serif; }
+        .footer-mantra-main span { display: block; color: rgba(255,255,255,.56); }
+        .footer-mantra-small { margin: 0.65rem 0 0; font: 400 0.78rem/1.4 'Amiri', serif; color: rgba(212,175,55,.82); }
+        .footer-column h3 { margin: 0 0 0.85rem; font: 500 0.66rem/1 'Inter', sans-serif; letter-spacing: .34em; text-transform: uppercase; color: rgba(255,255,255,.42); }
+        .footer-column ul { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+        .footer-column a,
+        .footer-column button { display: inline-flex; align-items: center; border: 0; padding: 0; background: none; color: rgba(255,255,255,.7); font: 400 0.8rem/1.35 'Inter', sans-serif; text-decoration: none; cursor: pointer; transition: color 220ms ease; }
+        .footer-column a:hover,
+        .footer-column button:hover { color: #fff; }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100%, 80rem); margin: 0 auto; padding: 0.8rem 0 0; border-top: 1px solid rgba(255,255,255,.07); }
+        .footer-logo { display: flex; align-items: center; gap: 0.7rem; border: 0; background: none; color: #fff; cursor: pointer; }
+        .footer-logo-mark { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid rgba(16,185,129,.3); border-radius: .4rem; background: rgba(16,185,129,.14); }
+        .footer-logo-mark::after { content: ""; width: .48rem; height: .48rem; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px rgba(16,185,129,.8); }
+        .footer-logo strong { font: 600 0.85rem/1 'Inter', sans-serif; }
+        .footer-logo span:last-child { font: 400 1rem/1 'Amiri', serif; color: rgba(212,175,55,.75); }
+        .footer-copyright { font: 500 .62rem/1.4 'Inter', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.44); }
+
+        /* Accessible calendar overlay shared by the consultation card. */
+        .booking-modal[hidden] { display: none; }
+        .booking-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: grid;
+            place-items: center;
+            padding: clamp(0.75rem, 3vw, 2rem);
+        }
+        .booking-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            border: 0;
+            background: rgba(0, 7, 5, 0.82);
+            backdrop-filter: blur(14px);
+            cursor: pointer;
+        }
+        .booking-dialog {
+            position: relative;
+            z-index: 1;
+            width: min(70rem, 100%);
+            height: min(50rem, calc(100svh - 2rem));
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 1.1rem;
+            background: #090d0b;
+            box-shadow: 0 32px 100px rgba(0, 0, 0, 0.62);
+            animation: booking-dialog-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .booking-dialog-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            min-height: 5.5rem;
+            padding: 1.15rem 1.35rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(120deg, rgba(7, 39, 31, 0.96), rgba(9, 13, 11, 0.96));
+        }
+        .booking-dialog-eyebrow {
+            margin: 0 0 0.22rem;
+            font: 600 0.7rem/1.2 'Inter', sans-serif;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #dcb344;
+        }
+        .booking-dialog-title {
+            margin: 0;
+            font: 400 clamp(1.35rem, 2.2vw, 2rem)/1.15 'Playfair Display', serif;
+            color: #f8f3e9;
+        }
+        .booking-dialog-subtitle {
+            margin: 0.25rem 0 0;
+            font: 400 0.8rem/1.35 'Inter', sans-serif;
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .booking-dialog-close {
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            width: 2.4rem;
+            height: 2.4rem;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            cursor: pointer;
+            transition: background 250ms ease, transform 250ms ease;
+        }
+        .booking-dialog-close:hover,
+        .booking-dialog-close:focus-visible { background: rgba(255, 255, 255, 0.12); transform: rotate(4deg); }
+        .booking-frame {
+            width: 100%;
+            height: calc(100% - 5.5rem);
+            border: 0;
+            background: #0a0a0a;
+        }
+        @keyframes booking-dialog-in {
+            from { opacity: 0; transform: translate3d(0, 1.5rem, 0) scale(0.985); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        body.has-booking-modal { overflow: hidden; }
+        @media (max-width: 1100px) {
+            .journey-content { width: min(100% - 2.5rem, 78rem); }
+            .journey-card { min-height: 21rem; padding-inline: 1.1rem; }
+            .journey-card-copy { font-size: 0.9rem; }
+        }
+        @media (min-width: 768px) and (max-height: 900px) {
+            .journey-content { padding: clamp(6rem, 12vh, 7rem) 0 1.6rem; }
+            .journey-kicker { margin-bottom: 1.1rem; }
+            .journey-title { font-size: clamp(3.8rem, 4.6vw, 4.4rem); }
+            .journey-ornament { margin: 1.15rem 0 1rem; }
+            .journey-description { font-size: 1.08rem; line-height: 1.45; }
+            .journey-cards { margin-top: 2.25rem; }
+            .journey-card { min-height: 17.25rem; padding-block: 1rem 1.1rem; }
+            .journey-card-number { margin-bottom: 0.55rem; }
+            .journey-card-icon { width: 3rem; height: 3rem; margin-bottom: 0.7rem; }
+            .journey-card-copy { margin-bottom: 0.75rem; }
+            .retreat-gallery-title { font-size: 4rem; }
+            .retreat-gallery-arabic { font-size: 3.5rem; }
+            .retreat-gallery-description { margin-top: 0.8rem; }
+            .retreat-carousel-shell { margin-top: 1.25rem; }
+            .retreat-gallery-card { height: 38vh; }
+        }
+        @media (min-width: 1024px) {
+            .solution-slideshow-layer {
+                padding-right: 6rem;
+                padding-left: 6rem;
+                padding-bottom: clamp(4.5rem, 10vh, 7rem);
+            }
+        }
+        @media (max-width: 767px) {
+            .hero-copy-panel::before {
+                top: -2rem;
+                right: -2.5rem;
+                bottom: -2rem;
+                left: -2.5rem;
+                background: radial-gradient(
+                    ellipse at 38% 50%,
+                    rgba(2, 8, 5, 0.68) 0%,
+                    rgba(2, 8, 5, 0.46) 54%,
+                    transparent 86%
+                );
+            }
+            .solution-scroll-shade {
+                background: linear-gradient(to top, rgba(7, 15, 12, 0.92) 0%, rgba(7, 15, 12, 0.48) 72%, rgba(7, 15, 12, 0.2) 100%);
+            }
+            .mentor-section {
+                min-height: 110svh;
+                align-items: flex-end;
+            }
+            .mentor-background {
+                inset: -2%;
+                width: 104%;
+                height: 104%;
+                object-position: 66% center;
+            }
+            .mentor-shade {
+                background:
+                    linear-gradient(to top, rgba(2, 13, 10, 0.96) 0%, rgba(2, 13, 10, 0.78) 52%, rgba(2, 13, 10, 0.24) 100%),
+                    linear-gradient(to right, rgba(2, 13, 10, 0.55), transparent 90%);
+            }
+            .mentor-content {
+                width: auto;
+                margin: 0 1.5rem;
+                padding: 8.5rem 0 2.5rem;
+            }
+            .mentor-kicker {
+                gap: 0.65rem;
+                margin-bottom: 1.1rem;
+                font-size: 0.72rem;
+                letter-spacing: 0.18em;
+            }
+            .mentor-kicker-line { width: 2rem; }
+            .mentor-headline {
+                margin-bottom: 1.35rem;
+                font-size: clamp(3rem, 15vw, 4rem);
+                line-height: 1.02;
+            }
+            .mentor-name { font-size: 2.05rem; }
+            .mentor-roles {
+                font-size: 0.72rem;
+                letter-spacing: 0.13em;
+            }
+            .mentor-roles span { margin: 0 0.35rem; }
+            .mentor-divider { margin: 1.35rem 0 1rem; }
+            .mentor-description {
+                font-size: 1rem;
+                line-height: 1.52;
+            }
+            .mentor-scroll-cue { display: none; }
+            .journey-section {
+                min-height: auto;
+                align-items: flex-start;
+            }
+            .journey-section::before { height: 8rem; }
+            .journey-background {
+                inset: -1%;
+                width: 102%;
+                height: 102%;
+                object-position: 62% center;
+            }
+            .journey-shade {
+                background:
+                    linear-gradient(to bottom, rgba(3, 18, 15, 0.2), rgba(3, 18, 15, 0.68) 52%, rgba(3, 18, 15, 0.96) 100%),
+                    linear-gradient(to right, rgba(3, 18, 15, 0.76), rgba(3, 18, 15, 0.1) 92%);
+            }
+            .journey-content {
+                width: calc(100% - 2rem);
+                padding: 7rem 0 3rem;
+            }
+            .journey-intro { width: 100%; }
+            .journey-kicker {
+                margin-bottom: 1.15rem;
+                font-size: 0.72rem;
+            }
+            .journey-title {
+                max-width: 21rem;
+                font-size: clamp(3rem, 13vw, 4.1rem);
+            }
+            .journey-ornament { width: 17rem; margin: 1.4rem 0 1.1rem; }
+            .journey-description { max-width: 24rem; font-size: 1rem; }
+            .journey-cards {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                width: calc(100% - 1rem);
+                margin-top: 2.35rem;
+            }
+            .journey-card {
+                min-height: 18.3rem;
+                padding: 1.25rem 1.35rem 1.4rem;
+            }
+            .section-kicker { font-size: 0.72rem; letter-spacing: 0.2em; }
+            .courses-section { height: 160svh; }
+            .courses-content { padding-top: 6.5rem; }
+            .courses-header { padding-inline: 1rem; }
+            .courses-arabic { margin-top: 0.5rem; font-size: 1.05rem; }
+            .courses-title { font-size: clamp(1.75rem, 9vw, 2.5rem); }
+            .courses-track-viewport { padding-top: 0.25rem; padding-bottom: 1rem; }
+            .courses-track { gap: 0.85rem; padding-inline: 1rem 1.5rem; }
+            .course-card {
+                flex-basis: 78vw;
+                aspect-ratio: 4 / 3;
+                height: auto;
+                border-radius: 1.25rem;
+            }
+            .course-card-copy { padding: 1.25rem; }
+            .course-card-copy strong { font-size: 1.85rem; }
+            .retreat-gallery-section { min-height: 100svh; }
+            .retreat-gallery-section::before { height: 6rem; }
+            .retreat-gallery-background {
+                inset: -2%;
+                width: 104%;
+                height: 104%;
+                object-position: 58% center;
+            }
+            .retreat-gallery-shade {
+                background: linear-gradient(to bottom, rgba(3, 14, 11, 0.82), rgba(3, 14, 11, 0.34) 40%, rgba(3, 14, 11, 0.94));
+            }
+            .retreat-gallery-content {
+                width: calc(100% - 2rem);
+                padding: 6.5rem 0 2rem;
+            }
+            .retreat-gallery-header .section-kicker {
+                margin-bottom: 0.85rem;
+                font-size: 0.78rem;
+            }
+            .retreat-gallery-description {
+                margin-top: 0.75rem;
+                font-size: clamp(2.1rem, 10.5vw, 3rem);
+            }
+            .retreat-gallery-support { margin-top: 0.85rem; font-size: 0.88rem; }
+            .retreat-cta { margin-top: 1rem; font-size: 0.66rem; }
+            .retreat-carousel-shell { margin-top: 1.4rem; }
+            .retreat-carousel {
+                gap: 0.75rem;
+                padding-inline: calc(50% - 39vw);
+                scroll-padding-inline: calc(50% - 39vw);
+                scroll-snap-type: x mandatory;
+            }
+            .retreat-gallery-card {
+                flex-basis: 78vw;
+                margin-inline: -0.35rem;
+                height: min(42vh, 24rem);
+            }
+            .voices-section { min-height: 0; padding: 3.1rem 1rem 2.65rem; }
+            .voices-quote { min-height: 8rem; }
+            .voices-count { position: static; margin-left: 0.8rem; }
+            .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+            .footer-mantra { grid-column: 1 / -1; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-copyright { font-size: 0.56rem; letter-spacing: 0.14em; }
+            .booking-modal { padding: 0; }
+            .booking-dialog {
+                width: 100%;
+                height: 100svh;
+                border: 0;
+                border-radius: 0;
+            }
+            .booking-dialog-header { min-height: 6.4rem; padding: max(1rem, env(safe-area-inset-top)) 1rem 0.9rem; }
+            .booking-dialog-subtitle { max-width: 17rem; }
+            .booking-frame { height: calc(100% - 6.4rem); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .motion-reveal,
+            .solution-slide-image,
+            .solution-slide-copy {
+                transition: none !important;
+                transform: none !important;
+            }
+            .mentor-background,
+            .mentor-reveal {
+                transition: none !important;
+                transform: none !important;
+            }
+            .mentor-scroll-arrow { animation: none !important; }
+            .mentor-headline-line,
+            .mentor-name,
+            .mentor-roles,
+            .mentor-divider::after { animation: none !important; }
+            .journey-background,
+            .journey-intro,
+            .journey-reveal,
+            .journey-card,
+            .courses-reveal,
+            .course-card,
+            .retreat-gallery-background,
+            .retreat-reveal,
+            .retreat-gallery-card,
+            .booking-dialog {
+                transition: none !important;
+                animation: none !important;
+                transform: none !important;
+            }
+            .courses-section { height: 100svh; }
+            .courses-track-viewport { overflow-x: auto; }
+            .courses-track { transform: none !important; }
+            .courses-reveal,
+            .retreat-reveal { opacity: 1; }
+            .journey-reveal { opacity: 1; }
+            .mentor-reveal { opacity: 1; }
+            .motion-reveal { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+
+    <header class="site-nav-header fixed top-0 left-0 right-0 z-[1000] w-full max-w-full pt-[env(safe-area-inset-top,0px)] bg-[hsl(0_0%_0%/0.55)] backdrop-blur-md border-b border-[hsl(0_0%_100%/0.12)]">
+        <div class="site-nav-bar flex items-center justify-between px-6 h-16">
+            <button class="site-nav-brand flex h-10 w-fit max-w-full shrink-0 items-center gap-2 group">
+                <span class="site-nav-brand-logo flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-primary/40 bg-primary/15 transition-colors duration-300 group-hover:bg-primary/25">
+                    <span class="block h-2 w-2 rounded-full bg-primary shadow-glow"></span>
+                </span>
+                <span class="truncate font-display text-sm font-semibold leading-none tracking-wide text-foreground md:text-base">Al-Qudwah</span>
+                <span class="hidden sm:inline text-foreground/30 mx-1">|</span>
+                <span class="hidden sm:inline font-arabic text-gold text-base md:text-lg">القدوة</span>
+            </button>
+            <nav class="site-nav-links hidden md:flex items-center gap-8">
+                <button class="relative text-sm tracking-wide text-foreground/70 hover:text-foreground transition-colors duration-300 font-display" data-scroll-target="retreat-gallery-section">Retreat</button>
+                <button class="relative text-sm tracking-wide text-foreground/70 hover:text-foreground transition-colors duration-300 font-display" data-scroll-target="courses-section">Classes</button>
+                <button class="relative text-sm tracking-wide text-foreground/70 hover:text-foreground transition-colors duration-300 font-display">Contact</button>
+            </nav>
+            <div class="site-nav-actions flex items-center justify-end gap-3">
+                <a href="#" class="hidden lg:inline-flex h-11 px-5 py-2 items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors btn-power text-sm">Book private consultation</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="top" class="scene hero-section bg-background relative min-h-screen flex items-center overflow-hidden">
+
+            <div class="absolute inset-0 z-0">
+                <video
+                    class="hero-video is-active"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-hidden="true"
+                >
+                    <source src="/v5/assets/prototype-media/qudwah-hero-swaying-leaves.mp4" type="video/mp4">
+                </video>
+                <video
+                    class="hero-video"
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-hidden="true"
+                >
+                    <source src="/v5/assets/prototype-media/qudwah-hero-swaying-leaves.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="light-sweep z-[3]"></div>
+
+            <div id="hero-particles-container" class="absolute inset-0 pointer-events-none z-[4]"></div>
+
+            <div class="motion-reveal container mx-auto px-6 relative z-10 flex items-center w-full mt-20 lg:mt-10">
+
+                <div class="hero-copy-panel w-full lg:w-[58%] flex flex-col items-start text-left">
+                    <p class="font-arabic text-gold text-2xl md:text-[36px] mb-4 drop-shadow-[0_2px_12px_hsl(0_0%_0%_/_0.55)]">الباب مفتوح</p>
+
+                    <span class="font-display tracking-[0.35em] uppercase text-xs md:text-sm text-white/90 mb-0 font-semibold pl-1">Become the</span>
+                    <span class="font-serif text-[6rem] md:text-[9rem] lg:text-[11rem] leading-[0.85] text-gradient-gold drop-shadow-2xl mb-1 mt-2">MAN</span>
+                    <span class="font-serif italic text-4xl md:text-5xl lg:text-[4rem] text-[#e8dcc4] mb-8 drop-shadow-md">Allah created you</span>
+
+                    <div class="flex items-center gap-6 mt-2 w-full">
+                        <span class="font-display tracking-[0.4em] uppercase text-sm md:text-lg text-white/90 font-semibold pl-1 shrink-0">TO BE</span>
+                        <div class="h-[1px] w-full max-w-[200px] bg-gradient-to-r from-[#d4c399] to-transparent"></div>
+                    </div>
+
+                    <p class="text-white/75 leading-relaxed drop-shadow-md font-medium max-w-[28rem] text-lg md:text-[22px] text-balance mt-8">
+                        Al-Qudwah helps young Muslim men grow through private mentorship, practical courses, and retreats with Faris Al Hammadi
+                    </p>
+
+                    <div class="mt-10 flex items-center gap-4">
+                        <a href="#" class="btn-power inline-flex px-6 py-3 rounded-md text-sm">Join Us</a>
+                        <button class="btn-glass inline-flex items-center justify-center px-6 py-3 rounded-md text-sm font-medium hover:text-white transition-colors" data-scroll-target="courses-section">Browse Classes</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="problem-section" class="problem-section scene bg-background relative min-h-screen flex items-center overflow-hidden py-32">
+            <div class="absolute inset-0 z-0">
+                <img
+                    alt="Atmospheric Background"
+                    class="absolute inset-0 w-full h-full object-cover object-center opacity-100"
+                    src="/v5/assets/retreat-background.webp"
+                />
+                <div class="problem-background-shade absolute inset-0 z-[2]"></div>
+            </div>
+
+            <div id="problem-particles-container" class="absolute inset-0 pointer-events-none z-[3]"></div>
+
+            <div class="motion-reveal container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-10 items-center">
+                <div class="w-full flex justify-center lg:justify-start">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl relative">
+                        <div class="flex flex-col gap-6 sm:mt-12">
+                            <div class="glass-box image-card p-8 rounded-3xl h-[220px] flex flex-col justify-end relative overflow-hidden group">
+                                <img src="/v5/assets/prototype-media/card-lost-direction.webp" alt="" class="card-media absolute inset-0 h-full w-full object-cover object-[center_43%]" aria-hidden="true">
+                                <span class="absolute top-6 left-8 z-[2] text-primary font-display font-bold text-sm">01</span>
+                                <div class="card-copy">
+                                    <h3 class="font-serif text-2xl md:text-3xl text-gradient-gold mb-3">Lost Direction</h3>
+                                    <p class="font-display text-white/85 leading-relaxed text-sm md:text-base">Find clarity and purpose.</p>
+                                </div>
+                            </div>
+
+                            <div class="glass-box image-card p-8 rounded-3xl h-[220px] flex flex-col justify-end relative overflow-hidden group">
+                                <img src="/v5/assets/prototype-media/card-no-brotherhood.webp" alt="" class="card-media absolute inset-0 h-full w-full object-cover object-[center_62%]" aria-hidden="true">
+                                <span class="absolute top-6 left-8 z-[2] text-primary font-display font-bold text-sm">02</span>
+                                <div class="card-copy">
+                                    <h3 class="font-serif text-2xl md:text-3xl text-gradient-gold mb-3">No Brotherhood</h3>
+                                    <p class="font-display text-white/85 leading-relaxed text-sm md:text-base">Surround yourself with the right people and grow together.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col justify-center">
+                            <div class="glass-box image-card weak-discipline-card p-8 sm:pt-24 rounded-3xl h-[220px] sm:h-[464px] flex flex-col justify-end sm:justify-start relative overflow-hidden group">
+                                <img src="/v5/assets/prototype-media/card-weak-discipline.webp" alt="" class="card-media absolute inset-0 h-full w-full object-cover object-[62%_72%] sm:object-[62%_center]" aria-hidden="true">
+                                <span class="absolute top-6 left-8 z-[2] text-primary font-display font-bold text-sm">03</span>
+                                <div class="card-copy">
+                                    <h3 class="font-serif text-2xl md:text-3xl text-gradient-gold mb-4">Weak Discipline</h3>
+                                    <p class="font-display text-white/85 leading-relaxed text-sm md:text-base">Build daily habits, strengthen your mind and body.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full flex flex-col items-start text-left lg:pl-12">
+                    <div class="inline-flex items-center gap-3 mb-6">
+                        <span class="h-[1px] w-8 bg-gold"></span>
+                        <span class="font-display tracking-[0.3em] uppercase text-xs md:text-[20px] font-semibold text-gold">The Challenge</span>
+                    </div>
+
+                    <h2 class="font-serif text-4xl md:text-5xl lg:text-[65px] leading-[1.08] text-foreground mb-8">
+                        Modern Life is Pulling Young Men in
+                        <span class="italic text-white/80">Every Direction</span>
+                    </h2>
+
+                    <p class="font-display text-lg md:text-[25px] text-white/70 leading-relaxed max-w-xl">
+                        Distractions, pleasure, expectations and noise everywhere. You were created for more. We help you find your way back.
+                    </p>
+                </div>
+            </div>
+
+            <div class="absolute bottom-6 left-0 w-full overflow-hidden pointer-events-none z-0 opacity-40">
+                <div class="ticker-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="3000" height="120" viewBox="0 0 3000 120" class="flex-shrink-0">
+                        <path id="wavePath1" d="M 0 60 Q 250 30 500 60 T 1000 60 T 1500 60 T 2000 60 T 2500 60 T 3000 60 T 3500 60 T 4000 60" fill="transparent" />
+                        <text font-family="'Playfair Display', serif" font-size="24" font-style="italic" fill="rgba(212, 175, 55, 0.4)" letter-spacing="2">
+                            <textPath href="#wavePath1" startOffset="0%">
+                                Forge Brotherhood. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Overcome Distractions. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Master Discipline. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Forge Brotherhood. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Overcome Distractions. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Master Discipline. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Forge Brotherhood. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Overcome Distractions. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Master Discipline.
+                            </textPath>
+                        </text>
+                    </svg>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="3000" height="120" viewBox="0 0 3000 120" class="flex-shrink-0">
+                        <path id="wavePath2" d="M 0 60 Q 250 30 500 60 T 1000 60 T 1500 60 T 2000 60 T 2500 60 T 3000 60 T 3500 60 T 4000 60" fill="transparent" />
+                        <text font-family="'Playfair Display', serif" font-size="24" font-style="italic" fill="rgba(212, 175, 55, 0.4)" letter-spacing="2">
+                            <textPath href="#wavePath2" startOffset="0%">
+                                Forge Brotherhood. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Overcome Distractions. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Master Discipline. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Forge Brotherhood. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Overcome Distractions. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Master Discipline. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Forge Brotherhood. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Overcome Distractions. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Master Discipline.
+                            </textPath>
+                        </text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution-section" class="solution-section" aria-labelledby="solution-heading">
+            <div class="solution-scroll-stage">
+                <div id="solution-backgrounds" class="solution-backgrounds" aria-hidden="true"></div>
+                <div class="solution-scroll-shade"></div>
+
+                <div id="solution-meaning-layer" class="solution-meaning-layer">
+                    <div class="flex w-full max-w-5xl flex-col items-center justify-center gap-8 md:flex-row">
+                        <div class="flex flex-col items-center text-center md:items-end md:text-right">
+                            <h2 id="solution-heading" class="font-serif text-[5rem] leading-none text-gradient-gold drop-shadow-2xl pb-4 md:text-[7rem] lg:pb-8">Qudwah</h2>
+                            <p class="mt-[-1rem] font-display text-sm tracking-wide text-white md:text-base">
+                                /qud-wa/ &nbsp;&bull;&nbsp; noun <span class="ml-1 font-arabic text-lg">(قدوة)</span>
+                            </p>
+                        </div>
+
+                        <div class="hidden h-32 w-px bg-white/30 md:block"></div>
+                        <div class="my-4 block h-px w-32 bg-white/30 md:hidden"></div>
+
+                        <div class="flex max-w-md flex-col items-center text-center md:items-start md:text-left">
+                            <strong class="mb-3 font-serif text-2xl font-normal italic text-white md:text-3xl">A model to be emulated.</strong>
+                            <span class="font-display text-base leading-relaxed text-white/70 md:text-lg">
+                                An example in thought, word, and deed that inspires others to become better.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="solution-slideshow-layer" class="solution-slideshow-layer">
+                    <div class="w-full max-w-3xl">
+                        <div class="mb-6 inline-flex items-center gap-3">
+                            <span class="h-px w-8 bg-gold"></span>
+                            <span class="font-display text-xs md:text-[20px] font-semibold uppercase tracking-[0.3em] text-gold">The Solution</span>
+                        </div>
+
+                        <h2 class="mb-6 font-serif text-4xl leading-[1.08] text-white md:text-5xl lg:text-[75px]">
+                            <span class="block">Find your way back</span>
+                            <span class="block mt-3 md:mt-4">through
+                                <span id="solution-slide-title" class="solution-slide-copy inline-block pb-2 italic text-gradient-gold lg:pb-4">Faith</span>
+                            </span>
+                        </h2>
+
+                        <p id="solution-slide-description" class="solution-slide-copy max-w-xl font-display text-lg md:text-[27px] leading-[1.45] text-white/70" aria-live="polite">
+                            The anchor that gives every decision meaning and grounds your convictions.
+                        </p>
+
+                        <div id="solution-indicators" class="mt-10 flex items-center gap-4 font-display font-semibold" aria-label="Solution slides"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mentor-section" class="mentor-section" aria-labelledby="mentor-title">
+            <img
+                id="mentor-background"
+                class="mentor-background"
+                src="/v5/assets/section4/faris-mentor-collage.webp"
+                alt=""
+                aria-hidden="true"
+            >
+            <div class="mentor-shade"></div>
+            <div id="mentor-particles-container" class="section-particles" aria-hidden="true"></div>
+
+            <div id="mentor-content" class="mentor-content">
+                <div class="mentor-kicker mentor-reveal">
+                    <span class="mentor-kicker-line" aria-hidden="true"></span>
+                    <span>Meet your mentor</span>
+                </div>
+
+                <h2 id="mentor-title" class="mentor-headline mentor-reveal">
+                    <span class="mentor-headline-line">Faith taught.</span>
+                    <span class="mentor-headline-line">Discipline lived.</span>
+                </h2>
+
+                <div class="mentor-reveal">
+                    <p class="mentor-name">Faris Al Hammadi</p>
+                    <p class="mentor-roles">Educator <span>&bull;</span> Mentor <span>&bull;</span> Athlete</p>
+                </div>
+
+                <div class="mentor-divider mentor-reveal" aria-hidden="true"></div>
+
+                <p class="mentor-description mentor-reveal">
+                    Faris helps young Muslim men bring Islamic guidance into everyday life through clear teaching, honest mentorship, and the discipline to turn values into action.
+                </p>
+
+                <div class="mentor-scroll-cue mentor-reveal" aria-hidden="true">
+                    <span class="mentor-scroll-arrow"></span>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey-section" class="journey-section" aria-labelledby="journey-title">
+            <img
+                id="journey-background"
+                class="journey-background"
+                src="/v5/assets/section5/journey-mountain-background.webp"
+                alt=""
+                aria-hidden="true"
+            >
+            <div class="journey-shade"></div>
+            <div id="journey-particles-container" class="section-particles" aria-hidden="true"></div>
+
+            <div class="journey-content">
+                <div id="journey-intro" class="journey-intro">
+                    <div class="journey-kicker journey-reveal">
+                        <span class="journey-kicker-line" aria-hidden="true"></span>
+                        <span>Your journey starts here</span>
+                    </div>
+
+                    <h2 id="journey-title" class="journey-title journey-reveal">
+                        Choose Where<br>
+                        Your <span class="journey-title-gold">Journey Begins.</span>
+                    </h2>
+
+                    <div class="journey-reveal">
+                        <div class="journey-ornament" aria-hidden="true"></div>
+                        <p class="journey-description">
+                            Whether you need clarity, knowledge, or deeper transformation, Al-Qudwah meets you where you are.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="journey-cards" aria-label="Choose your path">
+                    <button class="journey-card journey-reveal" type="button" data-booking-open aria-haspopup="dialog">
+                        <span class="journey-card-number">01</span>
+                        <svg class="journey-card-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <circle cx="32" cy="20" r="11" stroke="currentColor" stroke-width="2.5"/>
+                            <path d="M20 50v-7c0-6.6 5.4-12 12-12s12 5.4 12 12v7M14 55h36M17 50h30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="journey-card-title">Private Consultation</span>
+                        <span class="journey-card-copy">Gain clarity through one-to-one guidance tailored to your current challenges.</span>
+                        <span class="journey-card-action">Book consultation <span class="journey-card-action-arrow" aria-hidden="true">&#8594;</span></span>
+                    </button>
+
+                    <button class="journey-card journey-reveal" type="button" data-scroll-target="courses-section" aria-labelledby="academy-card-title">
+                        <span class="journey-card-number">02</span>
+                        <svg class="journey-card-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <path d="M8 13c9-3.2 17-1.6 24 4.8V53c-7-6.4-15-8-24-4.8V13Zm48 0c-9-3.2-17-1.6-24 4.8V53c7-6.4 15-8 24-4.8V13Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M15 20v2m0 6v2m0 6v2m34-18v2m0 6v2m0 6v2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                        <span id="academy-card-title" class="journey-card-title">Learning Academy</span>
+                        <span class="journey-card-copy">Practical Islamic courses designed for young men balancing modern life and faith.</span>
+                        <span class="journey-card-action">Explore courses <span class="journey-card-action-arrow" aria-hidden="true">&#8594;</span></span>
+                    </button>
+
+                    <button class="journey-card journey-reveal" type="button" data-scroll-target="retreat-gallery-section" aria-labelledby="retreat-card-title">
+                        <span class="journey-card-number">03</span>
+                        <svg class="journey-card-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <path d="m8 51 17-27 8 13 7-10 16 24H8Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M32 37V13m0 0h14l-4.5 5L46 23H32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="retreat-card-title" class="journey-card-title">Retreats &amp; Brotherhood</span>
+                        <span class="journey-card-copy">Step away from distractions and experience real brotherhood, mentorship, and personal growth.</span>
+                        <span class="journey-card-action">View retreats <span class="journey-card-action-arrow" aria-hidden="true">&#8594;</span></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="courses-section" class="courses-section" aria-labelledby="courses-title">
+            <div class="courses-sticky-stage">
+                <div class="courses-pattern" aria-hidden="true"></div>
+                <div class="courses-content">
+                    <header class="courses-header">
+                        <p class="courses-arabic courses-reveal" lang="ar" dir="rtl">الفصول</p>
+                        <h2 id="courses-title" class="courses-title courses-reveal">
+                            Three ways to grow
+                            <span>One direction.</span>
+                        </h2>
+                    </header>
+
+                    <div class="courses-track-viewport">
+                        <div id="courses-track" class="courses-track">
+                            <a class="course-card" href="https://lms-al-qudwah.vercel.app/courses" target="_blank" rel="noopener noreferrer" aria-label="Browse The Seerah in the learning academy">
+                                <img src="/v5/assets/academy-course-thumbnails/01-the-seerah.webp" alt="The Seerah course thumbnail" decoding="async">
+                            </a>
+
+                            <a class="course-card" href="https://lms-al-qudwah.vercel.app/courses" target="_blank" rel="noopener noreferrer" aria-label="Browse Know Your Deen in the learning academy">
+                                <img src="/v5/assets/academy-course-thumbnails/02-know-your-deen.webp" alt="Know Your Deen course thumbnail" decoding="async">
+                            </a>
+
+                            <a class="course-card" href="https://lms-al-qudwah.vercel.app/courses" target="_blank" rel="noopener noreferrer" aria-label="Browse Through the Fitnah in the learning academy">
+                                <img src="/v5/assets/academy-course-thumbnails/03-through-the-fitnah.webp" alt="Through the Fitnah course thumbnail" decoding="async">
+                            </a>
+
+                            <a class="course-card" href="https://lms-al-qudwah.vercel.app/courses" target="_blank" rel="noopener noreferrer" aria-label="Browse The Disciplined Man in the learning academy">
+                                <img src="/v5/assets/academy-course-thumbnails/04-the-disciplined-man.webp" alt="The Disciplined Man course thumbnail" decoding="async">
+                            </a>
+
+                            <a class="course-card" href="https://lms-al-qudwah.vercel.app/courses" target="_blank" rel="noopener noreferrer" aria-label="Browse Faith Into Action in the learning academy">
+                                <img src="/v5/assets/academy-course-thumbnails/05-faith-into-action.webp" alt="Faith Into Action course thumbnail" decoding="async">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="courses-progress" aria-hidden="true"><span id="courses-progress-fill"></span></div>
+            </div>
+        </section>
+
+        <section id="retreat-gallery-section" class="retreat-gallery-section" aria-labelledby="retreat-gallery-title">
+            <img class="retreat-gallery-background" src="/v5/assets/section7/retreat-coverflow-background.webp" alt="" aria-hidden="true">
+            <div class="retreat-gallery-shade"></div>
+            <div class="retreat-gallery-content">
+                <header class="retreat-gallery-header">
+                    <div class="section-kicker retreat-reveal">
+                        <span>The Retreat</span>
+                    </div>
+                    <h2 id="retreat-gallery-title" class="retreat-gallery-description retreat-reveal">
+                        Step away from the noise.<br><span>Return with clearer direction.</span>
+                    </h2>
+                    <p class="retreat-gallery-support retreat-reveal">Spend meaningful time with like-minded brothers and Faris Al Hammadi as your mentor. Space to reset, learn, train, and reconnect with what matters.</p>
+                    <a class="retreat-cta retreat-reveal" href="mailto:hello@al-qudwah.com?subject=Al-Qudwah%20Retreat%20Enquiry">Enquire about the retreat &#8594;</a>
+                </header>
+
+                <div class="retreat-carousel-shell retreat-reveal">
+                    <div id="retreat-carousel" class="retreat-carousel" role="list" aria-label="Retreat moments. Swipe or scroll horizontally to explore." tabindex="0">
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
+                            <img src="/v5/assets/retreat-gallery-generated/01-horses-at-wadi-camp.webp" alt="Horses resting beside the retreat camp in the wadi">
+                        </article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
+                            <img src="/v5/assets/retreat-gallery-generated/02-blue-hour-campsite.webp" alt="The retreat campsite at blue hour">
+                        </article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
+                            <img src="/v5/assets/retreat-gallery-generated/03-outdoor-training-station.webp" alt="Outdoor strength training station at the retreat">
+                        </article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
+                            <img src="/v5/assets/retreat-gallery-generated/04-wadi-hiking-break.webp" alt="A quiet hiking break in the wadi">
+                        </article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
+                            <img src="/v5/assets/retreat-gallery-generated/05-camp-tea-and-breakfast.webp" alt="Tea and breakfast shared at the retreat camp">
+                        </article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
+                            <img src="/v5/assets/retreat-gallery-generated/06-empty-archery-range.webp" alt="An archery range prepared for retreat participants">
+                        </article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
+                            <img src="/v5/assets/retreat-gallery-generated/07-night-camp-embers.webp" alt="Glowing embers at the retreat camp at night">
+                        </article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
+                            <img src="/v5/assets/retreat-gallery-generated/08-horsemanship-gear.webp" alt="Horsemanship gear prepared for the retreat">
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="voices-section" class="voices-section" aria-labelledby="voices-title">
+            <div class="voices-content">
+                <p class="voices-eyebrow">The Voices</p>
+                <p class="voices-arabic" lang="ar" dir="rtl">أصوات الحقيقة</p>
+                <h2 id="voices-title" class="voices-title">The proof is in the men.</h2>
+                <div class="voices-quote-mark" aria-hidden="true">“</div>
+                <blockquote id="voices-quote" class="voices-quote"></blockquote>
+                <div id="voices-person" class="voices-person">
+                    <span id="voices-avatar" class="voices-avatar" aria-hidden="true"></span>
+                    <div class="voices-person-copy">
+                        <strong id="voices-name"></strong>
+                        <span id="voices-meta"></span>
+                    </div>
+                </div>
+                <div class="voices-controls">
+                    <div class="voices-control-group">
+                        <button class="voices-arrow" type="button" data-voice-prev aria-label="Previous testimonial">&#8592;</button>
+                        <div id="voices-dots" class="voices-dots" aria-label="Choose testimonial"></div>
+                        <button class="voices-arrow" type="button" data-voice-next aria-label="Next testimonial">&#8594;</button>
+                    </div>
+                    <div id="voices-count" class="voices-count" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="site-footer" class="site-footer-section" aria-label="Footer">
+            <div class="footer-grid">
+                <div class="footer-mantra">
+                    <p class="footer-mantra-arabic" lang="ar" dir="rtl">القدوة</p>
+                    <p class="footer-mantra-main">Build the man<span>the world needs.</span></p>
+                    <p class="footer-mantra-small" lang="ar" dir="rtl">القدوة في العمل لا في الكلام</p>
+                </div>
+                <nav class="footer-column" aria-label="Classes">
+                    <h3>Classes</h3>
+                    <ul>
+                        <li><button type="button" data-scroll-target="courses-section">Character Building</button></li>
+                        <li><button type="button" data-scroll-target="courses-section">Life Skills</button></li>
+                        <li><button type="button" data-scroll-target="retreat-gallery-section">Retreat with Faris</button></li>
+                        <li><button type="button" data-booking-open>Private Consult</button></li>
+                        <li><button type="button" data-scroll-target="courses-section">Online Courses</button></li>
+                    </ul>
+                </nav>
+                <nav class="footer-column" aria-label="Path">
+                    <h3>Path</h3>
+                    <ul>
+                        <li><button type="button" data-scroll-target="mentor-section">The Man</button></li>
+                        <li><button type="button" data-scroll-target="solution-section">The Method</button></li>
+                        <li><button type="button" data-scroll-target="voices-section">Voices</button></li>
+                        <li><button type="button" data-scroll-target="journey-section">Walk the Path</button></li>
+                    </ul>
+                </nav>
+                <nav class="footer-column" aria-label="Connect">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Newsletter &#8599;</a></li>
+                        <li><a href="mailto:hello@al-qudwah.com">hello@al-qudwah.com</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-column" aria-label="Social media">
+                    <h3 lang="ar" dir="rtl">تابع</h3>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <button class="footer-logo" type="button" data-scroll-target="top">
+                    <span class="footer-logo-mark" aria-hidden="true"></span>
+                    <strong>Al-Qudwah</strong>
+                    <span lang="ar" dir="rtl">القدوة</span>
+                </button>
+                <div class="footer-copyright">© 2026 · Faris Al Hammadi · Built with intention</div>
+            </div>
+        </footer>
+    </main>
+
+    <div id="booking-modal" class="booking-modal" hidden>
+        <button class="booking-modal-backdrop" type="button" data-booking-close aria-label="Close booking calendar"></button>
+        <section class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-dialog-title" tabindex="-1">
+            <header class="booking-dialog-header">
+                <div>
+                    <p class="booking-dialog-eyebrow">Private guidance</p>
+                    <h2 id="booking-dialog-title" class="booking-dialog-title">Book a private consultation</h2>
+                    <p class="booking-dialog-subtitle">Choose a suitable time for a 30-minute Google Meet session.</p>
+                </div>
+                <button class="booking-dialog-close" type="button" data-booking-close aria-label="Close booking calendar">&#10005;</button>
+            </header>
+            <iframe
+                id="booking-frame"
+                class="booking-frame"
+                title="Book a private consultation with Faris Al Hammadi"
+                data-src="https://cal.com/faris-al-hammadi/private-consultation?embed=true&amp;theme=dark&amp;layout=month_view"
+                allow="payment"
+            ></iframe>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            function createParticles(containerId, particleCount, variableSize = false) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'gold-particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDuration = (8 + Math.random() * 12) + 's';
+                    particle.style.animationDelay = '-' + (Math.random() * 15) + 's';
+                    particle.style.opacity = variableSize
+                        ? 0.2 + Math.random() * 0.4
+                        : 0.3 + Math.random() * 0.5;
+                    particle.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+
+                    if (variableSize) {
+                        const size = Math.random() > 0.5 ? '3px' : '4px';
+                        particle.style.width = size;
+                        particle.style.height = size;
+                    }
+
+                    container.appendChild(particle);
+                }
+            }
+
+            createParticles('hero-particles-container', 35);
+            createParticles('problem-particles-container', 25, true);
+            createParticles('mentor-particles-container', 28, true);
+            createParticles('journey-particles-container', 30, true);
+
+            const heroVideos = Array.from(document.querySelectorAll('.hero-video'));
+            if (heroVideos.length === 2) {
+                let activeHeroVideo = heroVideos[0];
+                let standbyHeroVideo = heroVideos[1];
+                let heroCrossfading = false;
+                const heroCrossfadeDuration = 760;
+
+                const monitorHeroLoop = (event) => {
+                    if (
+                        event.target !== activeHeroVideo ||
+                        heroCrossfading ||
+                        !Number.isFinite(activeHeroVideo.duration) ||
+                        activeHeroVideo.duration - activeHeroVideo.currentTime > 0.82
+                    ) {
+                        return;
+                    }
+
+                    heroCrossfading = true;
+                    standbyHeroVideo.currentTime = 0;
+                    const playPromise = standbyHeroVideo.play();
+                    if (playPromise) playPromise.catch(() => {});
+                    standbyHeroVideo.classList.add('is-entering');
+
+                    window.setTimeout(() => {
+                        standbyHeroVideo.classList.add('is-active');
+                        standbyHeroVideo.classList.remove('is-entering');
+                        activeHeroVideo.classList.remove('is-active');
+                        activeHeroVideo.pause();
+                        activeHeroVideo.currentTime = 0;
+                        [activeHeroVideo, standbyHeroVideo] = [standbyHeroVideo, activeHeroVideo];
+                        heroCrossfading = false;
+                    }, heroCrossfadeDuration);
+                };
+
+                heroVideos.forEach((video) => video.addEventListener('timeupdate', monitorHeroLoop));
+            }
+
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const revealElements = document.querySelectorAll('.motion-reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+            revealElements.forEach((element) => revealObserver.observe(element));
+
+            const section = document.getElementById('solution-section');
+            const meaningLayer = document.getElementById('solution-meaning-layer');
+            const slideshowLayer = document.getElementById('solution-slideshow-layer');
+            const backgrounds = document.getElementById('solution-backgrounds');
+            const title = document.getElementById('solution-slide-title');
+            const description = document.getElementById('solution-slide-description');
+            const indicators = document.getElementById('solution-indicators');
+
+            const slides = [
+                {
+                    num: '1',
+                    title: 'Faith',
+                    description: 'The anchor that gives every decision meaning and grounds your convictions.',
+                    image: '/v5/assets/section3/faith-quran.webp',
+                    position: '58% center'
+                },
+                {
+                    num: '2',
+                    title: 'Fitness',
+                    description: 'The physical habits that build relentless character, discipline, and strength.',
+                    image: '/v5/assets/section3/fitness-runner.webp',
+                    position: '65% center'
+                },
+                {
+                    num: '3',
+                    title: 'Fulfillment',
+                    description: 'The brotherhood and environment that sustains your growth and ultimate purpose.',
+                    image: '/v5/assets/section3/fulfillment-brotherhood.webp',
+                    position: '68% center'
+                }
+            ];
+
+            let activeSlide = 0;
+            let scrollTicking = false;
+
+            slides.forEach((slide, index) => {
+                const image = document.createElement('img');
+                image.src = slide.image;
+                image.alt = '';
+                image.setAttribute('aria-hidden', 'true');
+                image.style.objectPosition = slide.position;
+                image.className = `solution-slide-image${index === 0 ? ' is-active' : ''}`;
+                image.dataset.slide = String(index);
+                backgrounds.appendChild(image);
+
+                const indicator = document.createElement('button');
+                indicator.type = 'button';
+                indicator.textContent = slide.num;
+                indicator.className = `solution-indicator${index === 0 ? ' is-active' : ''}`;
+                indicator.setAttribute('aria-label', `Show ${slide.title}`);
+                if (index === 0) indicator.setAttribute('aria-current', 'true');
+                indicator.addEventListener('click', () => {
+                    const targetProgress = 0.38 + (index / (slides.length - 1)) * 0.56;
+                    const scrollDistance = section.offsetHeight - window.innerHeight;
+                    window.scrollTo({
+                        top: section.offsetTop + targetProgress * scrollDistance,
+                        behavior: reducedMotion ? 'auto' : 'smooth'
+                    });
+                });
+                indicators.appendChild(indicator);
+            });
+
+            function showSlide(index) {
+                if (index === activeSlide) return;
+
+                indicators.children[activeSlide].classList.remove('is-active');
+                indicators.children[activeSlide].removeAttribute('aria-current');
+                activeSlide = index;
+                indicators.children[activeSlide].classList.add('is-active');
+                indicators.children[activeSlide].setAttribute('aria-current', 'true');
+                title.textContent = slides[activeSlide].title;
+                description.textContent = slides[activeSlide].description;
+            }
+
+            function updateSolutionScroll() {
+                scrollTicking = false;
+                const rect = section.getBoundingClientRect();
+                const distance = Math.max(1, rect.height - window.innerHeight);
+                const progress = Math.max(0, Math.min(1, -rect.top / distance));
+
+                const meaningProgress = Math.min(1, progress / 0.26);
+                const slideshowProgress = Math.max(0, Math.min(1, (progress - 0.18) / 0.16));
+                const pillarProgress = Math.max(0, Math.min(1, (progress - 0.3) / 0.7));
+                const rawSlide = pillarProgress * (slides.length - 1);
+                const segmentStart = Math.min(slides.length - 2, Math.floor(rawSlide));
+                const segmentProgress = rawSlide - segmentStart;
+                const transitionProgress = Math.max(0, Math.min(1, (segmentProgress - 0.28) / 0.44));
+                const easedTransition = transitionProgress * transitionProgress * (3 - 2 * transitionProgress);
+                const continuousSlide = pillarProgress >= 1
+                    ? slides.length - 1
+                    : segmentStart + easedTransition;
+                const nextSlide = Math.round(continuousSlide);
+                const copyDistance = Math.abs(continuousSlide - nextSlide);
+                const copyOpacity = reducedMotion ? 1 : 1 - Math.min(1, copyDistance * 2);
+
+                showSlide(nextSlide);
+                Array.from(backgrounds.children).forEach((image, index) => {
+                    const rawWeight = reducedMotion
+                        ? (index === nextSlide ? 1 : 0)
+                        : Math.max(0, 1 - Math.abs(index - continuousSlide));
+                    const easedWeight = rawWeight * rawWeight * (3 - 2 * rawWeight);
+                    image.style.opacity = String(easedWeight);
+                    image.style.transform = `scale(${1.045 - easedWeight * 0.045})`;
+                });
+                title.style.opacity = String(copyOpacity);
+                description.style.opacity = String(copyOpacity);
+                title.style.transform = `translate3d(0, ${(1 - copyOpacity) * -10}px, 0)`;
+                description.style.transform = `translate3d(0, ${(1 - copyOpacity) * 10}px, 0)`;
+                meaningLayer.style.opacity = String(1 - meaningProgress);
+                meaningLayer.style.transform = reducedMotion
+                    ? 'none'
+                    : `translate3d(0, ${progress * -50}px, 0) scale(${1 - progress * 0.05})`;
+                meaningLayer.style.pointerEvents = progress < 0.02 ? 'auto' : 'none';
+                slideshowLayer.style.opacity = String(slideshowProgress);
+                slideshowLayer.style.transform = reducedMotion
+                    ? 'none'
+                    : `translate3d(0, ${(1 - slideshowProgress) * 40}px, 0)`;
+                slideshowLayer.style.pointerEvents = slideshowProgress > 0.8 ? 'auto' : 'none';
+            }
+
+            function requestSolutionUpdate() {
+                if (scrollTicking) return;
+                scrollTicking = true;
+                window.requestAnimationFrame(updateSolutionScroll);
+            }
+
+            window.addEventListener('scroll', requestSolutionUpdate, { passive: true });
+            window.addEventListener('resize', requestSolutionUpdate, { passive: true });
+            updateSolutionScroll();
+
+            const mentorSection = document.getElementById('mentor-section');
+            const mentorBackground = document.getElementById('mentor-background');
+            const mentorContent = document.getElementById('mentor-content');
+            let mentorTicking = false;
+
+            const mentorObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        mentorSection.classList.add('is-visible');
+                        mentorObserver.unobserve(mentorSection);
+                    }
+                });
+            }, { threshold: 0.18 });
+            mentorObserver.observe(mentorSection);
+
+            function updateMentorMotion() {
+                mentorTicking = false;
+                if (reducedMotion) return;
+
+                const rect = mentorSection.getBoundingClientRect();
+                const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+                mentorBackground.style.setProperty('--mentor-parallax', `${(0.5 - progress) * 28}px`);
+                mentorContent.style.transform = `translate3d(0, ${(0.5 - progress) * 12}px, 0)`;
+            }
+
+            function requestMentorUpdate() {
+                if (mentorTicking) return;
+                mentorTicking = true;
+                window.requestAnimationFrame(updateMentorMotion);
+            }
+
+            window.addEventListener('scroll', requestMentorUpdate, { passive: true });
+            window.addEventListener('resize', requestMentorUpdate, { passive: true });
+            updateMentorMotion();
+
+            const journeySection = document.getElementById('journey-section');
+            const journeyBackground = document.getElementById('journey-background');
+            const journeyIntro = document.getElementById('journey-intro');
+            const journeyCards = journeySection.querySelector('.journey-cards');
+            let journeyTicking = false;
+
+            const journeyObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        journeySection.classList.add('is-visible');
+                        journeyObserver.unobserve(journeySection);
+                    }
+                });
+            }, { threshold: 0.12 });
+            journeyObserver.observe(journeySection);
+
+            function updateJourneyMotion() {
+                journeyTicking = false;
+                if (reducedMotion) return;
+
+                const rect = journeySection.getBoundingClientRect();
+                const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+                const visiblePixels = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+                const visibleRatio = Math.max(0, Math.min(1, visiblePixels / Math.max(1, Math.min(rect.height, window.innerHeight))));
+                const easedVisibility = visibleRatio * visibleRatio * (3 - 2 * visibleRatio);
+                journeyBackground.style.setProperty('--journey-parallax', `${(0.5 - progress) * 34}px`);
+                journeyIntro.style.setProperty('--journey-copy-y', `${(0.5 - progress) * 14}px`);
+                journeyCards.style.setProperty('--journey-cards-opacity', (0.88 + easedVisibility * 0.12).toFixed(3));
+                journeyCards.style.setProperty('--journey-cards-y', `${((1 - easedVisibility) * 10).toFixed(2)}px`);
+            }
+
+            function requestJourneyUpdate() {
+                if (journeyTicking) return;
+                journeyTicking = true;
+                window.requestAnimationFrame(updateJourneyMotion);
+            }
+
+            window.addEventListener('scroll', requestJourneyUpdate, { passive: true });
+            window.addEventListener('resize', requestJourneyUpdate, { passive: true });
+            updateJourneyMotion();
+
+            document.querySelectorAll('[data-scroll-target]').forEach((control) => {
+                control.addEventListener('click', () => {
+                    const target = document.getElementById(control.dataset.scrollTarget);
+                    if (!target) return;
+                    target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+                });
+            });
+
+            const coursesSection = document.getElementById('courses-section');
+            const coursesTrack = document.getElementById('courses-track');
+            const coursesProgressFill = document.getElementById('courses-progress-fill');
+            let coursesTravel = 0;
+            let coursesTicking = false;
+
+            const coursesObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        coursesSection.classList.add('is-visible');
+                        coursesObserver.unobserve(coursesSection);
+                    }
+                });
+            }, { threshold: 0.12 });
+            coursesObserver.observe(coursesSection);
+
+            function measureCourses() {
+                coursesTravel = Math.max(0, coursesTrack.scrollWidth - window.innerWidth + Math.min(64, window.innerWidth * 0.045));
+                if (!reducedMotion) {
+                    const scrollDistance = Math.max(window.innerHeight * 0.28, coursesTravel * 0.75);
+                    coursesSection.style.height = `${Math.round(window.innerHeight + scrollDistance)}px`;
+                }
+            }
+
+            function updateCoursesMotion() {
+                coursesTicking = false;
+                if (reducedMotion) return;
+
+                const rect = coursesSection.getBoundingClientRect();
+                const distance = Math.max(1, coursesSection.offsetHeight - window.innerHeight);
+                const progress = Math.max(0, Math.min(1, -rect.top / distance));
+                const eased = progress * progress * (3 - 2 * progress);
+                coursesTrack.style.setProperty('--courses-x', `${-coursesTravel * eased}px`);
+                coursesProgressFill.style.setProperty('--courses-progress', `${(progress * 100).toFixed(2)}%`);
+            }
+
+            function requestCoursesUpdate() {
+                if (coursesTicking) return;
+                coursesTicking = true;
+                window.requestAnimationFrame(updateCoursesMotion);
+            }
+
+            function refreshCoursesMotion() {
+                measureCourses();
+                requestCoursesUpdate();
+            }
+
+            window.addEventListener('scroll', requestCoursesUpdate, { passive: true });
+            window.addEventListener('resize', refreshCoursesMotion, { passive: true });
+            measureCourses();
+            updateCoursesMotion();
+
+            const retreatSection = document.getElementById('retreat-gallery-section');
+            const retreatBackground = retreatSection.querySelector('.retreat-gallery-background');
+            const retreatCarousel = document.getElementById('retreat-carousel');
+            const retreatCards = Array.from(retreatCarousel.querySelectorAll('.retreat-gallery-card'));
+            let activeRetreatCard = 0;
+            let retreatTicking = false;
+            let retreatScrollTicking = false;
+            let retreatInView = false;
+            let retreatImageHovered = false;
+            let retreatPointerDown = false;
+            let retreatResumeAt = performance.now() + 2200;
+            let retreatDirection = 1;
+            let retreatVelocity = 0;
+            let retreatAutoPosition = 0;
+            let retreatLastFrame = performance.now();
+
+            const retreatObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    retreatInView = entry.isIntersecting;
+                    if (entry.isIntersecting) retreatSection.classList.add('is-visible');
+                });
+            }, { threshold: 0.16 });
+            retreatObserver.observe(retreatSection);
+
+            function centerRetreatCard(index, behavior = 'smooth') {
+                const boundedIndex = Math.max(0, Math.min(retreatCards.length - 1, index));
+                const card = retreatCards[boundedIndex];
+                const targetLeft = card.offsetLeft - (retreatCarousel.clientWidth - card.offsetWidth) / 2;
+                if (Math.abs(retreatCarousel.scrollLeft - targetLeft) < 0.75) return;
+                retreatCarousel.scrollTo({
+                    left: targetLeft,
+                    behavior: reducedMotion ? 'auto' : behavior
+                });
+            }
+
+            function initializeRetreatCarousel() {
+                const middleIndex = Math.floor(retreatCards.length / 2);
+                centerRetreatCard(middleIndex, 'auto');
+                window.requestAnimationFrame(() => {
+                    retreatAutoPosition = retreatCarousel.scrollLeft;
+                    updateRetreatCoverFlow();
+                });
+            }
+
+            function pauseRetreatAutoplay(delay = 3200) {
+                retreatResumeAt = performance.now() + delay;
+                retreatAutoPosition = retreatCarousel.scrollLeft;
+                retreatCarousel.classList.remove('is-autoplaying');
+            }
+
+            function updateRetreatCoverFlow() {
+                retreatScrollTicking = false;
+                const carouselCenter = retreatCarousel.scrollLeft + retreatCarousel.clientWidth / 2;
+                let nearestIndex = 0;
+                let nearestDistance = Infinity;
+
+                retreatCards.forEach((card, index) => {
+                    const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                    const delta = (cardCenter - carouselCenter) / Math.max(1, card.offsetWidth * 0.82);
+                    const distance = Math.abs(cardCenter - carouselCenter);
+                    const strength = Math.min(Math.abs(delta), 2.2);
+                    const rotate = Math.max(-55, Math.min(55, -delta * 43));
+                    const scale = 1.08 - Math.min(strength, 1.75) * 0.15;
+                    const centerSpacing = strength >= 1.6
+                        ? 0
+                        : Math.sin((strength / 1.6) * Math.PI);
+                    const maxCenterSpacing = Math.min(90, Math.max(28, window.innerWidth * 0.06));
+                    const translateX = Math.sign(delta) * centerSpacing * maxCenterSpacing;
+                    const translateZ = Math.max(0, 72 - strength * 72);
+                    const opacity = Math.max(0.64, 1 - strength * 0.17);
+
+                    card.style.setProperty('--cover-rotate', `${rotate.toFixed(2)}deg`);
+                    card.style.setProperty('--cover-scale', scale.toFixed(3));
+                    card.style.setProperty('--cover-x', `${translateX.toFixed(2)}px`);
+                    card.style.setProperty('--cover-z', `${translateZ.toFixed(2)}px`);
+                    card.style.setProperty('--cover-opacity', opacity.toFixed(3));
+                    card.style.zIndex = String(Math.max(1, 1000 - Math.round(strength * 100)));
+
+                    if (distance < nearestDistance) {
+                        nearestDistance = distance;
+                        nearestIndex = index;
+                    }
+                });
+                activeRetreatCard = nearestIndex;
+            }
+
+            retreatCarousel.addEventListener('scroll', () => {
+                if (retreatScrollTicking) return;
+                retreatScrollTicking = true;
+                window.requestAnimationFrame(updateRetreatCoverFlow);
+            }, { passive: true });
+
+            retreatCards.forEach((card, index) => {
+                const image = card.querySelector('img');
+                image.addEventListener('mouseenter', () => {
+                    retreatImageHovered = true;
+                    pauseRetreatAutoplay(2600);
+                    retreatCarousel.classList.add('is-autoplaying');
+                    centerRetreatCard(index);
+                });
+                image.addEventListener('mouseleave', () => {
+                    retreatImageHovered = false;
+                    retreatResumeAt = performance.now() + 120;
+                    retreatAutoPosition = retreatCarousel.scrollLeft;
+                });
+                card.addEventListener('focus', () => {
+                    pauseRetreatAutoplay(3200);
+                    centerRetreatCard(index);
+                });
+            });
+            retreatCarousel.addEventListener('pointerdown', () => {
+                retreatPointerDown = true;
+                pauseRetreatAutoplay(3600);
+            }, { passive: true });
+            window.addEventListener('pointerup', () => {
+                if (!retreatPointerDown) return;
+                retreatPointerDown = false;
+                pauseRetreatAutoplay(3000);
+            }, { passive: true });
+            retreatCarousel.addEventListener('touchend', () => pauseRetreatAutoplay(3600), { passive: true });
+            retreatCarousel.addEventListener('wheel', () => pauseRetreatAutoplay(2600), { passive: true });
+            retreatCarousel.addEventListener('keydown', (event) => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                pauseRetreatAutoplay(3200);
+                centerRetreatCard(activeRetreatCard + (event.key === 'ArrowRight' ? 1 : -1));
+            });
+
+            function runRetreatAutoplay(now) {
+                const deltaSeconds = Math.min(0.05, (now - retreatLastFrame) / 1000);
+                retreatLastFrame = now;
+                const maxScroll = Math.max(0, retreatCarousel.scrollWidth - retreatCarousel.clientWidth);
+                const canMove = !reducedMotion && retreatInView && !retreatImageHovered && !retreatPointerDown && now >= retreatResumeAt && !document.hidden && maxScroll > 1;
+
+                if (canMove) {
+                    retreatCarousel.classList.add('is-autoplaying');
+                    if (retreatCarousel.scrollLeft >= maxScroll - 0.75) retreatDirection = -1;
+                    if (retreatCarousel.scrollLeft <= 0.75) retreatDirection = 1;
+                    const targetVelocity = retreatDirection * 41;
+                    retreatVelocity += (targetVelocity - retreatVelocity) * Math.min(1, deltaSeconds * 2.2);
+                    retreatAutoPosition = Math.max(0, Math.min(maxScroll, retreatAutoPosition + retreatVelocity * deltaSeconds));
+                    retreatCarousel.scrollLeft = retreatAutoPosition;
+                } else {
+                    retreatCarousel.classList.toggle('is-autoplaying', retreatImageHovered);
+                    retreatVelocity *= Math.max(0, 1 - deltaSeconds * 4);
+                    retreatAutoPosition = retreatCarousel.scrollLeft;
+                }
+
+                window.requestAnimationFrame(runRetreatAutoplay);
+            }
+
+            function updateRetreatMotion() {
+                retreatTicking = false;
+                if (!reducedMotion) {
+                    const rect = retreatSection.getBoundingClientRect();
+                    const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+                    retreatBackground.style.setProperty('--retreat-parallax', `${(0.5 - progress) * 30}px`);
+                }
+                updateRetreatCoverFlow();
+            }
+
+            function requestRetreatUpdate() {
+                if (retreatTicking) return;
+                retreatTicking = true;
+                window.requestAnimationFrame(updateRetreatMotion);
+            }
+
+            window.addEventListener('scroll', requestRetreatUpdate, { passive: true });
+            window.addEventListener('resize', requestRetreatUpdate, { passive: true });
+            updateRetreatMotion();
+            if (document.readyState === 'complete') {
+                window.requestAnimationFrame(initializeRetreatCarousel);
+            } else {
+                window.addEventListener('load', initializeRetreatCarousel, { once: true });
+            }
+            window.requestAnimationFrame(runRetreatAutoplay);
+
+            const voiceTestimonials = [
+                { lang: 'en', quote: "Changed how I see myself. I used to think fitness was about looking good. Faris showed me it's about building the person you want to be.", name: 'Ahmad K.', role: 'Student', meta: '19, Dubai', initials: 'AK' },
+                { lang: 'ar', quote: 'لأول مرة في حياتي فهمت معنى الرجولة الحقيقية. ليست في العضلات — في القيم.', name: 'محمد ع.', role: 'طالب', meta: '١٧ سنة', initials: 'MA' },
+                { lang: 'en', quote: 'The camping trip rewired my priorities completely. Three days with no phone, real conversations, real challenges. I came back a different person.', name: 'Omar S.', role: 'University', meta: '22, Abu Dhabi', initials: 'OS' },
+                { lang: 'en', quote: "I've followed a lot of people online. Faris is the only one who actually lives what he teaches. You can feel the difference.", name: 'Khalid M.', role: 'Graduate', meta: '20', initials: 'KM' }
+            ];
+            const voicesSection = document.getElementById('voices-section');
+            const voicesQuote = document.getElementById('voices-quote');
+            const voicesPerson = document.getElementById('voices-person');
+            const voicesAvatar = document.getElementById('voices-avatar');
+            const voicesName = document.getElementById('voices-name');
+            const voicesMeta = document.getElementById('voices-meta');
+            const voicesDots = document.getElementById('voices-dots');
+            const voicesCount = document.getElementById('voices-count');
+            let activeVoice = 0;
+            let voiceTimer;
+
+            voiceTestimonials.forEach((testimonial, index) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = `voices-dot${index === 0 ? ' is-active' : ''}`;
+                dot.setAttribute('aria-label', `Show testimonial ${index + 1}`);
+                dot.addEventListener('click', () => showVoice(index, true));
+                voicesDots.appendChild(dot);
+            });
+
+            function renderVoice(index) {
+                const voice = voiceTestimonials[index];
+                voicesQuote.textContent = `“${voice.quote}”`;
+                voicesQuote.classList.toggle('is-arabic', voice.lang === 'ar');
+                voicesQuote.dir = voice.lang === 'ar' ? 'rtl' : 'ltr';
+                voicesAvatar.textContent = voice.initials;
+                voicesName.textContent = voice.name;
+                voicesMeta.textContent = `${voice.role} · ${voice.meta}`;
+                Array.from(voicesDots.children).forEach((dot, dotIndex) => dot.classList.toggle('is-active', dotIndex === index));
+                voicesCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(voiceTestimonials.length).padStart(2, '0')}`;
+            }
+
+            function showVoice(index, userInitiated = false) {
+                const nextIndex = (index + voiceTestimonials.length) % voiceTestimonials.length;
+                if (nextIndex === activeVoice && voicesQuote.textContent) return;
+                voicesQuote.classList.add('is-changing');
+                voicesPerson.classList.add('is-changing');
+                window.setTimeout(() => {
+                    activeVoice = nextIndex;
+                    renderVoice(activeVoice);
+                    window.requestAnimationFrame(() => {
+                        voicesQuote.classList.remove('is-changing');
+                        voicesPerson.classList.remove('is-changing');
+                    });
+                }, reducedMotion ? 0 : 260);
+                if (userInitiated) restartVoiceTimer();
+            }
+
+            function restartVoiceTimer() {
+                window.clearInterval(voiceTimer);
+                if (!reducedMotion) voiceTimer = window.setInterval(() => showVoice(activeVoice + 1), 6500);
+            }
+
+            voicesSection.querySelector('[data-voice-prev]').addEventListener('click', () => showVoice(activeVoice - 1, true));
+            voicesSection.querySelector('[data-voice-next]').addEventListener('click', () => showVoice(activeVoice + 1, true));
+            renderVoice(0);
+            restartVoiceTimer();
+
+            const bookingModal = document.getElementById('booking-modal');
+            const bookingDialog = bookingModal.querySelector('.booking-dialog');
+            const bookingFrame = document.getElementById('booking-frame');
+            const bookingOpeners = document.querySelectorAll('[data-booking-open]');
+            const bookingClosers = bookingModal.querySelectorAll('[data-booking-close]');
+            let bookingReturnFocus = null;
+
+            function closeBooking() {
+                if (bookingModal.hidden) return;
+                bookingModal.hidden = true;
+                document.body.classList.remove('has-booking-modal');
+                document.removeEventListener('keydown', handleBookingKeys);
+                bookingReturnFocus?.focus();
+            }
+
+            function handleBookingKeys(event) {
+                if (event.key === 'Escape') {
+                    closeBooking();
+                    return;
+                }
+
+                if (event.key !== 'Tab') return;
+                const focusable = Array.from(bookingModal.querySelectorAll('button:not([disabled]), iframe'));
+                if (!focusable.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+
+            function openBooking(event) {
+                bookingReturnFocus = event.currentTarget;
+                if (!bookingFrame.src) bookingFrame.src = bookingFrame.dataset.src;
+                bookingModal.hidden = false;
+                document.body.classList.add('has-booking-modal');
+                document.addEventListener('keydown', handleBookingKeys);
+                window.requestAnimationFrame(() => bookingDialog.focus());
+            }
+
+            bookingOpeners.forEach((opener) => opener.addEventListener('click', openBooking));
+            bookingClosers.forEach((closer) => closer.addEventListener('click', closeBooking));
+        });
+    </script>
+</body>
+</html>
