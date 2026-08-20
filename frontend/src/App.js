@@ -44,10 +44,10 @@ function App() {
     const ready = preload.ready && pinsReady;
 
     const loadingProgress = useMemo(() => {
-        if (ready) return 100;
-        // Use preload progress directly to avoid getting stuck at 70%
-        return Math.min(99, preload.progress);
-    }, [preload.progress, ready]);
+        const base = preload.progress * 0.7;
+        const pinPct = (pinCount / 2) * 30;
+        return Math.round(Math.min(100, base + pinPct));
+    }, [preload.progress, pinCount]);
 
     const loadingStage = useMemo(() => {
         if (!preload.ready) return preload.stage;
@@ -91,4 +91,3 @@ function App() {
 }
 
 export default App;
-
