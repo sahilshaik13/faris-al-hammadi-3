@@ -1,6 +1,6 @@
 import "@/App.css";
 import "@/index.css";
-import { useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 import AlQudwahReel from "@/pages/AlQudwahReel";
@@ -10,25 +10,80 @@ import useStartupPreload from "@/hooks/useStartupPreload";
 import BookingProvider from "@/components/booking/BookingProvider";
 
 function App() {
-    const ready = useStartupPreload();
+    const preload = useStartupPreload();
+    const [pinsReady, setPinsReady] = useState(false);
+    const [pinCount, setPinCount] = useState(0);
+    const seenPinsRef = useRef(new Set());
+
+    useEffect(() => {
+        const required = new Set(['classes', 'method']);
+        const mark = (scene) => {
+            if (!required.has(scene)) return;
+            const before = seenPinsRef.current.size;
+            seenPinsRef.current.add(scene);
+            if (seenPinsRef.current.size !== before) {
+                setPinCount(seenPinsRef.current.size);
+            }
+            if (seenPinsRef.current.size >= required.size) setPinsReady(true);
+        };
+
+        const onPinReady = (event) => {
+            mark(event?.detail?.scene);
+        };
+
+        window.addEventListener('scene-pin-ready', onPinReady);
+        return () => window.removeEventListener('scene-pin-ready', onPinReady);
+    }, []);
+
+    useEffect(() => {
+        if (!preload.ready || pinsReady) return;
+        const timeout = setTimeout(() => setPinsReady(true), 6500);
+        return () => clearTimeout(timeout);
+    }, [preload.ready, pinsReady]);
+
+    const ready = preload.ready && pinsReady;
+
+    const loadingProgress = useMemo(() => {
+        if (ready) return 100;
+        // Use preload progress directly to avoid getting stuck at 70%
+        return Math.min(99, preload.progress);
+    }, [preload.progress, ready]);
+
+    const loadingStage = useMemo(() => {
+        if (!preload.ready) return preload.stage;
+        if (!pinsReady) return 'Calibrating scenes';
+        return 'Ready';
+    }, [preload.ready, preload.stage, pinsReady]);
 
     useEffect(() => {
         if (!ready) return;
         scheduleScrollTriggerRefresh(120);
     }, [ready]);
 
+    useEffect(() => {
+        if (!ready) {
+            document.documentElement.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.documentElement.style.removeProperty('overflow');
+            document.body.style.removeProperty('overflow');
+        }
+
+        return () => {
+            document.documentElement.style.removeProperty('overflow');
+            document.body.style.removeProperty('overflow');
+        };
+    }, [ready]);
+
     return (
         <BookingProvider>
             <div className="App bg-background text-foreground min-h-screen">
-                {!ready ? (
-                    <LoadingScreen />
-                ) : (
-                    <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
-                        <Routes>
-                            <Route path="/" element={<AlQudwahReel key="reel" />} />
-                        </Routes>
-                    </BrowserRouter>
-                )}
+                <BrowserRouter basename={process.env.PUBLIC_URL || "/"}>
+                    <Routes>
+                        <Route path="/" element={<AlQudwahReel appReady={ready} />} />
+                    </Routes>
+                </BrowserRouter>
+                {!ready ? <LoadingScreen progress={loadingProgress} stage={loadingStage} /> : null}
                 <Toaster />
             </div>
         </BookingProvider>
@@ -36,3 +91,4 @@ function App() {
 }
 
 export default App;
+
