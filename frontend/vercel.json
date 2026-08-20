@@ -160,6 +160,14 @@
       "destination": "/v5/index.html"
     },
     {
+      "source": "/v5/tailwind.css",
+      "destination": "/v5/tailwind.css"
+    },
+    {
+      "source": "/v5/assets/:path*",
+      "destination": "/v5/assets/:path*"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
