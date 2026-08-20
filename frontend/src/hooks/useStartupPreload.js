@@ -3,6 +3,7 @@ import { criticalImageAssets } from '@/lib/images';
 import { getWebsiteCoursesSnapshot, preloadWebsiteCourses } from '@/lib/website-courses';
 
 const WARM_KEY = 'alq_assets_warmed_v1';
+const MIN_DISPLAY_MS = 2000; // loading screen always visible for at least 2 s
 
 const preloadImage = (src) =>
     new Promise((resolve) => {
@@ -23,6 +24,7 @@ export const useStartupPreload = () => {
         let cancelled = false;
 
         const run = async () => {
+            const startedAt = Date.now();
             const wasWarmed = sessionStorage.getItem(WARM_KEY) === '1';
             const hasCourses = (getWebsiteCoursesSnapshot() ?? []).length > 0;
             const minDelay = wasWarmed || hasCourses ? 0 : 400;
@@ -90,7 +92,11 @@ export const useStartupPreload = () => {
                 ),
             );
 
-            await Promise.all([delayPromise, fontReady, coursesPreload, imagePreload]);
+            // Wait for all preload tasks AND the minimum display duration
+            const minDisplayPromise = new Promise((r) =>
+                setTimeout(r, Math.max(0, MIN_DISPLAY_MS - (Date.now() - startedAt)))
+            );
+            await Promise.all([delayPromise, fontReady, coursesPreload, imagePreload, minDisplayPromise]);
 
             criticalImageAssets.forEach((src) =>
                 window.__alqRuntimeCache.images.add(src),
