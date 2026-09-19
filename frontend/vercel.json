@@ -114,6 +114,13 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/v5",
+      "destination": "/v5/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/v2/images/:path*",
@@ -150,10 +157,6 @@
     {
       "source": "/v4/",
       "destination": "/v4/index.html"
-    },
-    {
-      "source": "/v5",
-      "destination": "/v5/index.html"
     },
     {
       "source": "/v5/",
