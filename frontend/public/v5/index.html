@@ -793,6 +793,10 @@
 
         /* Section 4: mentor introduction */
         .mentor-section {
+            --mentor-panel-width: min(62vw, 50rem);
+            --mentor-diagonal-ratio: 0.58;
+            --mentor-diagonal-bottom-x: calc(var(--mentor-panel-width) * var(--mentor-diagonal-ratio));
+            --mentor-video-clip: polygon(var(--mentor-panel-width) 0, 100% 0, 100% 100%, var(--mentor-diagonal-bottom-x) 100%);
             position: relative;
             min-height: 100svh;
             overflow: hidden;
@@ -823,30 +827,59 @@
             background: linear-gradient(to bottom, transparent, rgba(7, 21, 18, 0.78) 72%, #071512);
             pointer-events: none;
         }
-        .mentor-background {
-            position: absolute;
-            inset: -3%;
-            z-index: 0;
-            width: 106%;
-            height: 106%;
-            object-fit: cover;
-            object-position: center;
-            opacity: 0.72;
-            transform: translate3d(0, var(--mentor-parallax, 0px), 0) scale(1.035);
-            transition: opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform, opacity;
-        }
-        .mentor-section.is-visible .mentor-background {
-            opacity: 1;
-        }
-        .mentor-shade {
+        .mentor-video-viewport {
             position: absolute;
             inset: 0;
-            z-index: 1;
-            background:
-                linear-gradient(to right, rgba(2, 13, 10, 0.28) 0%, rgba(2, 13, 10, 0.1) 42%, transparent 62%),
-                linear-gradient(to bottom, rgba(2, 13, 10, 0.16), transparent 34%, rgba(2, 13, 10, 0.18));
+            z-index: 0;
+            clip-path: var(--mentor-video-clip);
+            overflow: hidden;
             pointer-events: none;
+        }
+        .mentor-background-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Shift the frame right — crop left, person sits in the open zone beside the underlay. */
+            object-position: 96% center;
+            transform: scale(1.24) translateX(16%);
+            transform-origin: center center;
+        }
+        .mentor-video-shade {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(to right, rgba(4, 19, 15, 0.28) 0%, rgba(4, 19, 15, 0.06) 28%, rgba(4, 19, 15, 0.14) 100%),
+                linear-gradient(to bottom, rgba(4, 19, 15, 0.12), transparent 38%, rgba(4, 19, 15, 0.18));
+        }
+        .mentor-green-panel {
+            position: absolute;
+            inset: 0 auto 0 0;
+            z-index: 2;
+            width: var(--mentor-panel-width);
+            pointer-events: none;
+            background:
+                linear-gradient(155deg, #123528 0%, #0b2219 38%, #081710 72%, #06120e 100%);
+            clip-path: polygon(0 0, 100% 0, calc(var(--mentor-diagonal-ratio) * 100%) 100%, 0 100%);
+            box-shadow: inset -1px 0 0 rgba(110, 231, 183, 0.12);
+        }
+        .mentor-green-panel::after {
+            content: "";
+            position: absolute;
+            top: 10%;
+            right: 18%;
+            bottom: 10%;
+            width: 1px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(16, 185, 129, 0.42) 22%,
+                rgba(110, 231, 183, 0.28) 78%,
+                transparent
+            );
+            transform: rotate(14deg);
         }
         .mentor-content {
             position: relative;
@@ -1460,7 +1493,7 @@
             min-height: 100svh;
             overflow: hidden;
             isolation: isolate;
-            background: #d8d1c2;
+            background: #0a110e;
             color: #fff;
             scroll-margin-top: 4rem;
         }
@@ -1470,28 +1503,39 @@
             inset: 0 0 auto;
             z-index: 5;
             height: clamp(5rem, 13vh, 9rem);
-            background: linear-gradient(to bottom, rgba(7, 15, 12, 0.78), transparent);
+            background: linear-gradient(to bottom, #071512, transparent);
             pointer-events: none;
         }
-        .retreat-gallery-background {
+        .retreat-gallery-green-panel {
             position: absolute;
-            inset: -3%;
-            z-index: 0;
-            width: 106%;
-            height: 106%;
-            object-fit: cover;
-            object-position: center;
-            transform: translate3d(0, var(--retreat-parallax, 0px), 0) scale(1.04);
-            will-change: transform;
-        }
-        .retreat-gallery-shade {
-            position: absolute;
-            inset: 0;
+            top: clamp(3.5rem, 8vh, 6rem);
+            right: 0;
             z-index: 1;
-            background:
-                linear-gradient(to bottom, rgba(5, 16, 13, 0.62), rgba(5, 16, 13, 0.18) 40%, rgba(5, 16, 13, 0.74)),
-                linear-gradient(to right, rgba(5, 20, 15, 0.55), transparent 56%);
+            width: min(52vw, 34rem);
+            height: clamp(18rem, 46vh, 30rem);
             pointer-events: none;
+            background:
+                linear-gradient(
+                    to left,
+                    rgba(34, 92, 72, 0.94) 0%,
+                    rgba(28, 78, 61, 0.82) 28%,
+                    rgba(18, 52, 42, 0.42) 62%,
+                    rgba(10, 17, 14, 0) 100%
+                );
+            border-radius: 2.5rem 0 0 2.5rem;
+            box-shadow:
+                inset 1px 0 0 rgba(110, 231, 183, 0.14),
+                -18px 0 48px rgba(16, 185, 129, 0.08);
+        }
+        .retreat-gallery-green-panel::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0.42rem;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(110, 231, 183, 0.55), rgba(16, 185, 129, 0.35));
+            border-radius: 0 0 0 0.25rem;
         }
         .retreat-gallery-content {
             position: relative;
@@ -1960,17 +2004,21 @@
             .mentor-section {
                 min-height: 110svh;
                 align-items: flex-end;
+                --mentor-panel-width: 100%;
+                --mentor-diagonal-bottom-x: 0;
+                --mentor-video-clip: polygon(100% 88%, 100% 100%, 0 100%);
             }
-            .mentor-background {
-                inset: -2%;
-                width: 104%;
-                height: 104%;
-                object-position: 66% center;
+            .mentor-background-video {
+                object-position: 92% center;
+                transform: scale(1.26) translateX(14%);
             }
-            .mentor-shade {
-                background:
-                    linear-gradient(to top, rgba(2, 13, 10, 0.96) 0%, rgba(2, 13, 10, 0.78) 52%, rgba(2, 13, 10, 0.24) 100%),
-                    linear-gradient(to right, rgba(2, 13, 10, 0.55), transparent 90%);
+            .mentor-green-panel {
+                width: 100%;
+                clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+            }
+            .mentor-green-panel::after {
+                right: 8%;
+                transform: rotate(8deg);
             }
             .mentor-content {
                 width: auto;
@@ -2062,14 +2110,11 @@
             .course-card-copy strong { font-size: 1.85rem; }
             .retreat-gallery-section { min-height: 100svh; }
             .retreat-gallery-section::before { height: 6rem; }
-            .retreat-gallery-background {
-                inset: -2%;
-                width: 104%;
-                height: 104%;
-                object-position: 58% center;
-            }
-            .retreat-gallery-shade {
-                background: linear-gradient(to bottom, rgba(3, 14, 11, 0.82), rgba(3, 14, 11, 0.34) 40%, rgba(3, 14, 11, 0.94));
+            .retreat-gallery-green-panel {
+                top: clamp(2.75rem, 6vh, 4.5rem);
+                width: min(72vw, 100%);
+                height: clamp(16rem, 42vh, 24rem);
+                border-radius: 1.75rem 0 0 1.75rem;
             }
             .retreat-gallery-content {
                 width: calc(100% - 2rem);
@@ -2123,7 +2168,6 @@
                 transition: none !important;
                 transform: none !important;
             }
-            .mentor-background,
             .mentor-reveal {
                 transition: none !important;
                 transform: none !important;
@@ -2139,7 +2183,6 @@
             .journey-card,
             .courses-reveal,
             .course-card,
-            .retreat-gallery-background,
             .retreat-reveal,
             .retreat-gallery-card,
             .booking-dialog {
@@ -2451,14 +2494,22 @@
         </section>
 
         <section id="mentor-section" class="mentor-section" aria-labelledby="mentor-title">
-            <img
-                id="mentor-background"
-                class="mentor-background"
-                src="/v5/assets/section4/faris-mentor-collage.webp"
-                alt=""
-                aria-hidden="true"
-            >
-            <div class="mentor-shade"></div>
+            <div class="mentor-video-viewport" aria-hidden="true">
+                <video
+                    id="mentor-background-video"
+                    class="mentor-background-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-hidden="true"
+                >
+                    <source src="./assets/section4/mosque_background_replaced_final.mp4" type="video/mp4">
+                </video>
+                <div class="mentor-video-shade" aria-hidden="true"></div>
+            </div>
+            <div class="mentor-green-panel" aria-hidden="true"></div>
             <div id="mentor-particles-container" class="section-particles" aria-hidden="true"></div>
 
             <div id="mentor-content" class="mentor-content">
@@ -2530,8 +2581,7 @@
         </section>
 
         <section id="retreat-gallery-section" class="retreat-gallery-section" aria-labelledby="retreat-gallery-title">
-            <img class="retreat-gallery-background" src="/v5/assets/section7/retreat-coverflow-background.webp" alt="" aria-hidden="true">
-            <div class="retreat-gallery-shade"></div>
+            <div class="retreat-gallery-green-panel" aria-hidden="true"></div>
             <div class="retreat-gallery-content">
                 <header class="retreat-gallery-header">
                     <div class="section-kicker retreat-reveal">
@@ -2893,14 +2943,22 @@
             updateSolutionScroll();
 
             const mentorSection = document.getElementById('mentor-section');
-            const mentorBackground = document.getElementById('mentor-background');
+            const mentorBackgroundVideo = document.getElementById('mentor-background-video');
             const mentorContent = document.getElementById('mentor-content');
             let mentorTicking = false;
+
+            const startMentorVideo = () => {
+                const playPromise = mentorBackgroundVideo.play();
+                if (playPromise) playPromise.catch(() => {});
+            };
+            mentorBackgroundVideo.addEventListener('loadeddata', startMentorVideo, { once: true });
+            startMentorVideo();
 
             const mentorObserver = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         mentorSection.classList.add('is-visible');
+                        startMentorVideo();
                         mentorObserver.unobserve(mentorSection);
                     }
                 });
@@ -2913,7 +2971,6 @@
 
                 const rect = mentorSection.getBoundingClientRect();
                 const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-                mentorBackground.style.setProperty('--mentor-parallax', `${(0.5 - progress) * 28}px`);
                 mentorContent.style.transform = `translate3d(0, ${(0.5 - progress) * 12}px, 0)`;
             }
 
@@ -3038,7 +3095,6 @@
             updateCoursesMotion();
 
             const retreatSection = document.getElementById('retreat-gallery-section');
-            const retreatBackground = retreatSection.querySelector('.retreat-gallery-background');
             const retreatCarousel = document.getElementById('retreat-carousel');
             const retreatCards = Array.from(retreatCarousel.querySelectorAll('.retreat-gallery-card'));
             let activeRetreatCard = 0;
@@ -3190,11 +3246,6 @@
 
             function updateRetreatMotion() {
                 retreatTicking = false;
-                if (!reducedMotion) {
-                    const rect = retreatSection.getBoundingClientRect();
-                    const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-                    retreatBackground.style.setProperty('--retreat-parallax', `${(0.5 - progress) * 30}px`);
-                }
                 updateRetreatCoverFlow();
             }
 
