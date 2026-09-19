@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import useNavAutoHide from '@/hooks/useNavAutoHide';
 import { useBooking } from '@/components/booking/BookingProvider';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export const Navigation = ({ activeScene = 1, onNavigate }) => {
     const [scrolled, setScrolled] = useState(false);
@@ -39,16 +40,7 @@ export const Navigation = ({ activeScene = 1, onNavigate }) => {
                     onClick={() => onNavigate?.(1)}
                     className="site-nav-brand flex h-10 w-fit max-w-full shrink-0 items-center gap-2 group"
                 >
-                    <span className="site-nav-brand-logo flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-primary/40 bg-primary/15 transition-colors duration-300 group-hover:bg-primary/25">
-                        <span className="block h-2 w-2 rounded-full bg-primary shadow-glow" />
-                    </span>
-                    <span className="truncate font-display text-sm font-semibold leading-none tracking-wide text-foreground md:text-base">
-                        Al-Qudwah
-                    </span>
-                    <span className="hidden sm:inline text-foreground/30 mx-1">|</span>
-                    <span className="hidden sm:inline font-arabic text-gold text-base md:text-lg">
-                        القدوة
-                    </span>
+                    <BrandLogo size="nav" className="transition-opacity duration-300 group-hover:opacity-90" />
                 </button>
 
                 <nav className="site-nav-links items-center gap-8">

@@ -690,7 +690,7 @@ html.lenis body {
     grid-row: 1;
     justify-self: start;
     width: fit-content;
-    max-width: min(11rem, calc(100vw - 5.5rem));
+    max-width: min(12rem, calc(100vw - 5.5rem));
     min-width: 0;
 }
 

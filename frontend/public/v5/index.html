@@ -1863,11 +1863,13 @@
         .footer-column a:hover,
         .footer-column button:hover { color: #fff; }
         .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100%, 80rem); margin: 0 auto; padding: 0.8rem 0 0; border-top: 1px solid rgba(255,255,255,.07); }
-        .footer-logo { display: flex; align-items: center; gap: 0.7rem; border: 0; background: none; color: #fff; cursor: pointer; }
-        .footer-logo-mark { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid rgba(16,185,129,.3); border-radius: .4rem; background: rgba(16,185,129,.14); }
-        .footer-logo-mark::after { content: ""; width: .48rem; height: .48rem; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px rgba(16,185,129,.8); }
-        .footer-logo strong { font: 600 0.85rem/1 'Inter', sans-serif; }
-        .footer-logo span:last-child { font: 400 1rem/1 'Amiri', serif; color: rgba(212,175,55,.75); }
+        .footer-logo { display: flex; align-items: center; border: 0; background: none; color: #fff; cursor: pointer; }
+        .brand-logo { display: block; height: 2rem; width: auto; max-width: 9.5rem; object-fit: contain; object-position: left center; }
+        .brand-logo--nav { height: 2rem; max-width: 9.5rem; }
+        @media (min-width: 640px) {
+            .brand-logo--nav { height: 2.25rem; max-width: 11.5rem; }
+        }
+        .brand-logo--footer { height: 1.75rem; max-width: 9.5rem; }
         .footer-copyright { font: 500 .62rem/1.4 'Inter', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.44); }
 
         /* Accessible calendar overlay shared by the consultation card. */
@@ -2205,13 +2207,8 @@
 
     <header class="site-nav-header fixed top-0 left-0 right-0 z-[1000] w-full max-w-full pt-[env(safe-area-inset-top,0px)] bg-[hsl(0_0%_0%/0.55)] backdrop-blur-md border-b border-[hsl(0_0%_100%/0.12)]">
         <div class="site-nav-bar flex items-center justify-between px-6 h-16">
-            <button class="site-nav-brand flex h-10 w-fit max-w-full shrink-0 items-center gap-2 group">
-                <span class="site-nav-brand-logo flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-primary/40 bg-primary/15 transition-colors duration-300 group-hover:bg-primary/25">
-                    <span class="block h-2 w-2 rounded-full bg-primary shadow-glow"></span>
-                </span>
-                <span class="truncate font-display text-sm font-semibold leading-none tracking-wide text-foreground md:text-base">Al-Qudwah</span>
-                <span class="hidden sm:inline text-foreground/30 mx-1">|</span>
-                <span class="hidden sm:inline font-arabic text-gold text-base md:text-lg">القدوة</span>
+            <button class="site-nav-brand flex h-10 w-fit max-w-full shrink-0 items-center group" type="button">
+                <img class="brand-logo brand-logo--nav transition-opacity duration-300 group-hover:opacity-90" src="/al-qudwah-logo.png" alt="Al-Qudwah" decoding="async">
             </button>
             <nav class="site-nav-links hidden md:flex items-center gap-8">
                 <button class="relative text-sm tracking-wide text-foreground/70 hover:text-foreground transition-colors duration-300 font-display" data-scroll-target="retreat-gallery-section">Retreat</button>
@@ -2700,9 +2697,7 @@
             </div>
             <div class="footer-bottom">
                 <button class="footer-logo" type="button" data-scroll-target="top">
-                    <span class="footer-logo-mark" aria-hidden="true"></span>
-                    <strong>Al-Qudwah</strong>
-                    <span lang="ar" dir="rtl">القدوة</span>
+                    <img class="brand-logo brand-logo--footer transition-opacity duration-300 hover:opacity-90" src="/al-qudwah-logo.png" alt="Al-Qudwah" decoding="async">
                 </button>
                 <div class="footer-copyright">© 2026 · Faris Al Hammadi · Built with intention</div>
             </div>
