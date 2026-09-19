@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@300;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,600&amp;display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/v5/tailwind.css">
+    <link rel="stylesheet" href="./tailwind.css">
 
     <style>
         html { scroll-behavior: smooth; }
@@ -17,6 +17,12 @@
 
         .text-gradient-gold {
             background: linear-gradient(to bottom, #fcfaf5, #d4c399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-green {
+            background: linear-gradient(to bottom, #6ee7b7, #10b981);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -603,7 +609,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
+            /* Anchor high so columns/plants at the top stay in frame; crop from the bottom. */
+            object-position: center 8%;
             opacity: 0;
             transition: opacity 760ms ease-in-out;
             will-change: opacity;
@@ -752,7 +759,8 @@
             will-change: opacity, transform;
         }
         .solution-indicator {
-            color: rgba(255, 255, 255, 0.4);
+            color: #10b981;
+            opacity: 0.65;
             width: auto;
             min-width: 1.5rem;
             height: auto;
@@ -773,17 +781,22 @@
                         text-shadow 360ms ease;
         }
         .solution-indicator:hover {
-            color: #fff;
+            opacity: 0.85;
         }
         .solution-indicator.is-active {
-            color: #e4be3f;
+            color: #10b981;
+            opacity: 1;
             font-size: 1.5rem;
             transform: translateY(-0.08rem);
-            text-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+            text-shadow: 0 0 18px rgba(16, 185, 129, 0.5);
         }
 
         /* Section 4: mentor introduction */
         .mentor-section {
+            --mentor-panel-width: min(62vw, 50rem);
+            --mentor-diagonal-ratio: 0.58;
+            --mentor-diagonal-bottom-x: calc(var(--mentor-panel-width) * var(--mentor-diagonal-ratio));
+            --mentor-video-clip: polygon(var(--mentor-panel-width) 0, 100% 0, 100% 100%, var(--mentor-diagonal-bottom-x) 100%);
             position: relative;
             min-height: 100svh;
             overflow: hidden;
@@ -811,33 +824,62 @@
             left: 0;
             z-index: 5;
             height: clamp(7rem, 19vh, 12rem);
-            background: linear-gradient(to bottom, transparent, rgba(7, 23, 19, 0.78) 72%, #071713);
+            background: linear-gradient(to bottom, transparent, rgba(7, 21, 18, 0.78) 72%, #071512);
             pointer-events: none;
         }
-        .mentor-background {
-            position: absolute;
-            inset: -3%;
-            z-index: 0;
-            width: 106%;
-            height: 106%;
-            object-fit: cover;
-            object-position: center;
-            opacity: 0.72;
-            transform: translate3d(0, var(--mentor-parallax, 0px), 0) scale(1.035);
-            transition: opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform, opacity;
-        }
-        .mentor-section.is-visible .mentor-background {
-            opacity: 1;
-        }
-        .mentor-shade {
+        .mentor-video-viewport {
             position: absolute;
             inset: 0;
-            z-index: 1;
-            background:
-                linear-gradient(to right, rgba(2, 13, 10, 0.28) 0%, rgba(2, 13, 10, 0.1) 42%, transparent 62%),
-                linear-gradient(to bottom, rgba(2, 13, 10, 0.16), transparent 34%, rgba(2, 13, 10, 0.18));
+            z-index: 0;
+            clip-path: var(--mentor-video-clip);
+            overflow: hidden;
             pointer-events: none;
+        }
+        .mentor-background-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Shift the frame right — crop left, person sits in the open zone beside the underlay. */
+            object-position: 96% center;
+            transform: scale(1.24) translateX(16%);
+            transform-origin: center center;
+        }
+        .mentor-video-shade {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(to right, rgba(4, 19, 15, 0.28) 0%, rgba(4, 19, 15, 0.06) 28%, rgba(4, 19, 15, 0.14) 100%),
+                linear-gradient(to bottom, rgba(4, 19, 15, 0.12), transparent 38%, rgba(4, 19, 15, 0.18));
+        }
+        .mentor-green-panel {
+            position: absolute;
+            inset: 0 auto 0 0;
+            z-index: 2;
+            width: var(--mentor-panel-width);
+            pointer-events: none;
+            background:
+                linear-gradient(155deg, #123528 0%, #0b2219 38%, #081710 72%, #06120e 100%);
+            clip-path: polygon(0 0, 100% 0, calc(var(--mentor-diagonal-ratio) * 100%) 100%, 0 100%);
+            box-shadow: inset -1px 0 0 rgba(110, 231, 183, 0.12);
+        }
+        .mentor-green-panel::after {
+            content: "";
+            position: absolute;
+            top: 10%;
+            right: 18%;
+            bottom: 10%;
+            width: 1px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(16, 185, 129, 0.42) 22%,
+                rgba(110, 231, 183, 0.28) 78%,
+                transparent
+            );
+            transform: rotate(14deg);
         }
         .mentor-content {
             position: relative;
@@ -1008,6 +1050,8 @@
             align-items: center;
             background: #071713;
             color: #fff;
+            margin-top: clamp(4rem, 10vh, 8rem);
+            margin-bottom: clamp(4rem, 10vh, 8rem);
         }
         .journey-section::before {
             content: "";
@@ -1015,7 +1059,7 @@
             inset: 0 0 auto;
             z-index: 5;
             height: clamp(8rem, 20vh, 13rem);
-            background: linear-gradient(to bottom, #071713, rgba(7, 23, 19, 0.7) 42%, transparent);
+            background: linear-gradient(to bottom, #070f0c, rgba(7, 15, 12, 0.7) 42%, transparent);
             pointer-events: none;
         }
         .journey-background {
@@ -1025,7 +1069,7 @@
             width: 106%;
             height: 106%;
             object-fit: cover;
-            object-position: center;
+            object-position: 62% center;
             transform: translate3d(0, var(--journey-parallax, 0px), 0) scale(1.035);
             will-change: transform;
         }
@@ -1449,7 +1493,7 @@
             min-height: 100svh;
             overflow: hidden;
             isolation: isolate;
-            background: #d8d1c2;
+            background: #0a110e;
             color: #fff;
             scroll-margin-top: 4rem;
         }
@@ -1459,28 +1503,39 @@
             inset: 0 0 auto;
             z-index: 5;
             height: clamp(5rem, 13vh, 9rem);
-            background: linear-gradient(to bottom, rgba(7, 15, 12, 0.78), transparent);
+            background: linear-gradient(to bottom, #071512, transparent);
             pointer-events: none;
         }
-        .retreat-gallery-background {
+        .retreat-gallery-green-panel {
             position: absolute;
-            inset: -3%;
-            z-index: 0;
-            width: 106%;
-            height: 106%;
-            object-fit: cover;
-            object-position: center;
-            transform: translate3d(0, var(--retreat-parallax, 0px), 0) scale(1.04);
-            will-change: transform;
-        }
-        .retreat-gallery-shade {
-            position: absolute;
-            inset: 0;
+            top: clamp(3.5rem, 8vh, 6rem);
+            right: 0;
             z-index: 1;
-            background:
-                linear-gradient(to bottom, rgba(5, 16, 13, 0.62), rgba(5, 16, 13, 0.18) 40%, rgba(5, 16, 13, 0.74)),
-                linear-gradient(to right, rgba(5, 20, 15, 0.55), transparent 56%);
+            width: min(52vw, 34rem);
+            height: clamp(18rem, 46vh, 30rem);
             pointer-events: none;
+            background:
+                linear-gradient(
+                    to left,
+                    rgba(34, 92, 72, 0.94) 0%,
+                    rgba(28, 78, 61, 0.82) 28%,
+                    rgba(18, 52, 42, 0.42) 62%,
+                    rgba(10, 17, 14, 0) 100%
+                );
+            border-radius: 2.5rem 0 0 2.5rem;
+            box-shadow:
+                inset 1px 0 0 rgba(110, 231, 183, 0.14),
+                -18px 0 48px rgba(16, 185, 129, 0.08);
+        }
+        .retreat-gallery-green-panel::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0.42rem;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(110, 231, 183, 0.55), rgba(16, 185, 129, 0.35));
+            border-radius: 0 0 0 0.25rem;
         }
         .retreat-gallery-content {
             position: relative;
@@ -1808,11 +1863,13 @@
         .footer-column a:hover,
         .footer-column button:hover { color: #fff; }
         .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100%, 80rem); margin: 0 auto; padding: 0.8rem 0 0; border-top: 1px solid rgba(255,255,255,.07); }
-        .footer-logo { display: flex; align-items: center; gap: 0.7rem; border: 0; background: none; color: #fff; cursor: pointer; }
-        .footer-logo-mark { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid rgba(16,185,129,.3); border-radius: .4rem; background: rgba(16,185,129,.14); }
-        .footer-logo-mark::after { content: ""; width: .48rem; height: .48rem; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px rgba(16,185,129,.8); }
-        .footer-logo strong { font: 600 0.85rem/1 'Inter', sans-serif; }
-        .footer-logo span:last-child { font: 400 1rem/1 'Amiri', serif; color: rgba(212,175,55,.75); }
+        .footer-logo { display: flex; align-items: center; border: 0; background: none; color: #fff; cursor: pointer; }
+        .brand-logo { display: block; height: 2rem; width: auto; max-width: 9.5rem; object-fit: contain; object-position: left center; }
+        .brand-logo--nav { height: 2rem; max-width: 9.5rem; }
+        @media (min-width: 640px) {
+            .brand-logo--nav { height: 2.25rem; max-width: 11.5rem; }
+        }
+        .brand-logo--footer { height: 1.75rem; max-width: 9.5rem; }
         .footer-copyright { font: 500 .62rem/1.4 'Inter', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.44); }
 
         /* Accessible calendar overlay shared by the consultation card. */
@@ -1928,6 +1985,9 @@
             }
         }
         @media (max-width: 767px) {
+            .hero-video {
+                object-position: center 4%;
+            }
             .hero-copy-panel::before {
                 top: -2rem;
                 right: -2.5rem;
@@ -1946,17 +2006,21 @@
             .mentor-section {
                 min-height: 110svh;
                 align-items: flex-end;
+                --mentor-panel-width: 100%;
+                --mentor-diagonal-bottom-x: 0;
+                --mentor-video-clip: polygon(100% 88%, 100% 100%, 0 100%);
             }
-            .mentor-background {
-                inset: -2%;
-                width: 104%;
-                height: 104%;
-                object-position: 66% center;
+            .mentor-background-video {
+                object-position: 92% center;
+                transform: scale(1.26) translateX(14%);
             }
-            .mentor-shade {
-                background:
-                    linear-gradient(to top, rgba(2, 13, 10, 0.96) 0%, rgba(2, 13, 10, 0.78) 52%, rgba(2, 13, 10, 0.24) 100%),
-                    linear-gradient(to right, rgba(2, 13, 10, 0.55), transparent 90%);
+            .mentor-green-panel {
+                width: 100%;
+                clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+            }
+            .mentor-green-panel::after {
+                right: 8%;
+                transform: rotate(8deg);
             }
             .mentor-content {
                 width: auto;
@@ -1990,6 +2054,8 @@
             .journey-section {
                 min-height: auto;
                 align-items: flex-start;
+                margin-top: clamp(2.5rem, 6vh, 4rem);
+                margin-bottom: clamp(2.5rem, 6vh, 4rem);
             }
             .journey-section::before { height: 8rem; }
             .journey-background {
@@ -2046,14 +2112,11 @@
             .course-card-copy strong { font-size: 1.85rem; }
             .retreat-gallery-section { min-height: 100svh; }
             .retreat-gallery-section::before { height: 6rem; }
-            .retreat-gallery-background {
-                inset: -2%;
-                width: 104%;
-                height: 104%;
-                object-position: 58% center;
-            }
-            .retreat-gallery-shade {
-                background: linear-gradient(to bottom, rgba(3, 14, 11, 0.82), rgba(3, 14, 11, 0.34) 40%, rgba(3, 14, 11, 0.94));
+            .retreat-gallery-green-panel {
+                top: clamp(2.75rem, 6vh, 4.5rem);
+                width: min(72vw, 100%);
+                height: clamp(16rem, 42vh, 24rem);
+                border-radius: 1.75rem 0 0 1.75rem;
             }
             .retreat-gallery-content {
                 width: calc(100% - 2rem);
@@ -2107,7 +2170,6 @@
                 transition: none !important;
                 transform: none !important;
             }
-            .mentor-background,
             .mentor-reveal {
                 transition: none !important;
                 transform: none !important;
@@ -2123,7 +2185,6 @@
             .journey-card,
             .courses-reveal,
             .course-card,
-            .retreat-gallery-background,
             .retreat-reveal,
             .retreat-gallery-card,
             .booking-dialog {
@@ -2146,13 +2207,8 @@
 
     <header class="site-nav-header fixed top-0 left-0 right-0 z-[1000] w-full max-w-full pt-[env(safe-area-inset-top,0px)] bg-[hsl(0_0%_0%/0.55)] backdrop-blur-md border-b border-[hsl(0_0%_100%/0.12)]">
         <div class="site-nav-bar flex items-center justify-between px-6 h-16">
-            <button class="site-nav-brand flex h-10 w-fit max-w-full shrink-0 items-center gap-2 group">
-                <span class="site-nav-brand-logo flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-primary/40 bg-primary/15 transition-colors duration-300 group-hover:bg-primary/25">
-                    <span class="block h-2 w-2 rounded-full bg-primary shadow-glow"></span>
-                </span>
-                <span class="truncate font-display text-sm font-semibold leading-none tracking-wide text-foreground md:text-base">Al-Qudwah</span>
-                <span class="hidden sm:inline text-foreground/30 mx-1">|</span>
-                <span class="hidden sm:inline font-arabic text-gold text-base md:text-lg">القدوة</span>
+            <button class="site-nav-brand flex h-10 w-fit max-w-full shrink-0 items-center group" type="button">
+                <img class="brand-logo brand-logo--nav transition-opacity duration-300 group-hover:opacity-90" src="/al-qudwah-logo.png" alt="Al-Qudwah" decoding="async">
             </button>
             <nav class="site-nav-links hidden md:flex items-center gap-8">
                 <button class="relative text-sm tracking-wide text-foreground/70 hover:text-foreground transition-colors duration-300 font-display" data-scroll-target="retreat-gallery-section">Retreat</button>
@@ -2178,7 +2234,7 @@
                     preload="auto"
                     aria-hidden="true"
                 >
-                    <source src="/v5/assets/prototype-media/qudwah-hero-swaying-leaves.mp4" type="video/mp4">
+                    <source src="./assets/prototype-media/qudwah-hero-swaying-leaves.mp4" type="video/mp4">
                 </video>
                 <video
                     class="hero-video"
@@ -2188,7 +2244,7 @@
                     preload="auto"
                     aria-hidden="true"
                 >
-                    <source src="/v5/assets/prototype-media/qudwah-hero-swaying-leaves.mp4" type="video/mp4">
+                    <source src="./assets/prototype-media/qudwah-hero-swaying-leaves.mp4" type="video/mp4">
                 </video>
             </div>
 
@@ -2347,7 +2403,7 @@
                         <h2 class="mb-6 font-serif text-4xl leading-[1.08] text-white md:text-5xl lg:text-[75px]">
                             <span class="block">Find your way back</span>
                             <span class="block mt-3 md:mt-4">through
-                                <span id="solution-slide-title" class="solution-slide-copy inline-block pb-2 italic text-gradient-gold lg:pb-4">Faith</span>
+                                <span id="solution-slide-title" class="solution-slide-copy inline-block pb-2 italic text-gradient-green lg:pb-4">Faith</span>
                             </span>
                         </h2>
 
@@ -2361,53 +2417,19 @@
             </div>
         </section>
 
-        <section id="mentor-section" class="mentor-section" aria-labelledby="mentor-title">
-            <img
-                id="mentor-background"
-                class="mentor-background"
-                src="/v5/assets/section4/faris-mentor-collage.webp"
-                alt=""
-                aria-hidden="true"
-            >
-            <div class="mentor-shade"></div>
-            <div id="mentor-particles-container" class="section-particles" aria-hidden="true"></div>
-
-            <div id="mentor-content" class="mentor-content">
-                <div class="mentor-kicker mentor-reveal">
-                    <span class="mentor-kicker-line" aria-hidden="true"></span>
-                    <span>Meet your mentor</span>
-                </div>
-
-                <h2 id="mentor-title" class="mentor-headline mentor-reveal">
-                    <span class="mentor-headline-line">Faith taught.</span>
-                    <span class="mentor-headline-line">Discipline lived.</span>
-                </h2>
-
-                <div class="mentor-reveal">
-                    <p class="mentor-name">Faris Al Hammadi</p>
-                    <p class="mentor-roles">Educator <span>&bull;</span> Mentor <span>&bull;</span> Athlete</p>
-                </div>
-
-                <div class="mentor-divider mentor-reveal" aria-hidden="true"></div>
-
-                <p class="mentor-description mentor-reveal">
-                    Faris helps young Muslim men bring Islamic guidance into everyday life through clear teaching, honest mentorship, and the discipline to turn values into action.
-                </p>
-
-                <div class="mentor-scroll-cue mentor-reveal" aria-hidden="true">
-                    <span class="mentor-scroll-arrow"></span>
-                </div>
-            </div>
-        </section>
-
         <section id="journey-section" class="journey-section" aria-labelledby="journey-title">
-            <img
+            <video
                 id="journey-background"
                 class="journey-background"
-                src="/v5/assets/section5/journey-mountain-background.webp"
-                alt=""
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
                 aria-hidden="true"
             >
+                <source src="./assets/section5/people_hill_shifted_right_clean.mp4" type="video/mp4">
+            </video>
             <div class="journey-shade"></div>
             <div id="journey-particles-container" class="section-particles" aria-hidden="true"></div>
 
@@ -2468,6 +2490,53 @@
             </div>
         </section>
 
+        <section id="mentor-section" class="mentor-section" aria-labelledby="mentor-title">
+            <div class="mentor-video-viewport" aria-hidden="true">
+                <video
+                    id="mentor-background-video"
+                    class="mentor-background-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-hidden="true"
+                >
+                    <source src="./assets/section4/mosque_background_replaced_final.mp4" type="video/mp4">
+                </video>
+                <div class="mentor-video-shade" aria-hidden="true"></div>
+            </div>
+            <div class="mentor-green-panel" aria-hidden="true"></div>
+            <div id="mentor-particles-container" class="section-particles" aria-hidden="true"></div>
+
+            <div id="mentor-content" class="mentor-content">
+                <div class="mentor-kicker mentor-reveal">
+                    <span class="mentor-kicker-line" aria-hidden="true"></span>
+                    <span>Meet your mentor</span>
+                </div>
+
+                <h2 id="mentor-title" class="mentor-headline mentor-reveal">
+                    <span class="mentor-headline-line">Faith taught.</span>
+                    <span class="mentor-headline-line">Discipline lived.</span>
+                </h2>
+
+                <div class="mentor-reveal">
+                    <p class="mentor-name">Faris Al Hammadi</p>
+                    <p class="mentor-roles">Educator <span>&bull;</span> Mentor <span>&bull;</span> Athlete</p>
+                </div>
+
+                <div class="mentor-divider mentor-reveal" aria-hidden="true"></div>
+
+                <p class="mentor-description mentor-reveal">
+                    Faris helps young Muslim men bring Islamic guidance into everyday life through clear teaching, honest mentorship, and the discipline to turn values into action.
+                </p>
+
+                <div class="mentor-scroll-cue mentor-reveal" aria-hidden="true">
+                    <span class="mentor-scroll-arrow"></span>
+                </div>
+            </div>
+        </section>
+
         <section id="courses-section" class="courses-section" aria-labelledby="courses-title">
             <div class="courses-sticky-stage">
                 <div class="courses-pattern" aria-hidden="true"></div>
@@ -2509,8 +2578,7 @@
         </section>
 
         <section id="retreat-gallery-section" class="retreat-gallery-section" aria-labelledby="retreat-gallery-title">
-            <img class="retreat-gallery-background" src="/v5/assets/section7/retreat-coverflow-background.webp" alt="" aria-hidden="true">
-            <div class="retreat-gallery-shade"></div>
+            <div class="retreat-gallery-green-panel" aria-hidden="true"></div>
             <div class="retreat-gallery-content">
                 <header class="retreat-gallery-header">
                     <div class="section-kicker retreat-reveal">
@@ -2524,31 +2592,38 @@
                 </header>
 
                 <div class="retreat-carousel-shell retreat-reveal">
-                    <div id="retreat-carousel" class="retreat-carousel" role="list" aria-label="Retreat moments. Swipe or scroll horizontally to explore." tabindex="0">
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/01-horses-at-wadi-camp.webp" alt="Horses resting beside the retreat camp in the wadi">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/02-blue-hour-campsite.webp" alt="The retreat campsite at blue hour">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/03-outdoor-training-station.webp" alt="Outdoor strength training station at the retreat">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/04-wadi-hiking-break.webp" alt="A quiet hiking break in the wadi">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/05-camp-tea-and-breakfast.webp" alt="Tea and breakfast shared at the retreat camp">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/06-empty-archery-range.webp" alt="An archery range prepared for retreat participants">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/07-night-camp-embers.webp" alt="Glowing embers at the retreat camp at night">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/08-horsemanship-gear.webp" alt="Horsemanship gear prepared for the retreat">
-                        </article>
+                    <div id="retreat-carousel" class="retreat-carousel" role="list" aria-label="Al Junaidi Farm retreat photos. Swipe or scroll horizontally to explore." tabindex="0">
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/01-farmhouse.webp" alt="Al Junaidi Farm living area with games and lounge seating" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/02-farmhouse.webp" alt="Private cinema room at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/03-farmhouse.webp" alt="Spacious living room with exposed beams at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/04-farmhouse.webp" alt="Open-plan living and seating area at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/05-farmhouse.webp" alt="Full kitchen with modern appliances at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/06-farmhouse.webp" alt="Kitchen island and dining prep space at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/07-farmhouse.webp" alt="Dining area set for shared meals at the retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/08-farmhouse.webp" alt="Outdoor patio seating at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/09-farmhouse.webp" alt="Covered patio with lounge furniture at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/10-farmhouse.webp" alt="Exterior view of Al Junaidi Farm retreat grounds" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/11-farmhouse.webp" alt="Swimming pool and outdoor leisure area at the farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/12-farmhouse.webp" alt="Pool deck with sun loungers at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/13-farmhouse.webp" alt="Resort-style pool surrounded by greenery" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/14-farmhouse.webp" alt="Aerial-style view of the farm retreat exterior" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/15-farmhouse.webp" alt="Bedroom with ensuite at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/16-farmhouse.webp" alt="Luxury bedroom interior at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/17-farmhouse.webp" alt="Guest bedroom with natural light at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/18-farmhouse.webp" alt="Ensuite bathroom at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/19-farmhouse.webp" alt="Additional living space for brotherhood gatherings" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/20-farmhouse.webp" alt="Outdoor seating and farm landscape at dusk" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/21-farmhouse.webp" alt="Farm retreat grounds with palm trees and open sky" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/22-farmhouse.webp" alt="Exterior architecture of Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/23-farmhouse.webp" alt="Evening ambiance on the farm retreat patio" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/24-farmhouse.webp" alt="Outdoor recreation area at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/25-farmhouse.webp" alt="Wide view of the farm retreat property" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/26-farmhouse.webp" alt="Landscaped grounds and walkways at the retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/27-farmhouse.webp" alt="Billiards and games room at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/28-farmhouse.webp" alt="Recreation lounge for retreat participants" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/29-farmhouse.webp" alt="Additional farm retreat amenity space" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/30-farmhouse.webp" alt="Outdoor pool and leisure zone at the farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/31-farmhouse.webp" alt="Night view of Al Junaidi Farm retreat" loading="lazy" decoding="async"></article>
                     </div>
                 </div>
             </div>
@@ -2599,10 +2674,10 @@
                 <nav class="footer-column" aria-label="Path">
                     <h3>Path</h3>
                     <ul>
+                        <li><button type="button" data-scroll-target="journey-section">Walk the Path</button></li>
                         <li><button type="button" data-scroll-target="mentor-section">The Man</button></li>
                         <li><button type="button" data-scroll-target="solution-section">The Method</button></li>
                         <li><button type="button" data-scroll-target="voices-section">Voices</button></li>
-                        <li><button type="button" data-scroll-target="journey-section">Walk the Path</button></li>
                     </ul>
                 </nav>
                 <nav class="footer-column" aria-label="Connect">
@@ -2622,9 +2697,7 @@
             </div>
             <div class="footer-bottom">
                 <button class="footer-logo" type="button" data-scroll-target="top">
-                    <span class="footer-logo-mark" aria-hidden="true"></span>
-                    <strong>Al-Qudwah</strong>
-                    <span lang="ar" dir="rtl">القدوة</span>
+                    <img class="brand-logo brand-logo--footer transition-opacity duration-300 hover:opacity-90" src="/al-qudwah-logo.png" alt="Al-Qudwah" decoding="async">
                 </button>
                 <div class="footer-copyright">© 2026 · Faris Al Hammadi · Built with intention</div>
             </div>
@@ -2865,14 +2938,22 @@
             updateSolutionScroll();
 
             const mentorSection = document.getElementById('mentor-section');
-            const mentorBackground = document.getElementById('mentor-background');
+            const mentorBackgroundVideo = document.getElementById('mentor-background-video');
             const mentorContent = document.getElementById('mentor-content');
             let mentorTicking = false;
+
+            const startMentorVideo = () => {
+                const playPromise = mentorBackgroundVideo.play();
+                if (playPromise) playPromise.catch(() => {});
+            };
+            mentorBackgroundVideo.addEventListener('loadeddata', startMentorVideo, { once: true });
+            startMentorVideo();
 
             const mentorObserver = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         mentorSection.classList.add('is-visible');
+                        startMentorVideo();
                         mentorObserver.unobserve(mentorSection);
                     }
                 });
@@ -2885,7 +2966,6 @@
 
                 const rect = mentorSection.getBoundingClientRect();
                 const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-                mentorBackground.style.setProperty('--mentor-parallax', `${(0.5 - progress) * 28}px`);
                 mentorContent.style.transform = `translate3d(0, ${(0.5 - progress) * 12}px, 0)`;
             }
 
@@ -2905,10 +2985,19 @@
             const journeyCards = journeySection.querySelector('.journey-cards');
             let journeyTicking = false;
 
+            const startJourneyVideo = () => {
+                const playPromise = journeyBackground.play();
+                if (playPromise) playPromise.catch(() => {});
+            };
+            journeyBackground.addEventListener('loadeddata', startJourneyVideo, { once: true });
+            startJourneyVideo();
+
             const journeyObserver = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         journeySection.classList.add('is-visible');
+                        const playPromise = journeyBackground.play();
+                        if (playPromise) playPromise.catch(() => {});
                         journeyObserver.unobserve(journeySection);
                     }
                 });
@@ -3001,7 +3090,6 @@
             updateCoursesMotion();
 
             const retreatSection = document.getElementById('retreat-gallery-section');
-            const retreatBackground = retreatSection.querySelector('.retreat-gallery-background');
             const retreatCarousel = document.getElementById('retreat-carousel');
             const retreatCards = Array.from(retreatCarousel.querySelectorAll('.retreat-gallery-card'));
             let activeRetreatCard = 0;
@@ -3153,11 +3241,6 @@
 
             function updateRetreatMotion() {
                 retreatTicking = false;
-                if (!reducedMotion) {
-                    const rect = retreatSection.getBoundingClientRect();
-                    const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-                    retreatBackground.style.setProperty('--retreat-parallax', `${(0.5 - progress) * 30}px`);
-                }
                 updateRetreatCoverFlow();
             }
 

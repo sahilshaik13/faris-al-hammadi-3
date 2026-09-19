@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export const LoadingScreen = ({ progress = 0, stage = 'Preparing experience' }) => {
     const clamped = Math.max(0, Math.min(100, Math.round(progress)));
@@ -9,14 +10,8 @@ export const LoadingScreen = ({ progress = 0, stage = 'Preparing experience' }) 
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[62vmin] h-[62vmin] rounded-full bg-primary/12 blur-[130px] pointer-events-none" />
 
             <div className="relative z-10 text-center px-6">
-                <div className="inline-flex items-center gap-3 mb-4">
-                    <span className="w-8 h-8 rounded-md bg-primary/15 border border-primary/30 grid place-items-center">
-                        <span className="block w-2.5 h-2.5 rounded-full bg-primary animate-pulse-glow" />
-                    </span>
-                    <span className="font-display font-semibold text-foreground text-lg">
-                        Al-Qudwah
-                    </span>
-                    <span className="font-arabic text-gold text-lg">القدوة</span>
+                <div className="inline-flex items-center justify-center mb-4">
+                    <BrandLogo size="loading" className="animate-pulse-glow" />
                 </div>
                 <p className="font-display text-foreground/60 text-xs sm:text-sm tracking-[0.3em] uppercase">
                     {stage}

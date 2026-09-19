@@ -1,6 +1,6 @@
 import "@/App.css";
 import "@/index.css";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { scheduleScrollTriggerRefresh } from '@/lib/scrollTriggerRefresh';
 import AlQudwahReel from "@/pages/AlQudwahReel";
@@ -11,49 +11,20 @@ import BookingProvider from "@/components/booking/BookingProvider";
 
 function App() {
     const preload = useStartupPreload();
-    const [pinsReady, setPinsReady] = useState(false);
-    const [pinCount, setPinCount] = useState(0);
-    const seenPinsRef = useRef(new Set());
 
-    useEffect(() => {
-        const required = new Set(['classes', 'method']);
-        const mark = (scene) => {
-            if (!required.has(scene)) return;
-            const before = seenPinsRef.current.size;
-            seenPinsRef.current.add(scene);
-            if (seenPinsRef.current.size !== before) {
-                setPinCount(seenPinsRef.current.size);
-            }
-            if (seenPinsRef.current.size >= required.size) setPinsReady(true);
-        };
-
-        const onPinReady = (event) => {
-            mark(event?.detail?.scene);
-        };
-
-        window.addEventListener('scene-pin-ready', onPinReady);
-        return () => window.removeEventListener('scene-pin-ready', onPinReady);
-    }, []);
-
-    useEffect(() => {
-        if (!preload.ready || pinsReady) return;
-        const timeout = setTimeout(() => setPinsReady(true), 6500);
-        return () => clearTimeout(timeout);
-    }, [preload.ready, pinsReady]);
-
-    const ready = preload.ready && pinsReady;
+    // V5 is a landing page — no GSAP scroll-pin scenes fire,
+    // so ready is driven purely by asset preload completion.
+    const ready = preload.ready;
 
     const loadingProgress = useMemo(() => {
-        const base = preload.progress * 0.7;
-        const pinPct = (pinCount / 2) * 30;
-        return Math.round(Math.min(100, base + pinPct));
-    }, [preload.progress, pinCount]);
+        if (ready) return 100;
+        return Math.min(99, preload.progress);
+    }, [preload.progress, ready]);
 
     const loadingStage = useMemo(() => {
         if (!preload.ready) return preload.stage;
-        if (!pinsReady) return 'Calibrating scenes';
         return 'Ready';
-    }, [preload.ready, preload.stage, pinsReady]);
+    }, [preload.ready, preload.stage]);
 
     useEffect(() => {
         if (!ready) return;

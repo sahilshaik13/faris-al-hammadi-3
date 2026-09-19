@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrandLogo } from '@/components/BrandLogo';
 import { motion } from 'framer-motion';
 import { Instagram, Youtube, Mail, ArrowUpRight } from 'lucide-react';
 
@@ -81,13 +82,7 @@ export const Scene10Footer = ({ onNavigate }) => {
                     className="flex items-center gap-3 group"
                     data-testid="footer-logo"
                 >
-                    <span className="w-7 h-7 rounded-md bg-primary/15 border border-primary/30 grid place-items-center group-hover:bg-primary/25 transition-colors">
-                        <span className="block w-2 h-2 rounded-full bg-primary shadow-glow" />
-                    </span>
-                    <span className="font-display font-semibold text-foreground/90 text-sm">
-                        Al-Qudwah
-                    </span>
-                    <span className="font-arabic text-gold/70 text-base">القدوة</span>
+                    <BrandLogo size="footer" className="transition-opacity duration-300 group-hover:opacity-90" />
                 </button>
 
                 <div className="font-display text-[0.65rem] tracking-[0.3em] uppercase text-foreground/45">
