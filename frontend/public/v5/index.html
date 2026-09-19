@@ -21,6 +21,12 @@
             -webkit-text-fill-color: transparent;
         }
 
+        .text-gradient-green {
+            background: linear-gradient(to bottom, #6ee7b7, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
         .btn-power { background-color: #10b981; color: #000; font-weight: 600; padding: 0.5rem 1.25rem; border-radius: 0.375rem; transition: all 0.3s; }
         .btn-power:hover { background-color: #059669; box-shadow: 0 0 15px rgba(16,185,129,0.4); }
         .btn-glass { border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); }
@@ -603,7 +609,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
+            /* Anchor high so columns/plants at the top stay in frame; crop from the bottom. */
+            object-position: center 8%;
             opacity: 0;
             transition: opacity 760ms ease-in-out;
             will-change: opacity;
@@ -752,7 +759,8 @@
             will-change: opacity, transform;
         }
         .solution-indicator {
-            color: rgba(255, 255, 255, 0.4);
+            color: #10b981;
+            opacity: 0.65;
             width: auto;
             min-width: 1.5rem;
             height: auto;
@@ -773,13 +781,14 @@
                         text-shadow 360ms ease;
         }
         .solution-indicator:hover {
-            color: #fff;
+            opacity: 0.85;
         }
         .solution-indicator.is-active {
-            color: #e4be3f;
+            color: #10b981;
+            opacity: 1;
             font-size: 1.5rem;
             transform: translateY(-0.08rem);
-            text-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+            text-shadow: 0 0 18px rgba(16, 185, 129, 0.5);
         }
 
         /* Section 4: mentor introduction */
@@ -811,7 +820,7 @@
             left: 0;
             z-index: 5;
             height: clamp(7rem, 19vh, 12rem);
-            background: linear-gradient(to bottom, transparent, rgba(7, 23, 19, 0.78) 72%, #071713);
+            background: linear-gradient(to bottom, transparent, rgba(7, 21, 18, 0.78) 72%, #071512);
             pointer-events: none;
         }
         .mentor-background {
@@ -1008,6 +1017,8 @@
             align-items: center;
             background: #071713;
             color: #fff;
+            margin-top: clamp(4rem, 10vh, 8rem);
+            margin-bottom: clamp(4rem, 10vh, 8rem);
         }
         .journey-section::before {
             content: "";
@@ -1015,7 +1026,7 @@
             inset: 0 0 auto;
             z-index: 5;
             height: clamp(8rem, 20vh, 13rem);
-            background: linear-gradient(to bottom, #071713, rgba(7, 23, 19, 0.7) 42%, transparent);
+            background: linear-gradient(to bottom, #070f0c, rgba(7, 15, 12, 0.7) 42%, transparent);
             pointer-events: none;
         }
         .journey-background {
@@ -1025,7 +1036,7 @@
             width: 106%;
             height: 106%;
             object-fit: cover;
-            object-position: center;
+            object-position: 62% center;
             transform: translate3d(0, var(--journey-parallax, 0px), 0) scale(1.035);
             will-change: transform;
         }
@@ -1928,6 +1939,9 @@
             }
         }
         @media (max-width: 767px) {
+            .hero-video {
+                object-position: center 4%;
+            }
             .hero-copy-panel::before {
                 top: -2rem;
                 right: -2.5rem;
@@ -1990,6 +2004,8 @@
             .journey-section {
                 min-height: auto;
                 align-items: flex-start;
+                margin-top: clamp(2.5rem, 6vh, 4rem);
+                margin-bottom: clamp(2.5rem, 6vh, 4rem);
             }
             .journey-section::before { height: 8rem; }
             .journey-background {
@@ -2347,7 +2363,7 @@
                         <h2 class="mb-6 font-serif text-4xl leading-[1.08] text-white md:text-5xl lg:text-[75px]">
                             <span class="block">Find your way back</span>
                             <span class="block mt-3 md:mt-4">through
-                                <span id="solution-slide-title" class="solution-slide-copy inline-block pb-2 italic text-gradient-gold lg:pb-4">Faith</span>
+                                <span id="solution-slide-title" class="solution-slide-copy inline-block pb-2 italic text-gradient-green lg:pb-4">Faith</span>
                             </span>
                         </h2>
 
@@ -2361,53 +2377,19 @@
             </div>
         </section>
 
-        <section id="mentor-section" class="mentor-section" aria-labelledby="mentor-title">
-            <img
-                id="mentor-background"
-                class="mentor-background"
-                src="/v5/assets/section4/faris-mentor-collage.webp"
-                alt=""
-                aria-hidden="true"
-            >
-            <div class="mentor-shade"></div>
-            <div id="mentor-particles-container" class="section-particles" aria-hidden="true"></div>
-
-            <div id="mentor-content" class="mentor-content">
-                <div class="mentor-kicker mentor-reveal">
-                    <span class="mentor-kicker-line" aria-hidden="true"></span>
-                    <span>Meet your mentor</span>
-                </div>
-
-                <h2 id="mentor-title" class="mentor-headline mentor-reveal">
-                    <span class="mentor-headline-line">Faith taught.</span>
-                    <span class="mentor-headline-line">Discipline lived.</span>
-                </h2>
-
-                <div class="mentor-reveal">
-                    <p class="mentor-name">Faris Al Hammadi</p>
-                    <p class="mentor-roles">Educator <span>&bull;</span> Mentor <span>&bull;</span> Athlete</p>
-                </div>
-
-                <div class="mentor-divider mentor-reveal" aria-hidden="true"></div>
-
-                <p class="mentor-description mentor-reveal">
-                    Faris helps young Muslim men bring Islamic guidance into everyday life through clear teaching, honest mentorship, and the discipline to turn values into action.
-                </p>
-
-                <div class="mentor-scroll-cue mentor-reveal" aria-hidden="true">
-                    <span class="mentor-scroll-arrow"></span>
-                </div>
-            </div>
-        </section>
-
         <section id="journey-section" class="journey-section" aria-labelledby="journey-title">
-            <img
+            <video
                 id="journey-background"
                 class="journey-background"
-                src="/v5/assets/section5/journey-mountain-background.webp"
-                alt=""
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
                 aria-hidden="true"
             >
+                <source src="./assets/section5/people_hill_shifted_right_clean.mp4" type="video/mp4">
+            </video>
             <div class="journey-shade"></div>
             <div id="journey-particles-container" class="section-particles" aria-hidden="true"></div>
 
@@ -2468,6 +2450,45 @@
             </div>
         </section>
 
+        <section id="mentor-section" class="mentor-section" aria-labelledby="mentor-title">
+            <img
+                id="mentor-background"
+                class="mentor-background"
+                src="/v5/assets/section4/faris-mentor-collage.webp"
+                alt=""
+                aria-hidden="true"
+            >
+            <div class="mentor-shade"></div>
+            <div id="mentor-particles-container" class="section-particles" aria-hidden="true"></div>
+
+            <div id="mentor-content" class="mentor-content">
+                <div class="mentor-kicker mentor-reveal">
+                    <span class="mentor-kicker-line" aria-hidden="true"></span>
+                    <span>Meet your mentor</span>
+                </div>
+
+                <h2 id="mentor-title" class="mentor-headline mentor-reveal">
+                    <span class="mentor-headline-line">Faith taught.</span>
+                    <span class="mentor-headline-line">Discipline lived.</span>
+                </h2>
+
+                <div class="mentor-reveal">
+                    <p class="mentor-name">Faris Al Hammadi</p>
+                    <p class="mentor-roles">Educator <span>&bull;</span> Mentor <span>&bull;</span> Athlete</p>
+                </div>
+
+                <div class="mentor-divider mentor-reveal" aria-hidden="true"></div>
+
+                <p class="mentor-description mentor-reveal">
+                    Faris helps young Muslim men bring Islamic guidance into everyday life through clear teaching, honest mentorship, and the discipline to turn values into action.
+                </p>
+
+                <div class="mentor-scroll-cue mentor-reveal" aria-hidden="true">
+                    <span class="mentor-scroll-arrow"></span>
+                </div>
+            </div>
+        </section>
+
         <section id="courses-section" class="courses-section" aria-labelledby="courses-title">
             <div class="courses-sticky-stage">
                 <div class="courses-pattern" aria-hidden="true"></div>
@@ -2524,31 +2545,38 @@
                 </header>
 
                 <div class="retreat-carousel-shell retreat-reveal">
-                    <div id="retreat-carousel" class="retreat-carousel" role="list" aria-label="Retreat moments. Swipe or scroll horizontally to explore." tabindex="0">
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/01-horses-at-wadi-camp.webp" alt="Horses resting beside the retreat camp in the wadi">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/02-blue-hour-campsite.webp" alt="The retreat campsite at blue hour">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/03-outdoor-training-station.webp" alt="Outdoor strength training station at the retreat">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/04-wadi-hiking-break.webp" alt="A quiet hiking break in the wadi">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/05-camp-tea-and-breakfast.webp" alt="Tea and breakfast shared at the retreat camp">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/06-empty-archery-range.webp" alt="An archery range prepared for retreat participants">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/07-night-camp-embers.webp" alt="Glowing embers at the retreat camp at night">
-                        </article>
-                        <article class="retreat-gallery-card" role="listitem" tabindex="-1">
-                            <img src="/v5/assets/retreat-gallery-generated/08-horsemanship-gear.webp" alt="Horsemanship gear prepared for the retreat">
-                        </article>
+                    <div id="retreat-carousel" class="retreat-carousel" role="list" aria-label="Al Junaidi Farm retreat photos. Swipe or scroll horizontally to explore." tabindex="0">
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/01-farmhouse.webp" alt="Al Junaidi Farm living area with games and lounge seating" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/02-farmhouse.webp" alt="Private cinema room at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/03-farmhouse.webp" alt="Spacious living room with exposed beams at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/04-farmhouse.webp" alt="Open-plan living and seating area at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/05-farmhouse.webp" alt="Full kitchen with modern appliances at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/06-farmhouse.webp" alt="Kitchen island and dining prep space at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/07-farmhouse.webp" alt="Dining area set for shared meals at the retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/08-farmhouse.webp" alt="Outdoor patio seating at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/09-farmhouse.webp" alt="Covered patio with lounge furniture at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/10-farmhouse.webp" alt="Exterior view of Al Junaidi Farm retreat grounds" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/11-farmhouse.webp" alt="Swimming pool and outdoor leisure area at the farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/12-farmhouse.webp" alt="Pool deck with sun loungers at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/13-farmhouse.webp" alt="Resort-style pool surrounded by greenery" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/14-farmhouse.webp" alt="Aerial-style view of the farm retreat exterior" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/15-farmhouse.webp" alt="Bedroom with ensuite at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/16-farmhouse.webp" alt="Luxury bedroom interior at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/17-farmhouse.webp" alt="Guest bedroom with natural light at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/18-farmhouse.webp" alt="Ensuite bathroom at the farm retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/19-farmhouse.webp" alt="Additional living space for brotherhood gatherings" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/20-farmhouse.webp" alt="Outdoor seating and farm landscape at dusk" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/21-farmhouse.webp" alt="Farm retreat grounds with palm trees and open sky" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/22-farmhouse.webp" alt="Exterior architecture of Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/23-farmhouse.webp" alt="Evening ambiance on the farm retreat patio" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/24-farmhouse.webp" alt="Outdoor recreation area at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/25-farmhouse.webp" alt="Wide view of the farm retreat property" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/26-farmhouse.webp" alt="Landscaped grounds and walkways at the retreat" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/27-farmhouse.webp" alt="Billiards and games room at Al Junaidi Farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/28-farmhouse.webp" alt="Recreation lounge for retreat participants" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/29-farmhouse.webp" alt="Additional farm retreat amenity space" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/30-farmhouse.webp" alt="Outdoor pool and leisure zone at the farm" loading="lazy" decoding="async"></article>
+                        <article class="retreat-gallery-card" role="listitem" tabindex="-1"><img src="./assets/retreat-gallery-airbnb/31-farmhouse.webp" alt="Night view of Al Junaidi Farm retreat" loading="lazy" decoding="async"></article>
                     </div>
                 </div>
             </div>
@@ -2599,10 +2627,10 @@
                 <nav class="footer-column" aria-label="Path">
                     <h3>Path</h3>
                     <ul>
+                        <li><button type="button" data-scroll-target="journey-section">Walk the Path</button></li>
                         <li><button type="button" data-scroll-target="mentor-section">The Man</button></li>
                         <li><button type="button" data-scroll-target="solution-section">The Method</button></li>
                         <li><button type="button" data-scroll-target="voices-section">Voices</button></li>
-                        <li><button type="button" data-scroll-target="journey-section">Walk the Path</button></li>
                     </ul>
                 </nav>
                 <nav class="footer-column" aria-label="Connect">
@@ -2905,10 +2933,19 @@
             const journeyCards = journeySection.querySelector('.journey-cards');
             let journeyTicking = false;
 
+            const startJourneyVideo = () => {
+                const playPromise = journeyBackground.play();
+                if (playPromise) playPromise.catch(() => {});
+            };
+            journeyBackground.addEventListener('loadeddata', startJourneyVideo, { once: true });
+            startJourneyVideo();
+
             const journeyObserver = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         journeySection.classList.add('is-visible');
+                        const playPromise = journeyBackground.play();
+                        if (playPromise) playPromise.catch(() => {});
                         journeyObserver.unobserve(journeySection);
                     }
                 });
